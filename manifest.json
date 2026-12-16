@@ -1,0 +1,867 @@
+{
+  "name": "Yunn UI",
+  "version": "1.0.0",
+  "description": "Precision monochrome UI component design library built for AI agents. Vercel Geist Light aesthetic: pure white canvas, 1px hairline rails, crosshair intersections, tight negative-tracked sans-serif type, solid-ink primary actions.",
+  "designSource": "DESIGN.md",
+  "entry": "index.html",
+  "generated": "2026-12-16",
+  "assets": {
+    "stylesheet": "assets/yunn.css",
+    "script": "assets/yunn.js",
+    "iconsScript": "assets/sprite.js",
+    "iconsSvg": "assets/sprite.svg",
+    "docsStylesheet": "assets/docs.css",
+    "docsScript": "assets/docs.js",
+    "fonts": [
+      "assets/fonts/geist-latin-var.woff2",
+      "assets/fonts/geist-mono-latin-var.woff2",
+      "assets/fonts/noto-sans-sc-subset.woff2"
+    ]
+  },
+  "minimalInclude": [
+    "assets/yunn.css",
+    "assets/sprite.js",
+    "assets/yunn.js"
+  ],
+  "tokens": {
+    "--bg-canvas": "#FFFFFF",
+    "--bg-subtle": "#FAFAFA",
+    "--bg-hover": "#F5F5F5",
+    "--ink-primary": "#171717",
+    "--ink-secondary": "#666666",
+    "--ink-muted": "#8F8F8F",
+    "--border-hairline": "#EAEAEA",
+    "--border-strong": "#D4D4D4",
+    "--btn-bg": "#171717",
+    "--btn-ink": "#FFFFFF",
+    "--accent-dot": "#0070F3",
+    "--dot-success": "#17A34A",
+    "--dot-warning": "#D97706",
+    "--dot-danger": "#DC2626",
+    "--radius-sm": "6px",
+    "--radius-md": "8px",
+    "--radius-lg": "12px",
+    "--shadow-whisper": "0 1px 2px rgba(0,0,0,.03)",
+    "--ease": "cubic-bezier(0.2, 0, 0, 1)",
+    "--dur-fast": "120ms",
+    "--dur": "180ms",
+    "--dur-slow": "260ms",
+    "--container": "1120px",
+    "--container-wide": "1280px"
+  },
+  "rules": [
+    "Primary CTA is always solid #171717 with #FFFFFF text; hover #383838; active translateY(1px).",
+    "Chrominance is limited to 6px semantic status dots (< 1% surface area): live #0070F3, success #17A34A, warning #D97706, danger #DC2626.",
+    "Prefer 1px hairline borders and shared-border grids over shadows; only overlays use --shadow-pop / --shadow-dialog.",
+    "Display type uses Geist + Noto Sans SC at 600-700 weight with tight negative tracking (-0.03em to -0.045em) and 1.04-1.12 line-height.",
+    "Body copy: 15-16px, line-height 1.68-1.75, max 64ch, color #666666.",
+    "Never use Inter, serif headings, pure #000000, emojis, colorful gradients/glows, heavy drop shadows or 24px bubble cards.",
+    "Radius: 6px controls, 8px buttons, 12px product frames; buttons 44px tall by default (sizes 48/44/36/30).",
+    "Motion: 150-220ms, transform and opacity only, no-bounce spring (stiffness 240, damping 28), 40ms list stagger.",
+    "Breakpoints: >=1024 full, 768-1023 compact two-column, <768 single column with >=44px tap targets; use min-height: 100dvh, never 100vh."
+  ],
+  "dataAttributes": {
+    "dropdown": "[data-dropdown] > [data-dropdown-trigger] + .dropdown-menu | .popover-panel (optional [data-dropdown-up], [data-dropdown-fixed])",
+    "dialog": "[data-dialog-open=\"dialog-id\"] opens native <dialog>; [data-dialog-close] closes; [data-backdrop-close] closes on backdrop click",
+    "tabs": "[data-tabs] with [role=\"tab\"][aria-controls] and [role=\"tabpanel\"][id]",
+    "toast": "[data-toast=\"Title\"] [data-toast-desc] [data-toast-tone=\"info|success|warning|danger\"]",
+    "copy": "[data-copy=\"#target-id|self\"] [data-copy-text] with optional [data-copy-label]",
+    "commandPalette": "dialog[data-command] with [data-command-input], [data-command-item], [data-command-group], [data-command-empty], [data-command-count]; [data-command-global] is opened by Ctrl/Cmd+K",
+    "calendar": "[data-calendar][data-year][data-month][data-selected] with [data-calendar-grid], [data-calendar-prev], [data-calendar-next], [data-calendar-month], [data-calendar-year], [data-calendar-selected], [data-calendar-target]",
+    "combobox": "[data-dropdown] with [data-combobox-input] and .combobox-option[data-value][data-keywords]",
+    "fileUpload": "[data-dropzone] containing input[type=file] and [data-file-list]",
+    "table": "table[data-sortable] with button.th-sort in th[aria-sort]; [data-check-all] + input[data-row-check]",
+    "sortableList": "[data-sort-list] with draggable .sort-item children and .sort-index",
+    "carousel": "[data-carousel] with [data-carousel-track], [data-carousel-prev], [data-carousel-next], .carousel-dot",
+    "toggle": "button[data-toggle][aria-pressed] or a [data-toggle-group] for single-select",
+    "tooltip": "[data-tooltip=\"text\"] with optional [data-tooltip-pos=\"top|bottom|left|right\"] (CSS only)",
+    "passwordToggle": "[data-password-toggle=\"input-id\"] toggles type and aria-pressed",
+    "numberStepper": ".number-input > button[data-step=\"-1|1\"] + input[type=number]",
+    "rangeOutput": "input[type=range][data-range][id] + [data-range-output=\"id\"]",
+    "textareaCount": "textarea[maxlength][data-textarea-count=\"counter-id\"]",
+    "otp": ".otp[data-otp] with .otp-input children",
+    "bannerClose": "[data-banner-close] removes closest .banner"
+  },
+  "pages": [
+    {
+      "id": "index",
+      "group": "Start",
+      "section": "index",
+      "title": "Overview",
+      "href": "index.html",
+      "description": "设计语言、组件地图与 Agent 使用方式",
+      "components": []
+    },
+    {
+      "id": "foundations",
+      "group": "Start",
+      "section": "foundations",
+      "title": "Foundations",
+      "href": "foundations.html",
+      "description": "色彩、字体、间距、圆角、图标与网格",
+      "components": [
+        {
+          "id": "color",
+          "name": "Color",
+          "anchor": "#color",
+          "description": "中性色阶与语义微点"
+        },
+        {
+          "id": "typography",
+          "name": "Typography",
+          "anchor": "#typography",
+          "description": "展示字、正文与等宽字体"
+        },
+        {
+          "id": "spacing",
+          "name": "Spacing",
+          "anchor": "#spacing",
+          "description": "4px 基准间距刻度"
+        },
+        {
+          "id": "radius-border",
+          "name": "Radius & Border",
+          "anchor": "#radius-border",
+          "description": "圆角与 1px 发丝线"
+        },
+        {
+          "id": "elevation",
+          "name": "Elevation",
+          "anchor": "#elevation",
+          "description": "耳语阴影与层级"
+        },
+        {
+          "id": "motion",
+          "name": "Motion",
+          "anchor": "#motion",
+          "description": "时长与缓动曲线"
+        },
+        {
+          "id": "icons",
+          "name": "Icons",
+          "anchor": "#icons",
+          "description": "线性 SVG 图标库"
+        },
+        {
+          "id": "grid",
+          "name": "Grid & Rails",
+          "anchor": "#grid",
+          "description": "十字准星发丝网格"
+        }
+      ]
+    },
+    {
+      "id": "actions",
+      "group": "Components",
+      "section": "components",
+      "title": "Actions",
+      "href": "components/actions.html",
+      "description": "按钮、图标按钮与组合操作",
+      "components": [
+        {
+          "id": "button",
+          "name": "Button",
+          "anchor": "#button",
+          "description": "主、次、幽灵按钮与加载/禁用状态"
+        },
+        {
+          "id": "icon-button",
+          "name": "Icon Button",
+          "anchor": "#icon-button",
+          "description": "纯图标操作与按下态"
+        },
+        {
+          "id": "button-group",
+          "name": "Button Group",
+          "anchor": "#button-group",
+          "description": "拼接的分段操作组"
+        },
+        {
+          "id": "split-button",
+          "name": "Split Button",
+          "anchor": "#split-button",
+          "description": "主操作与下拉菜单组合"
+        },
+        {
+          "id": "copy-button",
+          "name": "Copy Button",
+          "anchor": "#copy-button",
+          "description": "复制到剪贴板与反馈"
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "anchor": "#link",
+          "description": "行内链接与箭头链接"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "group": "Components",
+      "section": "components",
+      "title": "Forms",
+      "href": "components/forms.html",
+      "description": "输入、选择、校验与表单布局",
+      "components": [
+        {
+          "id": "input",
+          "name": "Input",
+          "anchor": "#input",
+          "description": "文本输入与图标、尺寸变体"
+        },
+        {
+          "id": "input-group",
+          "name": "Input Group",
+          "anchor": "#input-group",
+          "description": "前后缀与嵌入按钮"
+        },
+        {
+          "id": "textarea",
+          "name": "Textarea",
+          "anchor": "#textarea",
+          "description": "多行文本与字数统计"
+        },
+        {
+          "id": "select",
+          "name": "Select",
+          "anchor": "#select",
+          "description": "原生下拉选择"
+        },
+        {
+          "id": "checkbox",
+          "name": "Checkbox",
+          "anchor": "#checkbox",
+          "description": "多选、半选与描述"
+        },
+        {
+          "id": "radio",
+          "name": "Radio",
+          "anchor": "#radio",
+          "description": "单选组与卡片式选择"
+        },
+        {
+          "id": "switch",
+          "name": "Switch",
+          "anchor": "#switch",
+          "description": "开关与即时设置"
+        },
+        {
+          "id": "slider",
+          "name": "Slider",
+          "anchor": "#slider",
+          "description": "滑块与实时数值"
+        },
+        {
+          "id": "number-input",
+          "name": "Number Input",
+          "anchor": "#number-input",
+          "description": "数字步进器"
+        },
+        {
+          "id": "search-input",
+          "name": "Search Input",
+          "anchor": "#search-input",
+          "description": "搜索框与快捷键提示"
+        },
+        {
+          "id": "password-input",
+          "name": "Password Input",
+          "anchor": "#password-input",
+          "description": "密码可见性切换"
+        },
+        {
+          "id": "otp-input",
+          "name": "OTP Input",
+          "anchor": "#otp-input",
+          "description": "验证码输入"
+        },
+        {
+          "id": "file-upload",
+          "name": "File Upload",
+          "anchor": "#file-upload",
+          "description": "拖拽上传与文件列表"
+        },
+        {
+          "id": "date-input",
+          "name": "Date Input",
+          "anchor": "#date-input",
+          "description": "日期与时间输入"
+        },
+        {
+          "id": "form-layout",
+          "name": "Form Layout",
+          "anchor": "#form-layout",
+          "description": "字段结构、校验与表单栅格"
+        }
+      ]
+    },
+    {
+      "id": "data-display",
+      "group": "Components",
+      "section": "components",
+      "title": "Data Display",
+      "href": "components/data-display.html",
+      "description": "表格、指标、进度与数据展示",
+      "components": [
+        {
+          "id": "avatar",
+          "name": "Avatar",
+          "anchor": "#avatar",
+          "description": "头像、头像组与在线状态"
+        },
+        {
+          "id": "badge",
+          "name": "Badge",
+          "anchor": "#badge",
+          "description": "徽标、计数与状态"
+        },
+        {
+          "id": "tag",
+          "name": "Tag",
+          "anchor": "#tag",
+          "description": "标签与可移除筛选项"
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "anchor": "#status",
+          "description": "状态微点与状态标签"
+        },
+        {
+          "id": "kbd",
+          "name": "Kbd",
+          "anchor": "#kbd",
+          "description": "键盘快捷键提示"
+        },
+        {
+          "id": "table",
+          "name": "Table",
+          "anchor": "#table",
+          "description": "数据表格、排序与工具栏"
+        },
+        {
+          "id": "description-list",
+          "name": "Description List",
+          "anchor": "#description-list",
+          "description": "键值对描述列表"
+        },
+        {
+          "id": "stat",
+          "name": "Stat",
+          "anchor": "#stat",
+          "description": "指标、趋势与迷你图"
+        },
+        {
+          "id": "progress",
+          "name": "Progress",
+          "anchor": "#progress",
+          "description": "进度条、环形与分段"
+        },
+        {
+          "id": "skeleton",
+          "name": "Skeleton",
+          "anchor": "#skeleton",
+          "description": "骨架屏加载占位"
+        },
+        {
+          "id": "empty-state",
+          "name": "Empty State",
+          "anchor": "#empty-state",
+          "description": "空状态"
+        },
+        {
+          "id": "timeline",
+          "name": "Timeline",
+          "anchor": "#timeline",
+          "description": "时间线与活动流"
+        },
+        {
+          "id": "code-block",
+          "name": "Code Block",
+          "anchor": "#code-block",
+          "description": "代码块与行内代码"
+        },
+        {
+          "id": "carousel",
+          "name": "Carousel",
+          "anchor": "#carousel",
+          "description": "滚动吸附轮播"
+        },
+        {
+          "id": "chart",
+          "name": "Chart",
+          "anchor": "#chart",
+          "description": "纯 CSS 柱状图与图例"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "group": "Components",
+      "section": "components",
+      "title": "Navigation",
+      "href": "components/navigation.html",
+      "description": "导航、标签页、分页与菜单",
+      "components": [
+        {
+          "id": "navbar",
+          "name": "Navbar",
+          "anchor": "#navbar",
+          "description": "顶部导航栏"
+        },
+        {
+          "id": "sidebar-nav",
+          "name": "Sidebar Nav",
+          "anchor": "#sidebar-nav",
+          "description": "侧边栏导航"
+        },
+        {
+          "id": "tabs",
+          "name": "Tabs",
+          "anchor": "#tabs",
+          "description": "下划线标签页与面板"
+        },
+        {
+          "id": "segmented",
+          "name": "Segmented Control",
+          "anchor": "#segmented",
+          "description": "分段控制器"
+        },
+        {
+          "id": "breadcrumb",
+          "name": "Breadcrumb",
+          "anchor": "#breadcrumb",
+          "description": "面包屑"
+        },
+        {
+          "id": "pagination",
+          "name": "Pagination",
+          "anchor": "#pagination",
+          "description": "分页器"
+        },
+        {
+          "id": "steps",
+          "name": "Steps",
+          "anchor": "#steps",
+          "description": "水平与垂直步骤条"
+        },
+        {
+          "id": "dropdown",
+          "name": "Dropdown Menu",
+          "anchor": "#dropdown",
+          "description": "下拉菜单"
+        },
+        {
+          "id": "toolbar",
+          "name": "Toolbar",
+          "anchor": "#toolbar",
+          "description": "工具栏"
+        },
+        {
+          "id": "toc",
+          "name": "Table of Contents",
+          "anchor": "#toc",
+          "description": "页内锚点目录"
+        },
+        {
+          "id": "footer",
+          "name": "Footer",
+          "anchor": "#footer",
+          "description": "页脚"
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "group": "Components",
+      "section": "components",
+      "title": "Feedback",
+      "href": "components/feedback.html",
+      "description": "提示、弹层、抽屉与结果页",
+      "components": [
+        {
+          "id": "alert",
+          "name": "Alert",
+          "anchor": "#alert",
+          "description": "提示与标注"
+        },
+        {
+          "id": "banner",
+          "name": "Banner",
+          "anchor": "#banner",
+          "description": "顶部公告条"
+        },
+        {
+          "id": "toast",
+          "name": "Toast",
+          "anchor": "#toast",
+          "description": "轻提示"
+        },
+        {
+          "id": "dialog",
+          "name": "Dialog",
+          "anchor": "#dialog",
+          "description": "模态对话框"
+        },
+        {
+          "id": "confirm-dialog",
+          "name": "Confirm Dialog",
+          "anchor": "#confirm-dialog",
+          "description": "确认与危险操作"
+        },
+        {
+          "id": "drawer",
+          "name": "Drawer",
+          "anchor": "#drawer",
+          "description": "侧滑抽屉"
+        },
+        {
+          "id": "popover",
+          "name": "Popover",
+          "anchor": "#popover",
+          "description": "富内容浮层"
+        },
+        {
+          "id": "tooltip",
+          "name": "Tooltip",
+          "anchor": "#tooltip",
+          "description": "文字提示"
+        },
+        {
+          "id": "loading",
+          "name": "Loading",
+          "anchor": "#loading",
+          "description": "加载指示器与遮罩"
+        },
+        {
+          "id": "result",
+          "name": "Result",
+          "anchor": "#result",
+          "description": "结果页与状态页"
+        }
+      ]
+    },
+    {
+      "id": "composites",
+      "group": "Components",
+      "section": "components",
+      "title": "Composites",
+      "href": "components/composites.html",
+      "description": "命令面板、日历、组合框与树",
+      "components": [
+        {
+          "id": "accordion",
+          "name": "Accordion",
+          "anchor": "#accordion",
+          "description": "折叠面板与 FAQ"
+        },
+        {
+          "id": "command-palette",
+          "name": "Command Palette",
+          "anchor": "#command-palette",
+          "description": "命令面板（⌘K）"
+        },
+        {
+          "id": "calendar",
+          "name": "Calendar",
+          "anchor": "#calendar",
+          "description": "月历与日期弹层"
+        },
+        {
+          "id": "combobox",
+          "name": "Combobox",
+          "anchor": "#combobox",
+          "description": "可搜索下拉选择"
+        },
+        {
+          "id": "transfer",
+          "name": "Transfer",
+          "anchor": "#transfer",
+          "description": "穿梭框"
+        },
+        {
+          "id": "sortable-list",
+          "name": "Sortable List",
+          "anchor": "#sortable-list",
+          "description": "可拖拽排序列表"
+        },
+        {
+          "id": "tree",
+          "name": "Tree",
+          "anchor": "#tree",
+          "description": "树形结构"
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "group": "Components",
+      "section": "components",
+      "title": "Layout",
+      "href": "components/layout.html",
+      "description": "发丝网格、卡片与应用外壳",
+      "components": [
+        {
+          "id": "rails",
+          "name": "Rails",
+          "anchor": "#rails",
+          "description": "发丝线框架与十字准星网格"
+        },
+        {
+          "id": "section-header",
+          "name": "Section Header",
+          "anchor": "#section-header",
+          "description": "区块标题"
+        },
+        {
+          "id": "grid",
+          "name": "Grid & Bento",
+          "anchor": "#grid",
+          "description": "响应式栅格与便当格"
+        },
+        {
+          "id": "stack",
+          "name": "Stack & Cluster",
+          "anchor": "#stack",
+          "description": "纵向与横向排布"
+        },
+        {
+          "id": "card",
+          "name": "Card",
+          "anchor": "#card",
+          "description": "卡片与共享边框"
+        },
+        {
+          "id": "divider",
+          "name": "Divider",
+          "anchor": "#divider",
+          "description": "分割线"
+        },
+        {
+          "id": "app-shell",
+          "name": "App Shell",
+          "anchor": "#app-shell",
+          "description": "侧栏 + 顶栏 + 内容"
+        },
+        {
+          "id": "page-header",
+          "name": "Page Header",
+          "anchor": "#page-header",
+          "description": "页面标题区"
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "group": "Patterns",
+      "section": "patterns",
+      "title": "Marketing",
+      "href": "patterns/marketing.html",
+      "description": "Hero、Bento、定价、FAQ 等营销区块",
+      "components": [
+        {
+          "id": "hero",
+          "name": "Hero",
+          "anchor": "#hero",
+          "description": "发丝网格框架首屏"
+        },
+        {
+          "id": "logo-cloud",
+          "name": "Logo Cloud",
+          "anchor": "#logo-cloud",
+          "description": "客户标志墙"
+        },
+        {
+          "id": "features",
+          "name": "Feature Bento",
+          "anchor": "#features",
+          "description": "便当格特性区"
+        },
+        {
+          "id": "metrics",
+          "name": "Metrics Band",
+          "anchor": "#metrics",
+          "description": "指标数据带"
+        },
+        {
+          "id": "pricing",
+          "name": "Pricing",
+          "anchor": "#pricing",
+          "description": "共享边框定价表"
+        },
+        {
+          "id": "faq",
+          "name": "FAQ",
+          "anchor": "#faq",
+          "description": "常见问题折叠面板"
+        },
+        {
+          "id": "cta",
+          "name": "CTA Band",
+          "anchor": "#cta",
+          "description": "深色行动号召区"
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "group": "Patterns",
+      "section": "patterns",
+      "title": "Dashboard",
+      "href": "patterns/dashboard.html",
+      "description": "完整应用仪表盘组合",
+      "components": [
+        {
+          "id": "dashboard-overview",
+          "name": "Dashboard Overview",
+          "anchor": "#dashboard-overview",
+          "description": "应用外壳、KPI、图表与数据表"
+        }
+      ]
+    },
+    {
+      "id": "templates",
+      "group": "Patterns",
+      "section": "patterns",
+      "title": "Templates",
+      "href": "patterns/templates.html",
+      "description": "登录、设置、文档与 404 模板",
+      "components": [
+        {
+          "id": "sign-in",
+          "name": "Sign In",
+          "anchor": "#sign-in",
+          "description": "分栏登录页"
+        },
+        {
+          "id": "settings",
+          "name": "Settings",
+          "anchor": "#settings",
+          "description": "设置页布局"
+        },
+        {
+          "id": "docs-article",
+          "name": "Docs Article",
+          "anchor": "#docs-article",
+          "description": "文档文章页"
+        },
+        {
+          "id": "error-404",
+          "name": "Error 404",
+          "anchor": "#error-404",
+          "description": "错误状态页"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "htmlPages": 12,
+    "componentCollections": 7,
+    "components": 72,
+    "patternPages": 3,
+    "patterns": 12,
+    "foundationSections": 8,
+    "icons": 98
+  },
+  "iconNames": [
+    "plus",
+    "minus",
+    "x",
+    "check",
+    "chevron-down",
+    "chevron-up",
+    "chevron-left",
+    "chevron-right",
+    "chevron-up-down",
+    "chevrons-left",
+    "chevrons-right",
+    "arrow-right",
+    "arrow-left",
+    "arrow-up",
+    "arrow-down",
+    "arrow-up-right",
+    "search",
+    "command",
+    "copy",
+    "settings",
+    "user",
+    "users",
+    "home",
+    "folder",
+    "file",
+    "file-text",
+    "calendar",
+    "clock",
+    "bell",
+    "mail",
+    "lock",
+    "key",
+    "eye",
+    "eye-off",
+    "trash",
+    "pencil",
+    "download",
+    "upload",
+    "filter",
+    "sliders",
+    "more-horizontal",
+    "more-vertical",
+    "external-link",
+    "menu",
+    "panel-left",
+    "layout-grid",
+    "layers",
+    "box",
+    "terminal",
+    "code",
+    "git-branch",
+    "info",
+    "alert-triangle",
+    "alert-circle",
+    "check-circle",
+    "x-circle",
+    "sun",
+    "moon",
+    "monitor",
+    "globe",
+    "link",
+    "refresh",
+    "play",
+    "list",
+    "bar-chart",
+    "activity",
+    "database",
+    "cloud",
+    "credit-card",
+    "tag",
+    "bookmark",
+    "share",
+    "log-out",
+    "help-circle",
+    "send",
+    "message-square",
+    "inbox",
+    "paperclip",
+    "image",
+    "star",
+    "heart",
+    "zap",
+    "shield",
+    "bot",
+    "book-open",
+    "hash",
+    "table",
+    "kanban",
+    "gauge",
+    "history",
+    "phone",
+    "map-pin",
+    "building",
+    "grip-vertical",
+    "maximize",
+    "mouse-pointer",
+    "circle",
+    "layout-dashboard"
+  ]
+}

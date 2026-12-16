@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms · Yunn UI</title>
+  <meta name="description" content="Yunn UI Forms：Input、Input Group、Textarea、Select、Checkbox、Radio、Switch、Slider、Number、Search、Password、OTP、Upload、Date 与 Form Layout。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="forms">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 03</p>
+          <span class="doc-hero-index">15 components</span>
+        </div>
+        <h1>Forms</h1>
+        <p class="lede">输入、选择、校验与表单布局。标签永远位于控件上方，控件保持 6px 圆角与 1px 发丝边框；聚焦时边框收紧为墨色，并附带 2px 中性光晕。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>15</b> components</span>
+          <span><b>44px</b> control height</span>
+          <span><b>6px</b> input radius</span>
+          <span><b>Label</b> above control</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Input -->
+        <article class="specimen" id="input" data-component="input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Input <code class="specimen-tag">.field · .label · .control · .hint</code></h2>
+              <p class="specimen-desc">白底、1px <code>#EAEAEA</code> 边框、6px 圆角与耳语阴影。悬停时边框变为 <code>#D4D4D4</code>，聚焦时变为 <code>#171717</code> 并加上 <code>0 0 0 2px rgba(23,23,23,.08)</code> 光晕。图标通过 <code>.control-wrap.has-icon-left</code> 嵌入。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid">
+                <div class="field">
+                  <label class="label" for="input-name">Project name</label>
+                  <input class="control" id="input-name" type="text" placeholder="acme-dashboard">
+                  <p class="hint">Visible in your dashboard URL.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="input-email">Work email <span class="optional">Required</span></label>
+                  <div class="control-wrap has-icon-left">
+                    <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <input class="control" id="input-email" type="email" placeholder="you@company.com">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="input-id">Workspace ID</label>
+                  <input class="control" id="input-id" type="text" value="ws_8f3c2a91" disabled>
+                  <p class="hint">Managed by your organization.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="input-readonly">Webhook endpoint</label>
+                  <input class="control mono" id="input-readonly" type="text" value="https://api.yunn.dev/hooks/8f3c" readonly>
+                  <p class="hint">Read-only — generated at project creation.</p>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Sizes — 36 / 44 / 48</p>
+                <div class="demo-col demo-max-md" style="align-items: stretch; gap: 10px">
+                  <input class="control control-sm" type="text" placeholder="Small · 36px" aria-label="Small input">
+                  <input class="control" type="text" placeholder="Default · 44px" aria-label="Default input">
+                  <input class="control control-lg" type="text" placeholder="Large · 48px" aria-label="Large input">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 单行短文本一律使用 <code>.field</code> 包裹，标签在上，提示文字在下。</span>
+            <span><b>Avoid</b> 用占位符替代标签、使用彩色聚焦环或超过 8px 的输入框圆角。</span>
+          </div>
+        </article>
+
+        <!-- Input Group -->
+        <article class="specimen" id="input-group" data-component="input-group">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Input Group <code class="specimen-tag">.input-group · .input-addon</code></h2>
+              <p class="specimen-desc">把固定前缀、后缀或嵌入按钮与输入框拼成一个整体。相邻边框通过负外边距折叠为 1px，只保留最外侧的 6px 圆角。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid">
+                <div class="field">
+                  <label class="label" for="ig-slug">Project URL</label>
+                  <div class="input-group">
+                    <span class="input-addon">yunn.dev/</span>
+                    <input class="control" id="ig-slug" type="text" placeholder="acme-dashboard">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="ig-price">Monthly budget</label>
+                  <div class="input-group">
+                    <span class="input-addon">$</span>
+                    <input class="control mono" id="ig-price" type="text" inputmode="decimal" value="120.00">
+                    <span class="input-addon">USD / mo</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="ig-invite">Invite by email</label>
+                  <div class="input-group">
+                    <span class="input-addon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                    <input class="control" id="ig-invite" type="email" placeholder="teammate@company.com">
+                    <button class="btn btn-primary" type="button" data-toast="Invitation sent" data-toast-desc="teammate@company.com can join yunn-ui." data-toast-tone="success">Send invite</button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="ig-domain">Custom domain</label>
+                  <div class="input-group">
+                    <span class="input-addon">https://</span>
+                    <input class="control mono" id="ig-domain" type="text" value="yunn-ui">
+                    <span class="input-addon">.vercel.app</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 固定单位、域名前后缀、或与输入强绑定的单个动作按钮。</span>
+            <span><b>Avoid</b> 在输入组里塞入多个按钮或下拉；那属于工具栏或组合框。</span>
+          </div>
+        </article>
+
+        <!-- Textarea -->
+        <article class="specimen" id="textarea" data-component="textarea">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Textarea <code class="specimen-tag">textarea.control · [data-textarea-count]</code></h2>
+              <p class="specimen-desc">多行文本沿用输入框的全部表面与聚焦规则，最小高度 112px，可纵向拉伸。配合 <code>maxlength</code> 与 <code>data-textarea-count</code> 显示实时字数。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="field">
+                  <label class="label" for="ta-desc">Description <span class="optional">Optional</span></label>
+                  <textarea class="control" id="ta-desc" rows="4" maxlength="160" data-textarea-count="ta-count" placeholder="What does this project do?">A precision monochrome design system for agents.</textarea>
+                  <div class="between">
+                    <p class="hint">Markdown is supported.</p>
+                    <span class="hint mono" id="ta-count">48 / 160</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="ta-disabled">Release notes</label>
+                  <textarea class="control" id="ta-disabled" rows="4" disabled>Locked while a deployment is in progress.</textarea>
+                  <p class="hint">Disabled state uses the Ghost Neutral surface.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 说明、备注、代码片段或多行反馈；超过两行输入时优先于单行 Input。</span>
+            <span><b>Avoid</b> 用 Textarea 收集密码、密钥等敏感信息；不要用横向拉伸。</span>
+          </div>
+        </article>
+
+        <!-- Select -->
+        <article class="specimen" id="select" data-component="select">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Select <code class="specimen-tag">.select-wrap &gt; select.control</code></h2>
+              <p class="specimen-desc">原生 <code>&lt;select&gt;</code> 保留完整的键盘与无障碍能力，通过 <code>.select-wrap</code> 去掉浏览器默认箭头并替换为 14px 的线性下拉图标。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid">
+                <div class="field">
+                  <label class="label" for="sel-region">Region</label>
+                  <div class="select-wrap">
+                    <select class="control" id="sel-region">
+                      <option>Frankfurt (fra1)</option>
+                      <option selected>Hong Kong (hkg1)</option>
+                      <option>San Francisco (sfo1)</option>
+                    </select>
+                  </div>
+                  <p class="hint">Edge functions run closest to your users.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="sel-plan">Plan</label>
+                  <div class="select-wrap">
+                    <select class="control" id="sel-plan">
+                      <optgroup label="Personal">
+                        <option>Hobby</option>
+                        <option selected>Pro</option>
+                      </optgroup>
+                      <optgroup label="Team">
+                        <option>Enterprise</option>
+                      </optgroup>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="sel-size">Small size</label>
+                  <div class="select-wrap">
+                    <select class="control control-sm" id="sel-size">
+                      <option>Auto-detect</option>
+                      <option>Node.js 22</option>
+                      <option>Python 3.12</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="label" for="sel-disabled">Framework preset</label>
+                  <div class="select-wrap">
+                    <select class="control" id="sel-disabled" disabled>
+                      <option>Next.js (locked)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 选项数量有限（通常 ≤ 10）且无需搜索；需要搜索时改用 Combobox。</span>
+            <span><b>Avoid</b> 把下拉当成提交按钮；不要给 <code>&lt;option&gt;</code> 写自定义 HTML。</span>
+          </div>
+        </article>
+
+        <!-- Checkbox -->
+        <article class="specimen" id="checkbox" data-component="checkbox">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Checkbox <code class="specimen-tag">input.checkbox · .choice</code></h2>
+              <p class="specimen-desc">18px 自绘方框，选中与半选状态反转为墨色底白色标记。每个选项由 <code>.choice</code> 标签包裹，可附带标题与说明文字。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="demo-col" style="gap: 16px; align-items: flex-start">
+                  <label class="choice">
+                    <input class="checkbox" type="checkbox" checked>
+                    <span class="choice-text"><span class="choice-title">Production deployments</span></span>
+                  </label>
+                  <label class="choice">
+                    <input class="checkbox" type="checkbox">
+                    <span class="choice-text">
+                      <span class="choice-title">Preview deployments</span>
+                      <span class="choice-desc">Every push to a non-production branch.</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input class="checkbox" type="checkbox" data-indeterminate>
+                    <span class="choice-text">
+                      <span class="choice-title">Notifications (some selected)</span>
+                      <span class="choice-desc">Indeterminate state for partial selection.</span>
+                    </span>
+                  </label>
+                  <label class="choice is-disabled">
+                    <input class="checkbox" type="checkbox" disabled>
+                    <span class="choice-text">
+                      <span class="choice-title">Locked by policy</span>
+                      <span class="choice-desc">Upgrade to Enterprise to change.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="demo-col" style="gap: 10px; align-items: stretch">
+                  <p class="demo-label" style="margin: 0">Grouped in a bordered card</p>
+                  <div class="card">
+                    <div class="card-body" style="display: flex; flex-direction: column; gap: 16px; padding: 20px">
+                      <label class="choice">
+                        <input class="checkbox" type="checkbox" checked>
+                        <span class="choice-text">
+                          <span class="choice-title">Analytics cookies</span>
+                          <span class="choice-desc">Helps us understand how the dashboard is used.</span>
+                        </span>
+                      </label>
+                      <label class="choice">
+                        <input class="checkbox" type="checkbox">
+                        <span class="choice-text">
+                          <span class="choice-title">Marketing emails</span>
+                          <span class="choice-desc">Product updates, at most twice a month.</span>
+                        </span>
+                      </label>
+                      <div class="divider"></div>
+                      <label class="choice">
+                        <input class="checkbox" type="checkbox" checked>
+                        <span class="choice-text"><span class="choice-title">Required transactional emails</span></span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 可同时选择零个、一个或多个独立选项；半选状态用于“全选”父级。</span>
+            <span><b>Avoid</b> 用复选框触发即时生效的设置（请用 Switch），或把多个互斥选项做成复选框。</span>
+          </div>
+        </article>
+
+        <!-- Radio -->
+        <article class="specimen" id="radio" data-component="radio">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Radio <code class="specimen-tag">input.radio · .radio-card</code></h2>
+              <p class="specimen-desc">同一 <code>name</code> 内互斥。标准单选按钮竖向排列并带说明文字；当选项需要更多解释或推荐标记时，使用 <code>.radio-card</code> 卡片，选中时边框变为墨色并外扩 1px。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="field">
+                  <p class="label" id="radio-cadence-label">Billing cadence</p>
+                  <div role="radiogroup" aria-labelledby="radio-cadence-label" class="demo-col" style="gap: 14px; align-items: flex-start">
+                    <label class="choice">
+                      <input class="radio" type="radio" name="cadence" checked>
+                      <span class="choice-text">
+                        <span class="choice-title">Monthly</span>
+                        <span class="choice-desc">$20 per seat, billed monthly.</span>
+                      </span>
+                    </label>
+                    <label class="choice">
+                      <input class="radio" type="radio" name="cadence">
+                      <span class="choice-text">
+                        <span class="choice-title">Yearly</span>
+                        <span class="choice-desc">$16 per seat, billed annually.</span>
+                      </span>
+                    </label>
+                    <label class="choice is-disabled">
+                      <input class="radio" type="radio" name="cadence" disabled>
+                      <span class="choice-text">
+                        <span class="choice-title">Invoice</span>
+                        <span class="choice-desc">Available on Enterprise plans.</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+                <div class="field">
+                  <p class="label">Radio cards</p>
+                  <div class="demo-col" style="gap: 10px; align-items: stretch">
+                    <label class="radio-card">
+                      <input class="radio" type="radio" name="radio-card-plan" checked>
+                      <span class="choice-text" style="flex: 1">
+                        <span class="radio-card-title">Production <span class="badge">Recommended</span></span>
+                        <span class="radio-card-desc">Zero-config edge network with automatic HTTPS and instant rollbacks.</span>
+                      </span>
+                    </label>
+                    <label class="radio-card">
+                      <input class="radio" type="radio" name="radio-card-plan">
+                      <span class="choice-text" style="flex: 1">
+                        <span class="radio-card-title">Self-hosted</span>
+                        <span class="radio-card-desc">Run inside your own VPC with a Docker image and your own storage.</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 2–5 个互斥选项，且默认选项可以安全预选；卡片式适合方案选择。</span>
+            <span><b>Avoid</b> 超过 7 个单选按钮（改用 Select）；不要默认不选任何项。</span>
+          </div>
+        </article>
+
+        <!-- Switch -->
+        <article class="specimen" id="switch" data-component="switch">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Switch <code class="specimen-tag">input.switch · .switch-sm</code></h2>
+              <p class="specimen-desc">用于即时生效的开 / 关设置：关闭时轨道为 <code>#E2E2E2</code>，开启时变为墨色，18px 白色滑块以轻微弹性位移 16px。设置行里通常左文右开关。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="demo-col" style="gap: 18px; align-items: flex-start">
+                  <label class="choice">
+                    <input class="switch" type="checkbox" checked>
+                    <span class="choice-text">
+                      <span class="choice-title">Automatic deployments</span>
+                      <span class="choice-desc">Deploy every push to the production branch.</span>
+                    </span>
+                  </label>
+                  <label class="choice">
+                    <input class="switch" type="checkbox">
+                    <span class="choice-text">
+                      <span class="choice-title">Preview comments</span>
+                      <span class="choice-desc">Post a preview URL on every pull request.</span>
+                    </span>
+                  </label>
+                  <label class="choice is-disabled">
+                    <input class="switch" type="checkbox" disabled>
+                    <span class="choice-text">
+                      <span class="choice-title">SAML SSO</span>
+                      <span class="choice-desc">Available on Enterprise plans.</span>
+                    </span>
+                  </label>
+                </div>
+                <div class="demo-col" style="gap: 10px; align-items: stretch">
+                  <p class="demo-label" style="margin: 0">Small variant · inline settings rows</p>
+                  <div class="card">
+                    <div class="card-body" style="display: flex; flex-direction: column; gap: 14px; padding: 18px 20px">
+                      <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                        <span class="choice-title">Analytics</span>
+                        <input class="switch switch-sm" type="checkbox" checked>
+                      </label>
+                      <div class="divider"></div>
+                      <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                        <span class="choice-title">Error reporting</span>
+                        <input class="switch switch-sm" type="checkbox" checked>
+                      </label>
+                      <div class="divider"></div>
+                      <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                        <span class="choice-title">Usage alerts</span>
+                        <input class="switch switch-sm" type="checkbox">
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 开关切换后立即保存并生效，不需要“保存”按钮。</span>
+            <span><b>Avoid</b> 在需要表单整体提交的设置中使用 Switch；互斥选项不要用开关。</span>
+          </div>
+        </article>
+
+        <!-- Slider -->
+        <article class="specimen" id="slider" data-component="slider">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Slider <code class="specimen-tag">.range-row · input.range[data-range]</code></h2>
+              <p class="specimen-desc">4px 中性轨道配 18px 白底墨色描边滑块。右侧 <code>&lt;output&gt;</code> 通过 <code>data-range-output</code> 与滑块的 <code>id</code> 绑定，拖动时以等宽数字实时更新。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="field">
+                  <label class="label" for="slider-memory">Memory limit <span class="optional">GB</span></label>
+                  <div class="range-row">
+                    <input class="range" id="slider-memory" type="range" min="1" max="16" value="6" step="1" data-range>
+                    <output class="range-value" for="slider-memory" data-range-output="slider-memory">6</output>
+                  </div>
+                  <div class="between hint"><span>1 GB</span><span>16 GB</span></div>
+                </div>
+                <div class="field">
+                  <label class="label" for="slider-timeout">Function timeout <span class="optional">seconds</span></label>
+                  <div class="range-row">
+                    <input class="range" id="slider-timeout" type="range" min="1" max="60" value="10" step="1" data-range disabled>
+                    <output class="range-value" for="slider-timeout" data-range-output="slider-timeout">10</output>
+                  </div>
+                  <p class="hint">Disabled on the Hobby plan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 数值范围连续且大致取值比精确输入更重要（内存、音量、超时）。</span>
+            <span><b>Avoid</b> 金钱、精确编号等需要逐位输入的场景；不要不给范围端点标注。</span>
+          </div>
+        </article>
+
+        <!-- Number Input -->
+        <article class="specimen" id="number-input" data-component="number-input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Number Input <code class="specimen-tag">.number-input · [data-step]</code></h2>
+              <p class="specimen-desc">带左右 40px 步进按钮的等宽数字输入。<code>data-step="-1 | 1"</code> 按钮会按 <code>min</code> / <code>max</code> 夹紧数值，并触发标准 <code>input</code> 事件。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="field">
+                  <label class="label" for="num-seats">Team seats</label>
+                  <div class="number-input">
+                    <button type="button" data-step="-1" aria-label="Decrease seats"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <input id="num-seats" type="number" value="5" min="1" max="50" aria-label="Team seats">
+                    <button type="button" data-step="1" aria-label="Increase seats"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                  <p class="hint">$20 per seat / month · billed yearly.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="num-retries">Retry attempts</label>
+                  <div class="number-input">
+                    <button type="button" data-step="-1" aria-label="Decrease retries"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <input id="num-retries" type="number" value="2" min="0" max="5" aria-label="Retry attempts">
+                    <button type="button" data-step="1" aria-label="Increase retries"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                  <p class="hint">Clamped between 0 and 5.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 需要小范围微调的数量、次数、并发或端口。</span>
+            <span><b>Avoid</b> 把步进器用于大范围金额；始终提供可编辑输入而非只读显示。</span>
+          </div>
+        </article>
+
+        <!-- Search Input -->
+        <article class="specimen" id="search-input" data-component="search-input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Search Input <code class="specimen-tag">.has-icon-left · .control-kbd</code></h2>
+              <p class="specimen-desc">左侧嵌入 16px 搜索图标，右侧用 <code>.control-kbd</code> 放置快捷键提示（<code>/</code>、<code>⌘ K</code>）。既可以作为页面级搜索入口，也可以放在工具栏中做即时过滤。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col demo-max-md" style="align-items: stretch; gap: 14px">
+                <div class="control-wrap has-icon-left has-icon-right">
+                  <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+                  <input class="control" type="search" placeholder="Search projects, deployments…" aria-label="Search deployments">
+                  <span class="control-kbd"><span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></span>
+                </div>
+                <p class="hint">Tip: press <kbd class="kbd">⌘</kbd> <kbd class="kbd">K</kbd> anywhere in this library to open the command palette.</p>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Compact variant inside a toolbar</p>
+                <div class="toolbar demo-max-md">
+                  <div class="control-wrap has-icon-left has-icon-right" style="flex: 1; min-width: 160px">
+                    <span class="control-icon control-icon-left"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <input class="control control-sm" type="search" placeholder="Filter deployments…" aria-label="Filter deployments">
+                    <span class="control-kbd"><kbd class="kbd">/</kbd></span>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-filter"/></svg>Filter</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 列表超过 10 项或存在全局跳转需求；页面级入口优先展示快捷键。</span>
+            <span><b>Avoid</b> 无功能的装饰性搜索框；不要用搜索框代替 Select 做少量固定选项。</span>
+          </div>
+        </article>
+
+        <!-- Password Input -->
+        <article class="specimen" id="password-input" data-component="password-input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Password Input <code class="specimen-tag">[data-password-toggle="input-id"]</code></h2>
+              <p class="specimen-desc">左侧锁图标提示字段性质，右侧 32px 幽灵动作按钮切换明文 / 密文，并同步 <code>aria-pressed</code> 与 <code>aria-label</code>。按钮图标随状态在 <code>eye</code> 与 <code>eye-off</code> 之间切换。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col demo-max-sm" style="align-items: stretch; gap: 18px">
+                <div class="field">
+                  <label class="label" for="pw-password">Password</label>
+                  <div class="control-wrap has-icon-left has-icon-right">
+                    <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                    <input class="control" id="pw-password" type="password" value="yunn-precision-2026" autocomplete="current-password">
+                    <button class="control-icon is-action" type="button" data-password-toggle="pw-password" aria-label="Show password" aria-pressed="false">
+                      <svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg>
+                      <svg class="icon icon-eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+                    </button>
+                  </div>
+                  <p class="hint">Use at least 12 characters with a mix of letters and numbers.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="pw-disabled">Current password</label>
+                  <div class="control-wrap has-icon-left">
+                    <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                    <input class="control" id="pw-disabled" type="password" value="••••••••••••" disabled>
+                  </div>
+                  <p class="hint">Disabled while SSO is enforced.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 登录、注册、修改密码与需要确认的敏感输入。</span>
+            <span><b>Avoid</b> 默认显示明文；不要在输入框下方用彩色强度条，改用文字提示。</span>
+          </div>
+        </article>
+
+        <!-- OTP Input -->
+        <article class="specimen" id="otp-input" data-component="otp-input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">OTP Input <code class="specimen-tag">.otp[data-otp] · .otp-input</code></h2>
+              <p class="specimen-desc">6 位验证码输入：46×52px 的等宽格子，输入后自动跳到下一格，退格回到上一格，粘贴时自动分配到后续格子并过滤非数字字符。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="align-items: flex-start; gap: 16px">
+                <div class="field">
+                  <p class="label" id="otp-label">Verification code</p>
+                  <div class="otp" data-otp role="group" aria-labelledby="otp-label">
+                    <input class="control otp-input" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="1" value="4" aria-label="Digit 1">
+                    <input class="control otp-input" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="Digit 2">
+                    <input class="control otp-input" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="Digit 3">
+                    <input class="control otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+                    <input class="control otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+                    <input class="control otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+                  </div>
+                  <p class="hint">Enter the 6-digit code sent to hello@yunn.dev. It expires in 10 minutes.</p>
+                </div>
+                <div class="cluster">
+                  <span class="hint">Didn’t receive it?</span>
+                  <button class="btn btn-ghost btn-xs" type="button" data-toast="Verification code resent" data-toast-desc="A new 6-digit code is on its way." data-toast-tone="success">Resend code</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 两步验证、短信 / 邮箱验证码与高安全操作确认。</span>
+            <span><b>Avoid</b> 超过 8 位时仍用分格输入（改用普通 Input）；不要阻止粘贴整段验证码。</span>
+          </div>
+        </article>
+
+        <!-- File Upload -->
+        <article class="specimen" id="file-upload" data-component="file-upload">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">File Upload <code class="specimen-tag">.uploader[data-dropzone] · .dropzone · .file-list</code></h2>
+              <p class="specimen-desc">1px 虚线边框的 <code>#FAFAFA</code> 投放区，悬停或拖拽经过时边框收紧为墨色。选择或拖入文件后，<code>yunn.js</code> 会在 <code>.file-list</code> 中列出文件名与格式化后的大小。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="uploader demo-max-md" data-dropzone>
+                <label class="dropzone">
+                  <input class="sr-only" type="file" multiple aria-label="Upload files">
+                  <span class="dropzone-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
+                  <span class="dropzone-title">Drop files here or <u>browse</u></span>
+                  <span class="dropzone-hint">SVG, PNG, JPG or PDF · up to 10 MB each</span>
+                </label>
+                <ul class="file-list" data-file-list>
+                  <li class="file-item">
+                    <svg class="icon file-icon" aria-hidden="true"><use href="#i-file-text"/></svg>
+                    <span class="file-name">design-tokens.pdf</span>
+                    <span class="file-meta">248 KB</span>
+                  </li>
+                  <li class="file-item">
+                    <svg class="icon file-icon" aria-hidden="true"><use href="#i-image"/></svg>
+                    <span class="file-name">hero-grid.png</span>
+                    <span class="file-meta">1.2 MB</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 附件、素材、数据导入等文件选择场景；说明允许的格式与大小上限。</span>
+            <span><b>Avoid</b> 上传后不显示已选文件；不要把上传做成没有反馈的单按钮。</span>
+          </div>
+        </article>
+
+        <!-- Date Input -->
+        <article class="specimen" id="date-input" data-component="date-input">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Date Input <code class="specimen-tag">input[type="date|time|datetime-local|month"].control</code></h2>
+              <p class="specimen-desc">原生日期与时间控件直接套用 <code>.control</code> 的发丝边框、6px 圆角与等宽数字。它们天然支持键盘输入、本地化格式与移动端滚轮；需要范围选择或更丰富的月历交互时，使用 Composites 中的 Calendar。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid">
+                <div class="field">
+                  <label class="label" for="date-start">Start date</label>
+                  <input class="control" id="date-start" type="date" value="2026-12-16">
+                </div>
+                <div class="field">
+                  <label class="label" for="date-time">Deploy at</label>
+                  <input class="control" id="date-time" type="time" value="09:30">
+                </div>
+                <div class="field">
+                  <label class="label" for="date-window">Maintenance window</label>
+                  <input class="control" id="date-window" type="datetime-local" value="2026-12-18T02:00">
+                </div>
+                <div class="field">
+                  <label class="label" for="date-month">Billing month</label>
+                  <input class="control" id="date-month" type="month" value="2026-12">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 单个日期、时间或日期时间点；表单提交需要标准 ISO 字符串时最省心。</span>
+            <span><b>Avoid</b> 用文本框让用户手写日期；跨日期范围选择请组合两个字段或使用 Calendar。</span>
+          </div>
+        </article>
+
+        <!-- Form Layout -->
+        <article class="specimen" id="form-layout" data-component="form-layout">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Form Layout <code class="specimen-tag">.field.is-error · .field.is-success · .field-message</code></h2>
+              <p class="specimen-desc">字段结构固定为：标签（13.5px / 500）→ 控件 → 提示或校验消息。校验状态保持单色：错误时边框变为墨色，消息前放 6px 红色语义微点；成功时边框使用 <code>#D4D4D4</code> 与绿色微点，绝不把整块输入染红。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid">
+                <div class="field">
+                  <label class="label" for="fl-name">Project name</label>
+                  <input class="control" id="fl-name" type="text" value="yunn-ui">
+                  <p class="field-message"><span class="status-dot is-success"></span>Available — yunn-ui.vercel.app is free.</p>
+                </div>
+                <div class="field is-error">
+                  <label class="label" for="fl-slug">Project slug</label>
+                  <input class="control" id="fl-slug" type="text" value="yunn ui!" aria-invalid="true" aria-describedby="fl-slug-msg">
+                  <p class="field-message" id="fl-slug-msg"><span class="status-dot is-danger"></span>Only lowercase letters, numbers and hyphens are allowed.</p>
+                </div>
+                <div class="field">
+                  <label class="label" for="fl-desc">Description <span class="optional">Optional</span></label>
+                  <input class="control" id="fl-desc" type="text" placeholder="A short description">
+                  <p class="hint">Shown on the project overview.</p>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Composed form</p>
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">New project</h3>
+                      <p class="card-desc">Configure the basics. You can change everything later.</p>
+                    </div>
+                    <span class="badge">Draft</span>
+                  </div>
+                  <div class="card-body" style="display: grid; gap: 20px">
+                    <div class="demo-grid demo-grid-2">
+                      <div class="field">
+                        <label class="label" for="fl-proj-name">Project name</label>
+                        <input class="control" id="fl-proj-name" type="text" placeholder="acme-dashboard">
+                      </div>
+                      <div class="field">
+                        <label class="label" for="fl-framework">Framework</label>
+                        <div class="select-wrap">
+                          <select class="control" id="fl-framework">
+                            <option>Next.js</option>
+                            <option>Vite</option>
+                            <option>Astro</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="fl-root">Root directory <span class="optional">Optional</span></label>
+                      <div class="input-group">
+                        <span class="input-addon">./</span>
+                        <input class="control" id="fl-root" type="text" placeholder="apps/web">
+                      </div>
+                      <p class="hint">Leave empty to deploy from the repository root.</p>
+                    </div>
+                    <div class="field">
+                      <label class="label" for="fl-notes">Deployment notes</label>
+                      <textarea class="control" id="fl-notes" rows="3" placeholder="Anything reviewers should know?"></textarea>
+                    </div>
+                    <label class="choice">
+                      <input class="checkbox" type="checkbox" checked>
+                      <span class="choice-text">
+                        <span class="choice-title">Run checks before deploying</span>
+                        <span class="choice-desc">Type-check, lint and unit tests must pass.</span>
+                      </span>
+                    </label>
+                  </div>
+                  <div class="card-footer">
+                    <button class="btn btn-ghost btn-sm" type="button">Save draft</button>
+                    <div class="cluster">
+                      <button class="btn btn-secondary btn-sm" type="button">Cancel</button>
+                      <button class="btn btn-primary btn-sm" type="button" data-toast="Project created" data-toast-desc="acme-dashboard is ready to deploy." data-toast-tone="success">Create project</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 任何超过 3 个字段的表单：两列栅格收集短字段，整行字段放长文本；主提交按钮置于右下角。</span>
+            <span><b>Avoid</b> 彩色错误边框或整块红色背景；错误消息必须说明如何修复，而不是只写 “Invalid”。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

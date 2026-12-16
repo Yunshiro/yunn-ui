@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Navigation · Yunn UI</title>
+  <meta name="description" content="Yunn UI Navigation：Navbar、Sidebar Nav、Tabs、Segmented Control、Breadcrumb、Pagination、Steps、Dropdown Menu、Toolbar、TOC 与 Footer。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="navigation">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 05</p>
+          <span class="doc-hero-index">11 components</span>
+        </div>
+        <h1>Navigation</h1>
+        <p class="lede">从顶部导航到步骤条与下拉菜单。当前位置永远清晰，悬停只做轻微的表面提亮，激活态使用墨色或发丝线强调。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>11</b> components</span>
+          <span><b>aria-current</b> for active state</span>
+          <span><b>≥ 44px</b> touch targets</span>
+          <span><b>Keyboard</b> ready</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Navbar -->
+        <article class="specimen" id="navbar" data-component="navbar">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Navbar <code class="specimen-tag">.nav · .nav-inner · .nav-link</code></h2>
+              <p class="specimen-desc">60px 高的顶部导航：半透明白底 + 12px 背景模糊、底部 1px 发丝线。左侧品牌标记，中间 2–5 个一级链接（当前页使用 <code>aria-current="page"</code>），右侧放置搜索、通知与头像。产品中默认吸顶；示例中加 <code>.is-static</code> 避免文档内吸顶。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="frame">
+                <nav class="nav is-static" aria-label="Example product navigation">
+                  <div class="nav-inner">
+                    <a class="nav-brand" href="#navbar"><span class="nav-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme</a>
+                    <div class="nav-links">
+                      <a class="nav-link is-active" href="#navbar" aria-current="page">Overview</a>
+                      <a class="nav-link" href="#navbar">Deployments</a>
+                      <a class="nav-link" href="#navbar">Analytics</a>
+                      <a class="nav-link" href="#navbar">Settings</a>
+                    </div>
+                    <div class="nav-actions">
+                      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Search" data-tooltip="Search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+                      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Notifications" data-tooltip="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+                      <span class="avatar avatar-sm">MK</span>
+                    </div>
+                  </div>
+                </nav>
+                <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px">
+                  <div>
+                    <div class="t-h3">Overview</div>
+                    <p class="hint" style="margin-top: 4px">Last deployed 2 minutes ago from <span class="mono">main</span>.</p>
+                  </div>
+                  <div class="cluster">
+                    <span class="badge"><span class="status-dot is-success"></span>Ready</span>
+                    <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"/></svg>Deploy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 营销站点与产品顶层导航；一级入口不超过 5 个，保持单行。</span>
+            <span><b>Avoid</b> 给导航加彩色底或重阴影；移动端把全部链接硬塞进一行（折叠为菜单按钮）。</span>
+          </div>
+        </article>
+
+        <!-- Sidebar Nav -->
+        <article class="specimen" id="sidebar-nav" data-component="sidebar-nav">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Sidebar Nav <code class="specimen-tag">.side-nav · .side-nav-label · .side-link</code></h2>
+              <p class="specimen-desc">232px 的 <code>#FAFAFA</code> 侧栏，按分组标签组织链接。每个链接 32–34px 高、10px 圆角内嵌；激活项表现为 <code>#F5F5F5</code> 底色与墨色文字，图标同步变深。计数使用右侧 <code>.badge-count</code>，底部固定用户信息。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="app-shell">
+                <aside class="app-sidebar">
+                  <div class="app-brand"><span class="brand-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme<span class="badge">Pro</span></div>
+                  <nav class="app-nav side-nav" aria-label="Workspace">
+                    <p class="side-nav-label">Workspace</p>
+                    <a class="side-link is-active" href="#sidebar-nav" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Overview</a>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Projects</a>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Deployments<span class="badge-count">4</span></a>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-bar-chart"/></svg>Analytics</a>
+                    <p class="side-nav-label">Settings</p>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Team</a>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg>Billing</a>
+                    <a class="side-link" href="#sidebar-nav"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+                  </nav>
+                  <div class="app-user">
+                    <span class="avatar avatar-sm">MK</span>
+                    <div style="min-width: 0"><div class="app-user-name">Mika Kato</div><div class="app-user-mail">mika@acme.dev</div></div>
+                  </div>
+                </aside>
+                <div class="app-main">
+                  <div class="app-topbar">
+                    <div class="app-topbar-left"><span class="app-topbar-title">Overview</span><span class="badge">Production</span></div>
+                    <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="More actions" data-tooltip="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                  </div>
+                  <div class="app-content is-subtle">
+                    <div class="card">
+                      <div class="card-body">
+                        <p class="hint">Sidebar navigation lives in the 232px <code>.app-sidebar</code> rail of <code>.app-shell</code>. On screens under 820px it collapses so content keeps the full width.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 后台、控制台与文档站的主导航；分组控制在 2–4 个，每组 3–7 项。</span>
+            <span><b>Avoid</b> 用彩色图标区分模块；不要把所有二级页面都平铺在侧栏里。</span>
+          </div>
+        </article>
+
+        <!-- Tabs -->
+        <article class="specimen" id="tabs" data-component="tabs">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Tabs <code class="specimen-tag">.tabs[data-tabs] · [role="tab"] · [role="tabpanel"]</code></h2>
+              <p class="specimen-desc">下划线标签页用于同一实体的不同视图：选中项为墨色文字 + 2px 墨色下划线。<code>.tabs-pills</code> 是 32px 的胶囊变体，适合表单或设置分区。方向键、Home / End 在标签间移动，面板自动切换 <code>hidden</code>。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="tabs demo-max-lg" data-tabs>
+                <div class="tab-list" role="tablist" aria-label="Project settings">
+                  <button class="tab" role="tab" id="nav-tab-overview" aria-controls="nav-panel-overview" aria-selected="true">Overview</button>
+                  <button class="tab" role="tab" id="nav-tab-deployments" aria-controls="nav-panel-deployments" aria-selected="false" tabindex="-1">Deployments <span class="badge-count">12</span></button>
+                  <button class="tab" role="tab" id="nav-tab-analytics" aria-controls="nav-panel-analytics" aria-selected="false" tabindex="-1">Analytics</button>
+                  <button class="tab" role="tab" id="nav-tab-settings" aria-controls="nav-panel-settings" aria-selected="false" tabindex="-1">Settings</button>
+                </div>
+                <div class="tab-panel" role="tabpanel" id="nav-panel-overview" aria-labelledby="nav-tab-overview" tabindex="0">
+                  <p class="prose" style="font-size: 14px">yunn-ui is a static component library deployed to the edge. Preview deployments are created for every push.</p>
+                </div>
+                <div class="tab-panel" role="tabpanel" id="nav-panel-deployments" aria-labelledby="nav-tab-deployments" tabindex="0" hidden>
+                  <p class="prose" style="font-size: 14px">12 deployments in the last 30 days. The latest production build finished in 42 seconds.</p>
+                </div>
+                <div class="tab-panel" role="tabpanel" id="nav-panel-analytics" aria-labelledby="nav-tab-analytics" tabindex="0" hidden>
+                  <p class="prose" style="font-size: 14px">1,284 requests served from the edge this month with a p95 latency of 38 ms.</p>
+                </div>
+                <div class="tab-panel" role="tabpanel" id="nav-panel-settings" aria-labelledby="nav-tab-settings" tabindex="0" hidden>
+                  <p class="prose" style="font-size: 14px">Manage domains, environment variables and build settings for this project.</p>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Pill variant</p>
+                <div class="tabs tabs-pills" data-tabs>
+                  <div class="tab-list" role="tablist" aria-label="Billing period">
+                    <button class="tab" role="tab" id="nav-ptab-monthly" aria-controls="nav-ppanel-monthly" aria-selected="true">Monthly</button>
+                    <button class="tab" role="tab" id="nav-ptab-yearly" aria-controls="nav-ppanel-yearly" aria-selected="false" tabindex="-1">Yearly <span class="badge-count">−20%</span></button>
+                  </div>
+                  <div class="tab-panel" role="tabpanel" id="nav-ppanel-monthly" aria-labelledby="nav-ptab-monthly" tabindex="0">
+                    <p class="prose" style="font-size: 14px">Flexible monthly billing. Cancel anytime.</p>
+                  </div>
+                  <div class="tab-panel" role="tabpanel" id="nav-ppanel-yearly" aria-labelledby="nav-ptab-yearly" tabindex="0" hidden>
+                    <p class="prose" style="font-size: 14px">Save 20% with yearly billing. Two months free.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 2–6 个同级视图共享同一页面上下文；切换不应丢失页面滚动位置。</span>
+            <span><b>Avoid</b> 用标签页做多步表单流程的步骤指示；不要把标签页嵌套超过两层。</span>
+          </div>
+        </article>
+
+        <!-- Segmented Control -->
+        <article class="specimen" id="segmented" data-component="segmented">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Segmented Control <code class="specimen-tag">.segmented · .segmented-block · .segmented-sm</code></h2>
+              <p class="specimen-desc">纯 CSS 实现的单选分段器：隐藏的原生 <code>radio</code> 与 <code>label</code> 绑定，天然支持键盘与无障碍。选中项浮起为白底 + 耳语阴影，轨道为 <code>#F5F5F5</code>。适合时间范围、视图模式与少量互斥筛选。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 20px; align-items: flex-start">
+                <div class="segmented" role="radiogroup" aria-label="View">
+                  <input type="radio" name="seg-view" id="seg-list" checked><label for="seg-list"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"/></svg>List</label>
+                  <input type="radio" name="seg-view" id="seg-grid"><label for="seg-grid"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-layout-grid"/></svg>Grid</label>
+                  <input type="radio" name="seg-view" id="seg-board"><label for="seg-board"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-kanban"/></svg>Board</label>
+                </div>
+                <div class="demo-max-sm" style="width: 100%">
+                  <p class="demo-label">Block variant</p>
+                  <div class="segmented segmented-block" role="radiogroup" aria-label="Plan">
+                    <input type="radio" name="seg-plan" id="seg-hobby" checked><label for="seg-hobby">Hobby</label>
+                    <input type="radio" name="seg-plan" id="seg-pro"><label for="seg-pro">Pro</label>
+                    <input type="radio" name="seg-plan" id="seg-ent"><label for="seg-ent">Enterprise</label>
+                  </div>
+                </div>
+                <div>
+                  <p class="demo-label">Small variant</p>
+                  <div class="segmented segmented-sm" role="radiogroup" aria-label="Time range">
+                    <input type="radio" name="seg-range" id="seg-24h" checked><label for="seg-24h">24h</label>
+                    <input type="radio" name="seg-range" id="seg-7d"><label for="seg-7d">7d</label>
+                    <input type="radio" name="seg-range" id="seg-30d"><label for="seg-30d">30d</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 2–4 个互斥选项需要一眼看全，例如时间范围、视图切换或环境筛选。</span>
+            <span><b>Avoid</b> 选项超过 5 个（改用 Select）；不要在分段器里混用图标与长文本。</span>
+          </div>
+        </article>
+
+        <!-- Breadcrumb -->
+        <article class="specimen" id="breadcrumb" data-component="breadcrumb">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Breadcrumb <code class="specimen-tag">.breadcrumb · aria-current="page"</code></h2>
+              <p class="specimen-desc">13px 的层级路径，分隔符为 14px 的 <code>#8F8F8F</code> 右尖括号。祖先节点为 <code>#666666</code>，悬停变墨色；当前页为墨色 500 字重并使用 <code>aria-current="page"</code>。首页用图标表示并保留 <code>.sr-only</code> 文本。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb">
+                  <li><a href="#breadcrumb"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-home"/></svg><span class="sr-only">Home</span></a></li>
+                  <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                  <li><a href="#breadcrumb">Projects</a></li>
+                  <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                  <li><a href="#breadcrumb">yunn-ui</a></li>
+                  <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                  <li><span aria-current="page">Settings</span></li>
+                </ol>
+              </nav>
+              <p class="demo-note">Place inside <code>.page-head</code> above the page title, never as the primary navigation.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 层级深度 ≥ 2 的详情页、设置页与文档；移动端可只保留最后两级。</span>
+            <span><b>Avoid</b> 超过 5 级路径；不要把面包屑当作主导航使用。</span>
+          </div>
+        </article>
+
+        <!-- Pagination -->
+        <article class="specimen" id="pagination" data-component="pagination">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Pagination <code class="specimen-tag">.pagination · .page-btn · .page-ellipsis</code></h2>
+              <p class="specimen-desc">34px 的等宽数字按钮；当前页反相为墨色底白字，悬停为 <code>#F5F5F5</code>。页码过多时用省略号折叠中间页；也可以只用上一页 / 下一页配结果计数。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 20px; align-items: flex-start">
+                <nav class="pagination" aria-label="Pagination">
+                  <button class="page-btn" type="button" aria-label="Previous page" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                  <button class="page-btn" type="button" aria-current="page" aria-label="Page 1">1</button>
+                  <button class="page-btn" type="button" aria-label="Page 2">2</button>
+                  <button class="page-btn" type="button" aria-label="Page 3">3</button>
+                  <span class="page-ellipsis" aria-hidden="true">…</span>
+                  <button class="page-btn" type="button" aria-label="Page 12">12</button>
+                  <button class="page-btn" type="button" aria-label="Next page"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                </nav>
+                <div class="between demo-max-md" style="width: 100%">
+                  <span class="hint">Page 1 of 12 · 284 results</span>
+                  <div class="cluster" style="gap: 6px">
+                    <button class="btn btn-secondary btn-sm" type="button" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg>Previous</button>
+                    <button class="btn btn-secondary btn-sm" type="button">Next<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 表格、卡片列表与搜索结果超过一页；在表格中使用时放在 <code>.table-footer</code> 右侧。</span>
+            <span><b>Avoid</b> 同时显示页码和跳转输入框；移动端优先保留上一页 / 下一页与计数。</span>
+          </div>
+        </article>
+
+        <!-- Steps -->
+        <article class="specimen" id="steps" data-component="steps">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Steps <code class="specimen-tag">.steps · .step.is-done · .step.is-current · .steps-vertical</code></h2>
+              <p class="specimen-desc">26px 的圆形步骤标记：已完成项为墨色实心 + 白色对勾，当前项为白底墨色边框并带 3px 中性光圈，未开始项为发丝边框 + 灰色编号。连接线在已完成段变为墨色。支持水平与垂直两种排布。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Horizontal</p>
+                <ol class="steps" aria-label="Deployment setup">
+                  <li class="step is-done">
+                    <span class="step-marker"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <div class="step-body"><div class="step-title">Connect repository</div><div class="step-desc">yunn-dev/yunn-ui</div></div>
+                  </li>
+                  <li class="step-line is-done" aria-hidden="true"></li>
+                  <li class="step is-done">
+                    <span class="step-marker"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <div class="step-body"><div class="step-title">Configure build</div><div class="step-desc">Next.js · Node 22</div></div>
+                  </li>
+                  <li class="step-line is-done" aria-hidden="true"></li>
+                  <li class="step is-current" aria-current="step">
+                    <span class="step-marker">3</span>
+                    <div class="step-body"><div class="step-title">Review &amp; deploy</div><div class="step-desc">Production · main</div></div>
+                  </li>
+                  <li class="step-line" aria-hidden="true"></li>
+                  <li class="step">
+                    <span class="step-marker">4</span>
+                    <div class="step-body"><div class="step-title">Invite team</div><div class="step-desc">Optional</div></div>
+                  </li>
+                </ol>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Vertical</p>
+                <ol class="steps steps-vertical demo-max-sm" aria-label="Release checklist">
+                  <li class="step is-done">
+                    <span class="step-marker"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <div class="step-body"><div class="step-title">Freeze changes</div><div class="step-desc">main branch locked for release.</div></div>
+                  </li>
+                  <li class="step is-done">
+                    <span class="step-marker"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg></span>
+                    <div class="step-body"><div class="step-title">Build &amp; verify</div><div class="step-desc">All checks passed in 42s.</div></div>
+                  </li>
+                  <li class="step is-current" aria-current="step">
+                    <span class="step-marker">3</span>
+                    <div class="step-body"><div class="step-title">Promote to production</div><div class="step-desc">Assign domains and roll out gradually.</div></div>
+                  </li>
+                  <li class="step">
+                    <span class="step-marker">4</span>
+                    <div class="step-body"><div class="step-title">Announce release</div><div class="step-desc">Post changelog and notify the team.</div></div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 3–5 步的线性流程，例如引导、结账、部署向导；步骤标题用动词短语。</span>
+            <span><b>Avoid</b> 在步骤条里放超过 6 步；不要让用户点击未来步骤直接跳转。</span>
+          </div>
+        </article>
+
+        <!-- Dropdown Menu -->
+        <article class="specimen" id="dropdown" data-component="dropdown">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Dropdown Menu <code class="specimen-tag">.dropdown[data-dropdown] · [data-dropdown-trigger] · .dropdown-menu</code></h2>
+              <p class="specimen-desc">点击触发按钮展开的菜单浮层：白底、发丝边框、10px 圆角与 <code>--shadow-pop</code>。支持分组标签、分隔线、图标、右对齐快捷键、复选菜单项（<code>role="menuitemcheckbox"</code>，点击切换对勾并保持展开）与危险操作。点击外部或按 Esc 关闭，方向键在菜单项间移动。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row" style="gap: 14px; align-items: flex-start">
+                <div class="dropdown" data-dropdown>
+                  <button class="btn btn-secondary btn-sm" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false">Project actions<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                  <div class="dropdown-menu" role="menu" aria-label="Project actions">
+                    <p class="dropdown-label">Project</p>
+                    <button class="dropdown-item" type="button" role="menuitem" data-toast="Opening yunn-ui" data-toast-desc="https://yunn-ui.vercel.app" data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Open in new tab<span class="dropdown-shortcut">⌘ ↵</span></button>
+                    <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://yunn-ui.vercel.app"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL<span class="dropdown-shortcut">⌘ C</span></button>
+                    <button class="dropdown-item" type="button" role="menuitem" data-toast="Duplicate started" data-toast-desc="Creating yunn-ui-copy…" data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Duplicate project</button>
+                    <button class="dropdown-item is-disabled" type="button" role="menuitem" disabled><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Transfer ownership</button>
+                    <div class="dropdown-separator" role="separator"></div>
+                    <p class="dropdown-label">Danger zone</p>
+                    <button class="dropdown-item is-destructive" type="button" role="menuitem" data-toast="Delete requires confirmation" data-toast-desc="Use the Confirm Dialog pattern for destructive actions." data-toast-tone="warning"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Delete project…</button>
+                  </div>
+                </div>
+
+                <div class="dropdown" data-dropdown>
+                  <button class="btn btn-secondary btn-sm" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sliders"/></svg>Columns<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                  <div class="dropdown-menu" role="menu" aria-label="Visible columns" style="min-width: 196px">
+                    <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true" data-keep-open>Project<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                    <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true" data-keep-open>Status<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                    <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="false" data-keep-open>Region<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                    <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="false" data-keep-open>Build time<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  </div>
+                </div>
+
+                <div class="dropdown" data-dropdown>
+                  <button class="btn btn-ghost btn-sm" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="avatar avatar-xs">MK</span>Mika Kato<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                  <div class="dropdown-menu dropdown-menu-end" role="menu" aria-label="Account">
+                    <p class="dropdown-label">mika@acme.dev</p>
+                    <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Profile</button>
+                    <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg>Billing<span class="dropdown-shortcut">⌘ B</span></button>
+                    <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings<span class="dropdown-shortcut">⌘ ,</span></button>
+                    <div class="dropdown-separator" role="separator"></div>
+                    <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg>Support</button>
+                    <button class="dropdown-item" type="button" role="menuitem" data-toast="Signed out" data-toast-desc="You have been signed out of this demo." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-log-out"/></svg>Sign out</button>
+                  </div>
+                </div>
+              </div>
+              <p class="demo-note">Click a trigger, then use <kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> to move, <kbd class="kbd">Enter</kbd> to choose and <kbd class="kbd">Esc</kbd> to close.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 行尾的次级操作、账户菜单、列显隐与筛选设置；菜单项是动词短语。</span>
+            <span><b>Avoid</b> 把唯一的主操作藏进菜单；菜单项超过 10 个时改用分组页面或命令面板。</span>
+          </div>
+        </article>
+
+        <!-- Toolbar -->
+        <article class="specimen" id="toolbar" data-component="toolbar">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Toolbar <code class="specimen-tag">.toolbar · .toolbar-group · .divider-v</code></h2>
+              <p class="specimen-desc">列表与画布上方的操作条：白底、发丝边框、12px 圆角，左右两组控件用 <code>justify-content: space-between</code> 分开。左侧放搜索、筛选与视图切换，右侧放图标动作与唯一的主按钮；组内用垂直发丝线分隔不同性质的控件。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="toolbar">
+                <div class="toolbar-group">
+                  <div class="control-wrap has-icon-left" style="width: 190px; max-width: 100%">
+                    <span class="control-icon control-icon-left"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <input class="control control-sm" type="search" placeholder="Search deployments…" aria-label="Search deployments">
+                  </div>
+                  <span class="divider-v" aria-hidden="true"></span>
+                  <div class="segmented segmented-sm" role="radiogroup" aria-label="Environment">
+                    <input type="radio" name="tb-env" id="tb-all" checked><label for="tb-all">All</label>
+                    <input type="radio" name="tb-env" id="tb-prod"><label for="tb-prod">Production</label>
+                    <input type="radio" name="tb-env" id="tb-prev"><label for="tb-prev">Preview</label>
+                  </div>
+                  <div class="dropdown" data-dropdown>
+                    <button class="btn btn-secondary btn-sm" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-filter"/></svg>Status<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div class="dropdown-menu" role="menu" aria-label="Filter by status" style="min-width: 180px">
+                      <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="true" data-keep-open>Ready<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                      <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="false" data-keep-open>Building<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                      <button class="dropdown-item" type="button" role="menuitemcheckbox" aria-checked="false" data-keep-open>Error<svg class="icon icon-sm dropdown-check" aria-hidden="true"><use href="#i-check"/></svg></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="toolbar-group">
+                  <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Refresh" data-tooltip="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                  <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Export CSV" data-tooltip="Export CSV"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></button>
+                  <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg>New project</button>
+                </div>
+              </div>
+              <p class="demo-note">On narrow viewports the two groups wrap onto separate lines without changing their internal order.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 数据表、看板、文件列表与画布上方的紧凑操作区。</span>
+            <span><b>Avoid</b> 在工具栏里放超过 8 个控件；主按钮只留一个，其余降级为幽灵图标按钮。</span>
+          </div>
+        </article>
+
+        <!-- TOC -->
+        <article class="specimen" id="toc" data-component="toc">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Table of Contents <code class="specimen-tag">.toc · a.is-active</code></h2>
+              <p class="specimen-desc">1px 发丝竖线 + 2px 墨色激活标记的页内锚点列表，13px 文字，行高宽松。当前章节文字变墨色并加粗；配合滚动监听（本库的 <code>docs.js</code> 使用 <code>data-spy</code>）高亮所在章节。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <nav class="toc demo-max-xs" aria-label="On this page">
+                  <a href="#toc" class="is-active" aria-current="true">Overview</a>
+                  <a href="#toc">Design principles</a>
+                  <a href="#toc">Component anatomy</a>
+                  <a href="#toc">States &amp; accessibility</a>
+                  <a href="#toc">Related patterns</a>
+                </nav>
+                <div>
+                  <p class="prose" style="font-size: 14px">Use <code>.toc</code> on long-form documentation, changelogs and specification pages. The rail stays subtle: 1px <code>#EAEAEA</code> by default, switching to 2px ink only for the active anchor.</p>
+                  <p class="prose" style="font-size: 14px; margin-top: 12px">Sticky positioning works well in a 220px column beside a 64ch prose column.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 超过 3 屏的文档或规范页面，右侧或左侧 200–240px 的粘性栏。</span>
+            <span><b>Avoid</b> 在目录里嵌套超过两级；短页面（&lt; 3 个章节）不需要目录。</span>
+          </div>
+        </article>
+
+        <!-- Footer -->
+        <article class="specimen" id="footer" data-component="footer">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Footer <code class="specimen-tag">.footer · .footer-grid · .footer-col · .footer-bottom</code></h2>
+              <p class="specimen-desc">四列发丝页脚：品牌与状态说明列（1.5fr）+ 三列链接。列标题为 10.5px 等宽大写灰字，链接为 13.5px <code>#666666</code>。底部栏以发丝线分隔，放版权、法务链接与版本号等宽文字。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo is-flush" data-specimen-demo>
+              <footer class="footer" style="border-top: 0">
+                <div class="footer-grid">
+                  <div class="footer-col">
+                    <a class="nav-brand" href="#footer"><span class="nav-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme</a>
+                    <p class="hint" style="margin-top: 12px; max-width: 30ch">Precision infrastructure for teams that ship on the edge.</p>
+                    <span class="status" style="margin-top: 16px"><span class="status-dot is-success"></span>All systems operational</span>
+                  </div>
+                  <div class="footer-col">
+                    <p class="footer-title">Product</p>
+                    <ul>
+                      <li><a href="#footer">Deployments</a></li>
+                      <li><a href="#footer">Analytics</a></li>
+                      <li><a href="#footer">Edge Network</a></li>
+                      <li><a href="#footer">Pricing</a></li>
+                    </ul>
+                  </div>
+                  <div class="footer-col">
+                    <p class="footer-title">Resources</p>
+                    <ul>
+                      <li><a href="#footer">Documentation</a></li>
+                      <li><a href="#footer">Guides</a></li>
+                      <li><a href="#footer">Changelog</a></li>
+                      <li><a href="#footer">Status</a></li>
+                    </ul>
+                  </div>
+                  <div class="footer-col">
+                    <p class="footer-title">Company</p>
+                    <ul>
+                      <li><a href="#footer">About</a></li>
+                      <li><a href="#footer">Customers</a></li>
+                      <li><a href="#footer">Careers</a></li>
+                      <li><a href="#footer">Contact</a></li>
+                    </ul>
+                  </div>
+                </div>
+                <div class="footer-bottom">
+                  <span>© 2026 Acme Labs, Inc.</span>
+                  <span class="cluster" style="gap: 16px"><a href="#footer">Privacy</a><a href="#footer">Terms</a><span class="mono">v2.4.0</span></span>
+                </div>
+              </footer>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 营销站点与公开文档的底部；列数控制在 4 列以内，链接组按用户任务组织。</span>
+            <span><b>Avoid</b> 在页脚堆叠超大品牌字标、订阅弹窗或社交图标墙；不要使用深色底（用 CTA Band 承担深色收尾）。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yunn UI — Precision Monochrome Design System for Agents</title>
+  <meta name="description" content="Yunn UI：基于 Vercel Geist Light 美学的纯 HTML / CSS 组件设计库，72 个组件、12 个页面、零构建，为 AI Agent 而生。">
+  <link rel="stylesheet" href="assets/yunn.css">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body data-root="" data-page="index">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+
+      <!-- Hero -->
+      <section class="hero home-hero crosshair-host" aria-labelledby="home-title">
+        <div class="hero-main home-hero-main stagger">
+          <span class="pill"><span class="status-dot is-live is-pulse"></span>Yunn Design Collection · #11</span>
+          <h1 class="home-hero-title" id="home-title">Precision,<br><em>distilled.</em></h1>
+          <p class="home-hero-sub">Yunn UI 是一套以 Vercel Geist Light 为蓝本的纯 HTML / CSS 组件设计库。72 个组件、12 个页面、零构建步骤——每一段标记都可以被 Agent 直接读取、复制与组合。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="components/actions.html">Browse components<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-secondary" href="foundations.html">Read foundations</a>
+          </div>
+          <div class="hero-meta">
+            <span><span class="status-dot is-success"></span>72 components</span>
+            <span><span class="status-dot"></span>12 pages</span>
+            <span><span class="status-dot"></span>0 dependencies</span>
+          </div>
+        </div>
+
+        <div class="hero-side home-hero-side">
+          <div class="frame">
+            <div class="frame-chrome">
+              <span class="frame-dots"><span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span></span>
+              <span class="frame-title">yunn-ui / deployments</span>
+              <span class="badge" style="margin-left:auto">Production</span>
+            </div>
+            <div class="frame-body hero-frame-body">
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 14px;border-bottom:1px solid var(--border-hairline)">
+                <div>
+                  <div class="stat-label">Build time · p95</div>
+                  <div class="stat-value" style="font-size:30px;margin-top:5px">42<span style="font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink-muted);margin-left:2px">s</span></div>
+                </div>
+                <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Build time trending down">
+                  <path class="sparkline-area" d="M2 28 L16 24 L30 26 L44 18 L58 20 L72 12 L86 15 L100 8 L110 6 L110 36 L2 36 Z"/>
+                  <path d="M2 28 L16 24 L30 26 L44 18 L58 20 L72 12 L86 15 L100 8 L110 6"/>
+                </svg>
+              </div>
+              <div class="hero-frame-list">
+                <div class="hero-frame-row">
+                  <span class="status-dot is-live is-pulse"></span>
+                  <span class="row-title">yunn-ui</span>
+                  <span class="badge">main</span>
+                  <span class="mono">just now</span>
+                </div>
+                <div class="hero-frame-row">
+                  <span class="status-dot is-success"></span>
+                  <span class="row-title">docs-portal</span>
+                  <span class="badge">main</span>
+                  <span class="mono">2h ago</span>
+                </div>
+                <div class="hero-frame-row">
+                  <span class="status-dot is-success"></span>
+                  <span class="row-title">tokens-builder</span>
+                  <span class="badge">main</span>
+                  <span class="mono">6h ago</span>
+                </div>
+                <div class="hero-frame-row">
+                  <span class="status-dot is-warning"></span>
+                  <span class="row-title">registry-sync</span>
+                  <span class="badge">preview</span>
+                  <span class="mono">1d ago</span>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--border-hairline);background:var(--bg-subtle)">
+                <span class="status"><span class="status-dot is-live"></span>All systems operational</span>
+                <span class="link-arrow" style="font-size:12.5px">Details<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="home-stats" aria-label="Library statistics">
+        <div class="home-stat"><div class="stat-label">Components</div><div class="stat-value">72</div></div>
+        <div class="home-stat"><div class="stat-label">Pages</div><div class="stat-value">12</div></div>
+        <div class="home-stat"><div class="stat-label">Grid precision</div><div class="stat-value">1px</div></div>
+        <div class="home-stat"><div class="stat-label">Dependencies</div><div class="stat-value">0</div></div>
+      </section>
+
+      <!-- Catalog -->
+      <section class="home-section crosshair-host" id="catalog" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">01 — Catalog</p>
+            <h2 id="catalog-title" style="margin-top:12px">Every component, one hairline away.</h2>
+          </div>
+          <p>按开源组件库的完整分类组织：操作、表单、数据展示、导航、反馈、复合组件、布局与页面模式。点击任意卡片进入预览，右上角一次点击即可复制干净的 HTML。</p>
+        </div>
+
+        <div class="catalog-grid">
+          <a class="catalog-card" href="foundations.html">
+            <div class="catalog-card-head"><span class="catalog-num">01</span><span class="badge">8 sections</span></div>
+            <h3>Foundations</h3>
+            <p>色彩、字体、间距、圆角、高度、动效、图标与发丝网格。</p>
+            <ul class="catalog-list"><li>Color</li><li>Typography</li><li>Spacing</li><li>Radius</li><li>Elevation</li><li>Motion</li><li>Icons</li><li>Grid</li></ul>
+            <span class="link-arrow">Open foundations<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/actions.html">
+            <div class="catalog-card-head"><span class="catalog-num">02</span><span class="badge">6 components</span></div>
+            <h3>Actions</h3>
+            <p>每个视图只保留一个明确的墨色主操作，其余动作以发丝线退后。</p>
+            <ul class="catalog-list"><li>Button</li><li>Icon Button</li><li>Button Group</li><li>Split Button</li><li>Copy Button</li><li>Link</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/forms.html">
+            <div class="catalog-card-head"><span class="catalog-num">03</span><span class="badge">15 components</span></div>
+            <h3>Forms</h3>
+            <p>标签在上、发丝边框、6px 圆角，聚焦时边框收紧为墨色。</p>
+            <ul class="catalog-list"><li>Input</li><li>Input Group</li><li>Textarea</li><li>Select</li><li>Checkbox</li><li>Radio</li><li>Switch</li><li>Slider</li><li>Number Input</li><li>Search Input</li><li>Password Input</li><li>OTP Input</li><li>File Upload</li><li>Date Input</li><li>Form Layout</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/data-display.html">
+            <div class="catalog-card-head"><span class="catalog-num">04</span><span class="badge">15 components</span></div>
+            <h3>Data Display</h3>
+            <p>等宽数字、共享边框表格与克制的骨架屏，让数据成为主角。</p>
+            <ul class="catalog-list"><li>Avatar</li><li>Badge</li><li>Tag</li><li>Status</li><li>Kbd</li><li>Table</li><li>Description List</li><li>Stat</li><li>Progress</li><li>Skeleton</li><li>Empty State</li><li>Timeline</li><li>Code Block</li><li>Carousel</li><li>Chart</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/navigation.html">
+            <div class="catalog-card-head"><span class="catalog-num">05</span><span class="badge">11 components</span></div>
+            <h3>Navigation</h3>
+            <p>从顶部导航到步骤条与下拉菜单，层级清晰、状态可辨。</p>
+            <ul class="catalog-list"><li>Navbar</li><li>Sidebar Nav</li><li>Tabs</li><li>Segmented</li><li>Breadcrumb</li><li>Pagination</li><li>Steps</li><li>Dropdown</li><li>Toolbar</li><li>TOC</li><li>Footer</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/feedback.html">
+            <div class="catalog-card-head"><span class="catalog-num">06</span><span class="badge">10 components</span></div>
+            <h3>Feedback</h3>
+            <p>提示、弹层与结果页：颜色只出现在 6px 的语义微点里。</p>
+            <ul class="catalog-list"><li>Alert</li><li>Banner</li><li>Toast</li><li>Dialog</li><li>Confirm Dialog</li><li>Drawer</li><li>Popover</li><li>Tooltip</li><li>Loading</li><li>Result</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/composites.html">
+            <div class="catalog-card-head"><span class="catalog-num">07</span><span class="badge">7 components</span></div>
+            <h3>Composites</h3>
+            <p>带真实交互的复合组件：⌘K 命令面板、日历、组合框与树。</p>
+            <ul class="catalog-list"><li>Accordion</li><li>Command Palette</li><li>Calendar</li><li>Combobox</li><li>Transfer</li><li>Sortable List</li><li>Tree</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="components/layout.html">
+            <div class="catalog-card-head"><span class="catalog-num">08</span><span class="badge">8 components</span></div>
+            <h3>Layout</h3>
+            <p>标志性的发丝框架、十字准星交点与应用外壳。</p>
+            <ul class="catalog-list"><li>Rails</li><li>Section Header</li><li>Grid &amp; Bento</li><li>Stack &amp; Cluster</li><li>Card</li><li>Divider</li><li>App Shell</li><li>Page Header</li></ul>
+            <span class="link-arrow">Open collection<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="patterns/marketing.html">
+            <div class="catalog-card-head"><span class="catalog-num">09</span><span class="badge">7 blocks</span></div>
+            <h3>Marketing</h3>
+            <p>可直接拼装的营销页面区块：首屏、Bento、定价与 FAQ。</p>
+            <ul class="catalog-list"><li>Hero</li><li>Logo Cloud</li><li>Features</li><li>Metrics</li><li>Pricing</li><li>FAQ</li><li>CTA</li></ul>
+            <span class="link-arrow">Open patterns<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="patterns/dashboard.html">
+            <div class="catalog-card-head"><span class="catalog-num">10</span><span class="badge">1 composition</span></div>
+            <h3>Dashboard</h3>
+            <p>完整仪表盘：应用外壳、顶栏、KPI 带、图表与部署表格。</p>
+            <ul class="catalog-list"><li>App Shell</li><li>KPI Band</li><li>Chart Card</li><li>Data Table</li><li>Activity</li></ul>
+            <span class="link-arrow">Open pattern<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card" href="patterns/templates.html">
+            <div class="catalog-card-head"><span class="catalog-num">11</span><span class="badge">4 templates</span></div>
+            <h3>Templates</h3>
+            <p>常见页面模板：登录、设置、文档文章与 404 错误页。</p>
+            <ul class="catalog-list"><li>Sign In</li><li>Settings</li><li>Docs Article</li><li>Error 404</li></ul>
+            <span class="link-arrow">Open templates<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+          </a>
+
+          <a class="catalog-card is-dark" href="DESIGN.md" target="_blank" rel="noopener">
+            <div class="catalog-card-head"><span class="catalog-num">12 / SOURCE</span><span class="badge">DESIGN.md</span></div>
+            <h3>Read the design DNA.</h3>
+            <p>完整的原始设计规范：色板、排印、几何标准、动效哲学与严格禁止的反模式。</p>
+            <span class="link-arrow" style="color:#fff">Open DESIGN.md<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <!-- For agents -->
+      <section class="home-section crosshair-host" id="for-agents" aria-labelledby="agents-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">02 — For agents</p>
+            <h2 id="agents-title" style="margin-top:12px">Built for agents, not just browsers.</h2>
+          </div>
+          <p>没有打包器、没有运行时依赖、没有需要记忆的 JSX props。整个库只由三样东西组成：一份 CSS、一份渐进增强的 JS、一组语义化 HTML 页面。</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="steps-card">
+            <span class="mono">01 / COPY</span>
+            <h3>Copy the live markup</h3>
+            <p>打开任意组件，点击右上角 <code>Copy</code> 即可获得实时 DOM 的干净 HTML；<code>HTML</code> 按钮可展开同一份源码。示例即源码，不存在第二份需要同步的代码。</p>
+          </div>
+          <div class="steps-card">
+            <span class="mono">02 / COMPOSE</span>
+            <h3>Compose with tokens</h3>
+            <p>所有样式都来自 <code>assets/yunn.css</code> 的 CSS 变量与组件类。引入一份样式表即可复用全部组件：<code>yunn.css</code> + <code>sprite.js</code> + <code>yunn.js</code>。</p>
+          </div>
+          <div class="steps-card">
+            <span class="mono">03 / CONSTRAIN</span>
+            <h3>Respect the rules</h3>
+            <p>每个组件的 <code>When / Avoid</code> 提示与 <code>DESIGN.md</code> 是硬约束：主操作永远使用墨色实心按钮，发丝线优先于阴影，纯黑与 Inter 永不出现。</p>
+          </div>
+        </div>
+
+        <div class="code-block" style="margin-top:24px">
+          <div class="code-head">
+            <span>minimal-page.html</span>
+            <span class="code-lang">html</span>
+            <button class="btn btn-ghost btn-xs" type="button" data-copy="#quickstart-code" aria-label="Copy quickstart snippet"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+          </div>
+          <pre><code id="quickstart-code">&lt;!doctype html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;link rel="stylesheet" href="assets/yunn.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;main class="rails"&gt;
+    &lt;section class="rail-section"&gt;
+      &lt;p class="eyebrow"&gt;Design Collection · #11&lt;/p&gt;
+      &lt;h1&gt;Precision, distilled.&lt;/h1&gt;
+      &lt;p class="lede"&gt;纯白画布、1px 发丝线与负字距无衬线排印。&lt;/p&gt;
+      &lt;div class="cluster" style="margin-top: 24px"&gt;
+        &lt;button class="btn btn-primary" type="button"&gt;Deploy&lt;/button&gt;
+        &lt;button class="btn btn-secondary" type="button"&gt;Documentation&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;!-- Optional: icons &amp; interactive components --&gt;
+  &lt;script src="assets/sprite.js"&gt;&lt;/script&gt;
+  &lt;script src="assets/yunn.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+      </section>
+
+      <!-- Rules -->
+      <section class="home-section crosshair-host" id="rules" aria-labelledby="rules-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 — Principles</p>
+            <h2 id="rules-title" style="margin-top:12px">The rules of the monochrome grid.</h2>
+          </div>
+          <p>设计规范被刻意收窄：越少的自由度，越稳定的一致性。以下是最常被违反的六条。</p>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rule"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><b>1px hairlines over shadows</b>用 #EAEAEA 发丝线和共享边框网格划分结构；阴影只保留 0 1px 2px rgba(0,0,0,.03) 的耳语级别。</div></div>
+          <div class="rule is-bad"><svg class="icon" aria-hidden="true"><use href="#i-x-circle"/></svg><div><b>No colorful gradients or glows</b>禁止紫色 AI 光晕、彩色渐变、玻璃拟态团块与表情符号；彩色只允许出现在 6px 语义微点。</div></div>
+          <div class="rule"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><b>Solid ink primary action</b>主按钮永远是 #171717 底 + #FFFFFF 字，悬停变浅为 #383838，按下位移 1px。</div></div>
+          <div class="rule is-bad"><svg class="icon" aria-hidden="true"><use href="#i-x-circle"/></svg><div><b>No bright blue or purple CTAs</b>主操作按钮永不变蓝或变紫；#0070F3 仅用于 live 状态微点。</div></div>
+          <div class="rule"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><div><b>Tight negative tracking</b>大标题使用 -0.04em 左右负字距与 1.04–1.12 行高；正文保持 15–16px、1.7 行高、最大 64ch。</div></div>
+          <div class="rule is-bad"><svg class="icon" aria-hidden="true"><use href="#i-x-circle"/></svg><div><b>No Inter, pure black or serif</b>字体只用 Geist + Noto Sans SC 与 Geist Mono；墨色最深到 #171717，永不使用纯 #000000。</div></div>
+        </div>
+
+        <div class="cluster" style="margin-top:24px">
+          <a class="btn btn-secondary" href="foundations.html">Explore foundations<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <a class="link-arrow" href="components/layout.html">See the rail grid<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="assets/sprite.js"></script>
+  <script src="assets/yunn.js"></script>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

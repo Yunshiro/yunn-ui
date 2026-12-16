@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout · Yunn UI</title>
+  <meta name="description" content="Yunn UI Layout：Rails、Section Header、Grid & Bento、Stack & Cluster、Card、Divider、App Shell 与 Page Header。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="layout">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 08</p>
+          <span class="doc-hero-index">8 components</span>
+        </div>
+        <h1>Layout</h1>
+        <p class="lede">发丝网格、区块标题、响应式栅格、卡片与应用外壳。布局的职责是把内容放进清晰的结构隔间里——用 1px 线与留白，而不是浮空阴影。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>8</b> components</span>
+          <span><b>1120px</b> default container</span>
+          <span><b>1280px</b> wide container</span>
+          <span><b>100dvh</b> viewport safety</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Rails -->
+        <article class="specimen" id="rails" data-component="rails">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Rails <code class="specimen-tag">.rails · .rail-section · .is-subtle · .is-flush · .is-dark</code></h2>
+              <p class="specimen-desc">整套设计最具辨识度的结构：<code>.rails</code> 以 1px <code>#EAEAEA</code> 边框包裹内容列（1120px；<code>.rails-wide</code> 为 1280px），内部每个 <code>.rail-section</code> 由发丝线水平分隔，并在与外框相交的四个角上绘制 11px 的 “+” 十字准星。默认内边距 56px 48px。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div class="hero">
+                    <div class="hero-main" style="padding: 28px 32px 26px; gap: 10px">
+                      <span class="eyebrow">Rail frame</span>
+                      <h3 style="font-size: 22px; letter-spacing: -0.03em">Every section lives in its own 1px compartment.</h3>
+                      <p class="muted" style="font-size: 13.5px; line-height: 1.65; max-width: 46ch">Container 1120px (wide 1280px), continuous vertical rails, and 11px “+” crosshairs at horizontal intersections.</p>
+                    </div>
+                    <div class="hero-side" style="padding: 24px">
+                      <div style="display: grid; gap: 10px; width: 100%">
+                        <div class="between"><span class="stat-label">Rails</span><span class="mono text-xs">1px · #EAEAEA</span></div>
+                        <div class="divider"></div>
+                        <div class="between"><span class="stat-label">Crosshair</span><span class="mono text-xs">11px · #D4D4D4</span></div>
+                        <div class="divider"></div>
+                        <div class="between"><span class="stat-label">Radius</span><span class="mono text-xs">0 · structural</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="rail-section is-flush">
+                  <div class="grid-lines cols-3">
+                    <div><p class="demo-label">Cell 01</p><p class="muted text-sm">Shared border grid via <code class="code-inline">.grid-lines</code>.</p></div>
+                    <div><p class="demo-label">Cell 02</p><p class="muted text-sm">No duplicated borders between cells.</p></div>
+                    <div><p class="demo-label">Cell 03</p><p class="muted text-sm">Cells collapse to one column under 640px.</p></div>
+                  </div>
+                </section>
+                <section class="rail-section is-flush cta-band" style="padding: 26px 32px">
+                  <div>
+                    <p class="eyebrow">Dark band · .is-dark</p>
+                    <h3 style="color: #FFFFFF; font-size: 20px; margin-top: 6px">Use contrast, not colour.</h3>
+                  </div>
+                  <button class="btn btn-inverse btn-sm" type="button">Get started</button>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 营销页、落地页与任何需要瑞士网格气质的整页排版；每个分区独占一个 <code>.rail-section</code>。</span>
+            <span><b>Avoid</b> 在 <code>.rails</code> 内再嵌套浮动阴影卡片；移动端（&lt; 640px）外框轨道自动隐藏，内容保持单列。</span>
+          </div>
+        </article>
+
+        <!-- Section Header -->
+        <article class="specimen" id="section-header" data-component="section-header">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Section Header <code class="specimen-tag">.section-heading · .eyebrow · .feature-item</code></h2>
+              <p class="specimen-desc">营销分区的标准标题：左侧为等宽 eyebrow + 短标题（最大 18ch），右侧为一句 46ch 的说明，两者底部对齐并在 768px 以下自动换行堆叠。<code>.feature-item</code> 是与之搭配的 34px 图标底座 + 标题 + 说明单元。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Section 03 — Features</p>
+                  <h2 style="margin-top: 12px">Built for precision teams.</h2>
+                </div>
+                <p>区块标题由左侧的 eyebrow + 短标题与右侧的一句说明组成；两者底部对齐，中间只由留白分隔。</p>
+              </div>
+              <div class="grid-lines cols-3">
+                <div class="feature-item">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                  <h3>Composable</h3>
+                  <p>Every block is plain HTML that drops into any page or agent prompt.</p>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></span>
+                  <h3>Grid-first</h3>
+                  <p>Shared 1px borders and crosshairs replace floating cards and heavy shadows.</p>
+                </div>
+                <div class="feature-item">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg></span>
+                  <h3>Agent-ready</h3>
+                  <p>Live markup is the source. Copy it, read it, ship it — no build step involved.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 每个营销分区或页面大区块的开头；eyebrow 使用 “Section 0X — Name” 编号格式。</span>
+            <span><b>Avoid</b> 居中对齐的标题 + 说明组合；右侧说明不要超过两行。</span>
+          </div>
+        </article>
+
+        <!-- Grid & Bento -->
+        <article class="specimen" id="grid" data-component="grid">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Grid &amp; Bento <code class="specimen-tag">.grid.grid-2|3|4 · .split · .bento · .span-4|6|8|12</code></h2>
+              <p class="specimen-desc"><code>.bento</code> 是 12 列的共享边框网格：<code>gap: 1px</code> 配合发丝线背景与 <code>border-block</code>，单元格用 <code>.span-4 / .span-6 / .span-8 / .span-12</code> 控制宽度，<code>.is-subtle</code> 切换为 Ghost Neutral 底。基础栅格 <code>.grid-3</code> 在 900px 以下变两列、768px 以下变单列；主视觉使用非对称 <code>.split</code>（1.15fr / 0.85fr）。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="bento">
+                <div class="span-8">
+                  <p class="eyebrow">Bento · span-8</p>
+                  <h3 style="margin-top: 10px; font-size: 20px">Asymmetric feature cell</h3>
+                  <p class="muted text-sm" style="margin-top: 8px; max-width: 48ch">The 12-column bento uses a 1px hairline gap instead of shadows. Combine span 8 + 4, 6 + 6, or 4 + 4 + 4.</p>
+                </div>
+                <div class="span-4 is-subtle">
+                  <p class="eyebrow">span-4</p>
+                  <div class="stat" style="margin-top: 14px">
+                    <span class="stat-label">Grid gap</span>
+                    <span class="stat-value">1<span style="font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">px</span></span>
+                  </div>
+                </div>
+                <div class="span-4">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></span>
+                  <h3 class="card-title" style="margin-top: 12px">Span 4</h3>
+                  <p class="muted text-sm" style="margin-top: 6px">Becomes 6 columns under 900px.</p>
+                </div>
+                <div class="span-4 is-subtle">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                  <h3 class="card-title" style="margin-top: 12px">Span 4</h3>
+                  <p class="muted text-sm" style="margin-top: 6px">Shared 1px borders, white or ghost surfaces.</p>
+                </div>
+                <div class="span-4">
+                  <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg></span>
+                  <h3 class="card-title" style="margin-top: 12px">Span 4</h3>
+                  <p class="muted text-sm" style="margin-top: 6px">Single column under 640px.</p>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Responsive grid — .grid.grid-3</p>
+                <div class="grid grid-3" style="gap: 12px">
+                  <div class="card"><div class="card-body" style="padding: 16px"><span class="mono text-xs faint">.grid-3 · col 1</span></div></div>
+                  <div class="card"><div class="card-body" style="padding: 16px"><span class="mono text-xs faint">.grid-3 · col 2</span></div></div>
+                  <div class="card"><div class="card-body" style="padding: 16px"><span class="mono text-xs faint">.grid-3 · col 3</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 特性区、规格表与数据概览；故意使用不对称的 8 / 4 或 1.15 / 0.85 比例打破平庸。</span>
+            <span><b>Avoid</b> 三张完全等宽的浮空阴影卡片；不要在栅格里混用 12px 与 24px 间距。</span>
+          </div>
+        </article>
+
+        <!-- Stack & Cluster -->
+        <article class="specimen" id="stack" data-component="stack">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Stack &amp; Cluster <code class="specimen-tag">.stack · .cluster · .between · .gap-1…10</code></h2>
+              <p class="specimen-desc">三个最小的排布原语：<code>.stack</code> 纵向列（配合 <code>.gap-*</code> 控制节奏），<code>.cluster</code> 可换行的水平组，<code>.between</code> 两端对齐并垂直居中。90% 的局部布局不需要写新的 CSS。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div>
+                  <p class="demo-label">.stack — vertical rhythm</p>
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="stack gap-3">
+                        <div class="between"><span class="t-label">Workspace name</span><span class="badge">Required</span></div>
+                        <input class="control" type="text" value="Acme Design" aria-label="Workspace name">
+                        <p class="hint"><code>.stack</code> sets <code>display: flex; flex-direction: column</code>. Combine it with <code>.gap-2</code> … <code>.gap-10</code>.</p>
+                        <div class="cluster">
+                          <button class="btn btn-primary btn-sm" type="button">Save</button>
+                          <button class="btn btn-ghost btn-sm" type="button">Cancel</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <p class="demo-label">.cluster / .between — inline groups</p>
+                  <div class="card">
+                    <div class="card-body">
+                      <div class="stack gap-4">
+                        <div class="cluster">
+                          <span class="badge">Design</span><span class="badge">Tokens</span><span class="badge badge-solid">v1.0</span><span class="badge badge-outline">MIT</span>
+                        </div>
+                        <div class="between">
+                          <div><div class="t-label">Deployments</div><p class="hint">Last 30 days</p></div>
+                          <span class="stat-value" style="font-size: 24px">1,284</span>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="cluster" style="justify-content: space-between; flex-wrap: nowrap">
+                          <span class="status"><span class="status-dot is-success"></span>Operational</span>
+                          <span class="kbd-group"><kbd class="kbd">G</kbd><span>then</span><kbd class="kbd">D</kbd></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 任何组件内部或区块之间的排布；<code>.stack.gap-3</code> 是表单与卡片内容的标准节奏。</span>
+            <span><b>Avoid</b> 用 margin 微调单个子元素；需要换行的工具栏请使用 <code>.cluster</code> 或 <code>.toolbar</code>。</span>
+          </div>
+        </article>
+
+        <!-- Card -->
+        <article class="specimen" id="card" data-component="card">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Card <code class="specimen-tag">.card · .card-header · .card-body · .card-footer · .card-interactive · .card-dark</code></h2>
+              <p class="specimen-desc">卡片是白底 + 1px 发丝边框 + 12px 圆角的静默容器，默认零阴影。头部（标题 14.5px / 600 + 说明）与底部（Ghost Neutral 底）以发丝线分隔；<code>.card-interactive</code> 悬停时边框加深并切换为 <code>#FAFAFA</code>；<code>.card-dark</code> 是每屏至多一个的墨色强调面。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Project settings</h3>
+                      <p class="card-desc">Manage domains and environment variables.</p>
+                    </div>
+                    <span class="badge"><span class="status-dot is-success"></span>Ready</span>
+                  </div>
+                  <div class="card-body">
+                    <p class="muted text-sm" style="line-height: 1.7">Cards are white, 1px hairline bordered, 12px radius, with zero drop shadow. Headers, bodies and footers are separated by hairlines.</p>
+                  </div>
+                  <div class="card-footer">
+                    <span>Updated 2m ago</span>
+                    <button class="btn btn-secondary btn-xs" type="button">Open settings</button>
+                  </div>
+                </div>
+                <div class="demo-col" style="gap: 14px; align-items: stretch">
+                  <a class="card card-interactive" href="#card">
+                    <div class="card-body" style="display: flex; gap: 12px; align-items: flex-start">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+                      <div style="flex: 1">
+                        <div class="between" style="align-items: flex-start">
+                          <h3 class="card-title">Documentation</h3>
+                          <svg class="icon icon-sm faint" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                        </div>
+                        <p class="card-desc" style="margin-top: 4px">Hover tints the card to Ghost Neutral and strengthens the hairline border.</p>
+                      </div>
+                    </div>
+                  </a>
+                  <div class="card card-dark">
+                    <div class="card-body">
+                      <span class="eyebrow" style="color: rgba(255, 255, 255, 0.5)">Pro tip</span>
+                      <h3 class="card-title" style="margin-top: 10px; font-size: 16px">Use .card-dark sparingly</h3>
+                      <p class="card-desc" style="margin-top: 6px">One dark surface per screen creates emphasis without adding colour.</p>
+                      <button class="btn btn-inverse btn-xs" type="button" style="margin-top: 14px">View plans</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 独立的产品模块、设置分组与可点击入口；多个同构条目优先用 <code>.grid-lines</code> 共享边框。</span>
+            <span><b>Avoid</b> 给静态卡片加投影或彩色顶边；不要在一屏放超过一个 <code>.card-dark</code>。</span>
+          </div>
+        </article>
+
+        <!-- Divider -->
+        <article class="specimen" id="divider" data-component="divider">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Divider <code class="specimen-tag">.divider · .divider-v · .divider-labeled</code></h2>
+              <p class="specimen-desc">三种发丝分隔：默认水平线 <code>.divider</code>（1px <code>#EAEAEA</code>）、垂直短线 <code>.divider-v</code>（在 flex 行中自动拉伸，可加高度），以及两侧带 11px 大写等宽文字的水平线 <code>.divider-labeled</code>。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 18px; align-items: stretch">
+                <p class="muted text-sm">Content above a default 1px hairline divider.</p>
+                <hr class="divider">
+                <div class="divider-labeled">or continue with</div>
+                <div class="cluster" style="align-items: stretch; gap: 14px">
+                  <span class="mono text-xs faint" style="display: inline-flex; align-items: center">Left</span>
+                  <span class="divider-v" aria-hidden="true" style="height: 28px; align-self: center"></span>
+                  <span class="mono text-xs faint" style="display: inline-flex; align-items: center">Vertically centered</span>
+                </div>
+                <div class="cluster">
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Continue with SSO</button>
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Use CLI</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 在同一卡片内区分两组内容、登录方式或工具栏里的控件类别。</span>
+            <span><b>Avoid</b> 连续堆叠多条 Divider；不要用更粗或带颜色的线。</span>
+          </div>
+        </article>
+
+        <!-- App Shell -->
+        <article class="specimen" id="app-shell" data-component="app-shell">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">App Shell <code class="specimen-tag">.app-shell · .app-sidebar · .app-topbar · .app-content · .kpi-band</code></h2>
+              <p class="specimen-desc">后台产品的基础骨架：左侧 232px 的 <code>#FAFAFA</code> 侧栏（品牌 / 导航 / 用户），右侧为白色主区，自上而下是 56px 顶栏与可滚动内容区。内容区可切换为 <code>#FAFAFA</code> 底（<code>.is-subtle</code>）以衬托白色卡片。820px 以下侧栏收起，内容占满宽度。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="app-shell">
+                <aside class="app-sidebar">
+                  <div class="app-brand"><span class="brand-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>yunn-ui<span class="badge">Pro</span></div>
+                  <nav class="app-nav side-nav" aria-label="Project">
+                    <p class="side-nav-label">Project</p>
+                    <a class="side-link is-active" href="#app-shell" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Overview</a>
+                    <a class="side-link" href="#app-shell"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Deployments<span class="badge-count">12</span></a>
+                    <a class="side-link" href="#app-shell"><svg class="icon" aria-hidden="true"><use href="#i-bar-chart"/></svg>Analytics</a>
+                    <a class="side-link" href="#app-shell"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Logs</a>
+                    <p class="side-nav-label">Configure</p>
+                    <a class="side-link" href="#app-shell"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Domains</a>
+                    <a class="side-link" href="#app-shell"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+                  </nav>
+                  <div class="app-user">
+                    <span class="avatar avatar-sm">MK</span>
+                    <div style="min-width: 0"><div class="app-user-name">Mika Kato</div><div class="app-user-mail">mika@acme.dev</div></div>
+                  </div>
+                </aside>
+                <div class="app-main">
+                  <div class="app-topbar">
+                    <div class="app-topbar-left"><span class="status-dot is-success"></span><span class="app-topbar-title">yunn-ui</span><span class="badge">Production</span></div>
+                    <div class="cluster" style="gap: 6px">
+                      <button class="btn btn-ghost btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Logs</button>
+                      <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"/></svg>Deploy</button>
+                    </div>
+                  </div>
+                  <div class="app-content is-subtle">
+                    <div class="kpi-band">
+                      <div class="stat"><span class="stat-label">Deployments · 30d</span><span class="stat-value">1,284</span><div class="stat-meta"><span>+12.4%</span><span>vs last month</span></div></div>
+                      <div class="stat"><span class="stat-label">Build time · p95</span><span class="stat-value">42s</span><div class="stat-meta"><span>−18.2%</span><span>faster</span></div></div>
+                      <div class="stat"><span class="stat-label">Error rate</span><span class="stat-value">0.42%</span><div class="stat-meta"><span>−0.08%</span><span>vs last week</span></div></div>
+                      <div class="stat"><span class="stat-label">Bandwidth</span><span class="stat-value">1.8 TB</span><div class="stat-meta"><span>+6.1%</span><span>vs last month</span></div></div>
+                    </div>
+                    <div class="card">
+                      <div class="card-header">
+                        <div><h3 class="card-title">Deployments per day</h3><p class="card-desc">Last 7 days · production only</p></div>
+                        <span class="badge">Weekly</span>
+                      </div>
+                      <div class="card-body">
+                        <div class="chart-bars" role="img" aria-label="Deployments per day bar chart">
+                          <span class="chart-bar" style="--h: 38%"></span><span class="chart-bar" style="--h: 52%"></span><span class="chart-bar" style="--h: 45%"></span><span class="chart-bar" style="--h: 71%"></span><span class="chart-bar is-peak" style="--h: 96%"></span><span class="chart-bar" style="--h: 24%"></span><span class="chart-bar" style="--h: 31%"></span>
+                        </div>
+                        <div class="chart-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 控制台、仪表盘与 SaaS 后台；把它作为整页根容器，内容区只负责滚动而不是整个页面。</span>
+            <span><b>Avoid</b> 在侧栏放超过 2 级分组；移动端不要保留被压扁的侧栏——直接收起并用顶栏菜单。</span>
+          </div>
+        </article>
+
+        <!-- Page Header -->
+        <article class="specimen" id="page-header" data-component="page-header">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Page Header <code class="specimen-tag">.page-head · .page-head-main · .page-head-actions · .page-head-meta</code></h2>
+              <p class="specimen-desc">产品内页的标题区：面包屑在上，随后是 28–36px 紧字距标题、一句 14.5px 的说明，以及等宽元信息（状态微点、分支、构建号、地区）。右侧操作区放置 1 个次级按钮 + 1 个主按钮，底部以发丝线收口。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <header class="page-head">
+                <div class="page-head-main">
+                  <nav aria-label="Breadcrumb">
+                    <ol class="breadcrumb">
+                      <li><a href="#page-header">Projects</a></li>
+                      <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                      <li><span aria-current="page">yunn-ui</span></li>
+                    </ol>
+                  </nav>
+                  <h1>yunn-ui</h1>
+                  <p class="lede">Precision monochrome design system deployed to the edge. Last production build finished 2 minutes ago.</p>
+                  <div class="page-head-meta">
+                    <span><span class="status-dot is-success"></span>Ready</span>
+                    <span>main · 8f3c2a9</span>
+                    <span>hkg1</span>
+                    <span>Updated 2m ago</span>
+                  </div>
+                </div>
+                <div class="page-head-actions">
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                  <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"/></svg>Deploy</button>
+                </div>
+              </header>
+              <div class="demo-grid demo-grid-3" style="margin-top: 22px">
+                <div class="stat"><span class="stat-label">Requests · 24h</span><span class="stat-value" style="font-size: 26px">84.2k</span></div>
+                <div class="stat"><span class="stat-label">Avg latency</span><span class="stat-value" style="font-size: 26px">38<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">ms</span></span></div>
+                <div class="stat"><span class="stat-label">Cache hit rate</span><span class="stat-value" style="font-size: 26px">96.4<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">%</span></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 每个后台页面顶部；标题用实体名（项目名、团队名），说明写清当前状态。</span>
+            <span><b>Avoid</b> 在标题区放超过两个操作按钮；不要在标题上使用渐变或彩色强调。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

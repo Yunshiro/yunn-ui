@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Composites · Yunn UI</title>
+  <meta name="description" content="Yunn UI Composites：Accordion、Command Palette、Calendar、Combobox、Transfer、Sortable List 与 Tree。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="composites">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 07</p>
+          <span class="doc-hero-index">7 components</span>
+        </div>
+        <h1>Composites</h1>
+        <p class="lede">带真实交互的复合组件：折叠面板、⌘K 命令面板、月历、可搜索组合框、穿梭框、拖拽排序与树形结构。全部由 <code>yunn.js</code> 以渐进增强方式驱动，不依赖任何框架。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>7</b> components</span>
+          <span><b>Native</b> &lt;details&gt; &amp; &lt;dialog&gt;</span>
+          <span><b>Keyboard</b> navigation</span>
+          <span><b>Drag</b> &amp; drop ready</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Accordion -->
+        <article class="specimen" id="accordion" data-component="accordion">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Accordion <code class="specimen-tag">.accordion · details.accordion-item[name] · .accordion-icon</code></h2>
+              <p class="specimen-desc">基于原生 <code>&lt;details&gt;</code> 的折叠面板，零 JavaScript。同一 <code>name</code> 的条目互斥展开（手风琴）；标题 15.5px / 500，右侧 22px 圆形加号按钮展开时旋转 45° 并反相为墨色。FAQ 默认展开第一项。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="accordion demo-max-lg">
+                <details class="accordion-item" name="faq-demo" open>
+                  <summary>What makes Yunn UI different from a typical component library?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                  <div class="accordion-body">It is plain HTML and CSS with no build step. Every example on these pages is the actual source: toggle HTML to read it, or press Copy to take it into your own project or agent prompt.</div>
+                </details>
+                <details class="accordion-item" name="faq-demo">
+                  <summary>Can I use it with React, Vue or Svelte?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                  <div class="accordion-body">Yes. Copy the markup and class names into your components, import <span class="mono">assets/yunn.css</span> once, then keep the data-* behaviours or re-implement them with your framework.</div>
+                </details>
+                <details class="accordion-item" name="faq-demo">
+                  <summary>How do I change the brand accent?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                  <div class="accordion-body">Override the CSS custom properties in <span class="mono">:root</span> — start with <span class="mono">--ink-primary</span> and <span class="mono">--accent-dot</span>. Keep chromatic colour below 1% of surface area.</div>
+                </details>
+                <details class="accordion-item" name="faq-demo">
+                  <summary>Is there a dark mode?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                  <div class="accordion-body">Not in v1.0. The palette is calibrated for daylight; a dark theme would need its own neutral scale rather than a mechanical inversion.</div>
+                </details>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> FAQ、可折叠的设置分组与补充说明；4–8 个条目最易浏览。</span>
+            <span><b>Avoid</b> 把必读的错误信息折叠起来；不要默认全部展开导致页面过长。</span>
+          </div>
+        </article>
+
+        <!-- Command Palette -->
+        <article class="specimen" id="command-palette" data-component="command-palette">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Command Palette <code class="specimen-tag">dialog.command-dialog[data-command] · [data-command-input] · [data-command-item]</code></h2>
+              <p class="specimen-desc">从视口顶部 10vh 处展开的 600px 命令面板：52px 搜索输入、分组结果列表与底部键盘提示栏。输入即过滤（支持空格分词），<kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> 移动高亮，<kbd class="kbd">Enter</kbd> 执行，<kbd class="kbd">Esc</kbd> 关闭。文档站已在每个页面注入全局面板，按 <kbd class="kbd">⌘</kbd> <kbd class="kbd">K</kbd> 即可体验真实搜索；下面是一个独立的演示实例。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 14px; align-items: flex-start">
+                <button class="btn btn-secondary" type="button" data-dialog-open="demo-command-dialog"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Open demo command palette<span class="kbd-group" style="margin-left: 8px"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></button>
+                <p class="hint">Type to filter · ↑ ↓ to navigate · Enter to run · Esc to close</p>
+              </div>
+
+              <dialog class="command-dialog" id="demo-command-dialog" data-command data-backdrop-close aria-label="Demo command palette">
+                <div class="command-input-wrap">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input class="command-input" type="text" placeholder="Type a command or search…" aria-label="Command search" autocomplete="off" spellcheck="false" data-command-input>
+                  <span class="kbd-group"><kbd class="kbd">ESC</kbd></span>
+                </div>
+                <ul class="command-list">
+                  <li data-command-group>
+                    <div class="command-group-label">Components</div>
+                    <button class="command-item" type="button" data-command-item data-keywords="button actions cta" data-toast="Button selected" data-toast-desc="Jumping to the Button specimen would happen here." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg><span>Button</span><span class="command-hint">Actions</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="dialog modal overlay feedback" data-toast="Dialog selected" data-toast-desc="Jumping to the Dialog specimen would happen here." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-message-square"/></svg><span>Dialog</span><span class="command-hint">Feedback</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="table data grid sortable" data-toast="Table selected" data-toast-desc="Jumping to the Table specimen would happen here." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span>Table</span><span class="command-hint">Data Display</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="command palette search" data-toast="Command Palette selected" data-toast-desc="You are already looking at it." data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-command"/></svg><span>Command Palette</span><span class="command-hint">Composites</span></button>
+                  </li>
+                  <li data-command-group>
+                    <div class="command-group-label">Quick actions</div>
+                    <button class="command-item" type="button" data-command-item data-keywords="new create project plus" data-toast="New project" data-toast-desc="Opening the project creation flow…" data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span>New project</span><span class="command-hint">⌘ N</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="invite teammate user" data-toast="Invite teammate" data-toast-desc="Opening the invite dialog…" data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>Invite teammate</span><span class="command-hint">⌘ I</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="deploy production ship release" data-toast="Deploying to production" data-toast-desc="yunn-ui will be live in about 40 seconds." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg><span>Deploy to production</span><span class="command-hint">⌘ ↵</span></button>
+                    <button class="command-item" type="button" data-command-item data-keywords="settings preferences configure" data-toast="Project settings" data-toast-desc="Opening project settings…" data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Project settings</span><span class="command-hint">⌘ ,</span></button>
+                  </li>
+                  <li>
+                    <div class="command-empty" data-command-empty hidden>
+                      <strong>No matching commands</strong>
+                      <span class="mono">Try “deploy”, “table” or “invite”</span>
+                    </div>
+                  </li>
+                </ul>
+                <div class="command-foot">
+                  <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+                  <span><kbd class="kbd">↵</kbd> run</span>
+                  <span><kbd class="kbd">esc</kbd> close</span>
+                  <span style="margin-left: auto" data-command-count></span>
+                </div>
+              </dialog>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 全局跳转、快速创建与键盘用户的高频操作；在触发按钮上展示 ⌘K 提示。</span>
+            <span><b>Avoid</b> 把唯一的导航入口放进命令面板；每个条目必须有一句可被搜索的清晰名称。</span>
+          </div>
+        </article>
+
+        <!-- Calendar -->
+        <article class="specimen" id="calendar" data-component="calendar">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Calendar <code class="specimen-tag">.calendar[data-calendar] · .calendar-grid · .calendar-day · [data-calendar-prev|next]</code></h2>
+              <p class="specimen-desc">周一起始的 288px 月历：等宽 12.5px 日期、34px 点击格、选中日反相为墨色。上一月 / 下一月按钮由 <code>yunn.js</code> 真正重绘整月；点击任意日期更新选中态与底部摘要。第二个示例把日历放进 <code>.popover-panel</code>，并通过 <code>data-calendar-target</code> 把 ISO 日期写回只读输入框。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2" style="align-items: start">
+                <div>
+                  <p class="demo-label">Inline month view</p>
+                  <div class="calendar" data-calendar data-year="2026" data-month="11" data-selected="2026-12-16">
+                    <div class="calendar-head">
+                      <div class="calendar-title"><span data-calendar-month>December</span><span class="mono" data-calendar-year>2026</span></div>
+                      <div class="calendar-nav">
+                        <button class="btn btn-ghost btn-icon btn-xs" type="button" data-calendar-prev aria-label="Previous month"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                        <button class="btn btn-ghost btn-icon btn-xs" type="button" data-calendar-next aria-label="Next month"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                      </div>
+                    </div>
+                    <div class="calendar-grid" data-calendar-grid>
+                      <span class="calendar-weekday" aria-hidden="true">Mo</span><span class="calendar-weekday" aria-hidden="true">Tu</span><span class="calendar-weekday" aria-hidden="true">We</span><span class="calendar-weekday" aria-hidden="true">Th</span><span class="calendar-weekday" aria-hidden="true">Fr</span><span class="calendar-weekday" aria-hidden="true">Sa</span><span class="calendar-weekday" aria-hidden="true">Su</span>
+                      <button class="calendar-day is-outside" type="button" data-date="2026-11-30" aria-pressed="false" aria-label="November 30, 2026">30</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-01" aria-pressed="false" aria-label="December 1, 2026">1</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-02" aria-pressed="false" aria-label="December 2, 2026">2</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-03" aria-pressed="false" aria-label="December 3, 2026">3</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-04" aria-pressed="false" aria-label="December 4, 2026">4</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-05" aria-pressed="false" aria-label="December 5, 2026">5</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-06" aria-pressed="false" aria-label="December 6, 2026">6</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-07" aria-pressed="false" aria-label="December 7, 2026">7</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-08" aria-pressed="false" aria-label="December 8, 2026">8</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-09" aria-pressed="false" aria-label="December 9, 2026">9</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-10" aria-pressed="false" aria-label="December 10, 2026">10</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-11" aria-pressed="false" aria-label="December 11, 2026">11</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-12" aria-pressed="false" aria-label="December 12, 2026">12</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-13" aria-pressed="false" aria-label="December 13, 2026">13</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-14" aria-pressed="false" aria-label="December 14, 2026">14</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-15" aria-pressed="false" aria-label="December 15, 2026">15</button>
+                      <button class="calendar-day is-today" type="button" data-date="2026-12-16" aria-pressed="true" aria-label="December 16, 2026">16</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-17" aria-pressed="false" aria-label="December 17, 2026">17</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-18" aria-pressed="false" aria-label="December 18, 2026">18</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-19" aria-pressed="false" aria-label="December 19, 2026">19</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-20" aria-pressed="false" aria-label="December 20, 2026">20</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-21" aria-pressed="false" aria-label="December 21, 2026">21</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-22" aria-pressed="false" aria-label="December 22, 2026">22</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-23" aria-pressed="false" aria-label="December 23, 2026">23</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-24" aria-pressed="false" aria-label="December 24, 2026">24</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-25" aria-pressed="false" aria-label="December 25, 2026">25</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-26" aria-pressed="false" aria-label="December 26, 2026">26</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-27" aria-pressed="false" aria-label="December 27, 2026">27</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-28" aria-pressed="false" aria-label="December 28, 2026">28</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-29" aria-pressed="false" aria-label="December 29, 2026">29</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-30" aria-pressed="false" aria-label="December 30, 2026">30</button>
+                      <button class="calendar-day" type="button" data-date="2026-12-31" aria-pressed="false" aria-label="December 31, 2026">31</button>
+                      <button class="calendar-day is-outside" type="button" data-date="2027-01-01" aria-pressed="false" aria-label="January 1, 2027">1</button>
+                      <button class="calendar-day is-outside" type="button" data-date="2027-01-02" aria-pressed="false" aria-label="January 2, 2027">2</button>
+                      <button class="calendar-day is-outside" type="button" data-date="2027-01-03" aria-pressed="false" aria-label="January 3, 2027">3</button>
+                    </div>
+                    <div class="calendar-foot"><span data-calendar-selected>Wed, Dec 16</span><span class="status"><span class="status-dot is-live"></span>Today</span></div>
+                  </div>
+                </div>
+
+                <div>
+                  <p class="demo-label">Date field with popover calendar</p>
+                  <div class="dropdown" data-dropdown>
+                    <div class="control-wrap has-icon-left has-icon-right demo-max-xs">
+                      <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+                      <input class="control mono" id="cal-target-input" type="text" value="2026-12-16" readonly aria-label="Deployment date">
+                      <button class="control-icon is-action" type="button" data-dropdown-trigger aria-haspopup="dialog" aria-expanded="false" aria-label="Open calendar"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    </div>
+                    <div class="popover-panel" style="width: 320px; padding: 16px">
+                      <div class="calendar" data-calendar data-year="2026" data-month="11" data-selected="2026-12-16" data-calendar-target="cal-target-input">
+                        <div class="calendar-head">
+                          <div class="calendar-title"><span data-calendar-month>December</span><span class="mono" data-calendar-year>2026</span></div>
+                          <div class="calendar-nav">
+                            <button class="btn btn-ghost btn-icon btn-xs" type="button" data-calendar-prev aria-label="Previous month"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                            <button class="btn btn-ghost btn-icon btn-xs" type="button" data-calendar-next aria-label="Next month"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                          </div>
+                        </div>
+                        <div class="calendar-grid" data-calendar-grid></div>
+                        <div class="calendar-foot"><span data-calendar-selected>Wed, Dec 16</span><span class="mono">ISO → input</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="demo-note">Pick a day to write the ISO value back into the field. The month navigation inside the popover keeps it open.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 排期、筛选时间窗口与需要可视化上下文的日期选择；单个日期可由原生 Date Input 承担。</span>
+            <span><b>Avoid</b> 自造日期解析格式；范围选择请使用两个日历或两个原生输入框。</span>
+          </div>
+        </article>
+
+        <!-- Combobox -->
+        <article class="specimen" id="combobox" data-component="combobox">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Combobox <code class="specimen-tag">.dropdown[data-dropdown] · [data-combobox-input] · .combobox-option</code></h2>
+              <p class="specimen-desc">可搜索的下拉选择：聚焦或输入时展开列表，按名称、邮箱与 <code>data-keywords</code> 即时过滤；<kbd class="kbd">↑</kbd> <kbd class="kbd">↓</kbd> 移动高亮，<kbd class="kbd">Enter</kbd> 或点击选中并把 <code>data-value</code> 写回输入框。无匹配时显示 <code>.combobox-empty</code>。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="field demo-max-sm">
+                <label class="label" for="combo-reviewer">Assign reviewer</label>
+                <div class="dropdown" data-dropdown style="display: block">
+                  <div class="control-wrap has-icon-left has-icon-right">
+                    <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <input class="control" id="combo-reviewer" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="combo-reviewer-list" placeholder="Search teammates…" autocomplete="off" spellcheck="false" data-combobox-input>
+                    <span class="control-icon control-icon-right"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up-down"/></svg></span>
+                  </div>
+                  <div class="combobox-list" id="combo-reviewer-list" role="listbox" aria-label="Teammates">
+                    <button class="combobox-option" type="button" role="option" aria-selected="false" data-value="Mika Kato" data-keywords="design systems lead mika@acme.dev">
+                      <span class="avatar avatar-xs">MK</span><span>Mika Kato</span><small>mika@acme.dev</small>
+                    </button>
+                    <button class="combobox-option" type="button" role="option" aria-selected="false" data-value="Aiko Lindqvist" data-keywords="staff engineer aiko@acme.dev">
+                      <span class="avatar avatar-xs">AL</span><span>Aiko Lindqvist</span><small>aiko@acme.dev</small>
+                    </button>
+                    <button class="combobox-option" type="button" role="option" aria-selected="false" data-value="Sora Nakamura" data-keywords="founder sora@gridline.dev">
+                      <span class="avatar avatar-xs">SN</span><span>Sora Nakamura</span><small>sora@gridline.dev</small>
+                    </button>
+                    <button class="combobox-option" type="button" role="option" aria-selected="false" data-value="Jonas Dietrich" data-keywords="platform engineer jonas@halcyon.dev">
+                      <span class="avatar avatar-xs">JD</span><span>Jonas Dietrich</span><small>jonas@halcyon.dev</small>
+                    </button>
+                    <button class="combobox-option" type="button" role="option" aria-selected="false" data-value="Priya Raman" data-keywords="product designer priya@acme.dev">
+                      <span class="avatar avatar-xs">PR</span><span>Priya Raman</span><small>priya@acme.dev</small>
+                    </button>
+                    <div class="combobox-empty" hidden>No teammates found.</div>
+                  </div>
+                </div>
+                <p class="hint">Type to filter by name, role or email. Press Enter to select.</p>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 选项超过 8 个、需要按名称搜索，例如成员、仓库、地区或标签。</span>
+            <span><b>Avoid</b> 少于 5 个固定选项时使用 Combobox（Select 更直接）；不要允许提交不存在的值。</span>
+          </div>
+        </article>
+
+        <!-- Transfer -->
+        <article class="specimen" id="transfer" data-component="transfer">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Transfer <code class="specimen-tag">.transfer · .transfer-panel · .transfer-list · .transfer-actions</code></h2>
+              <p class="specimen-desc">双栏穿梭框：左右两块发丝边框面板，各带 38px 的 Ghost Neutral 标题栏与等宽计数；列表项由复选框承载选择，中间是 36px 的加入 / 移除箭头按钮。移动端上下堆叠、动作按钮横排。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="transfer demo-max-lg">
+                <div class="transfer-panel">
+                  <div class="transfer-head"><span>Available regions</span><span class="mono">4</span></div>
+                  <ul class="transfer-list">
+                    <li><input class="checkbox" type="checkbox" aria-label="Select fra1"><span class="mono text-xs">fra1</span> Frankfurt</li>
+                    <li><input class="checkbox" type="checkbox" checked aria-label="Select hkg1"><span class="mono text-xs">hkg1</span> Hong Kong</li>
+                    <li><input class="checkbox" type="checkbox" checked aria-label="Select sfo1"><span class="mono text-xs">sfo1</span> San Francisco</li>
+                    <li><input class="checkbox" type="checkbox" aria-label="Select syd1"><span class="mono text-xs">syd1</span> Sydney</li>
+                  </ul>
+                </div>
+                <div class="transfer-actions" aria-label="Move between lists">
+                  <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Add selected regions" data-tooltip="Add selected"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                  <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Remove selected regions" data-tooltip="Remove selected"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                </div>
+                <div class="transfer-panel">
+                  <div class="transfer-head"><span>Enabled regions</span><span class="mono">2</span></div>
+                  <ul class="transfer-list">
+                    <li><input class="checkbox" type="checkbox" aria-label="Select enabled hkg1"><span class="mono text-xs">hkg1</span> Hong Kong</li>
+                    <li><input class="checkbox" type="checkbox" aria-label="Select enabled sfo1"><span class="mono text-xs">sfo1</span> San Francisco</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 少量可见选项的批量授予与移除，例如权限、地区、功能开关。</span>
+            <span><b>Avoid</b> 列表超过 10 项（改用带复选框的表格与批量操作栏）；不要隐藏左右两侧的计数。</span>
+          </div>
+        </article>
+
+        <!-- Sortable List -->
+        <article class="specimen" id="sortable-list" data-component="sortable-list">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Sortable List <code class="specimen-tag">.sort-list[data-sort-list] · .sort-item[draggable="true"] · .sort-handle</code></h2>
+              <p class="specimen-desc">可拖拽重排的列表：每个条目 10px 内边距 + 发丝分隔线，左侧 16px 拖拽手柄与等宽序号。基于原生 HTML5 Drag &amp; Drop，拖动时条目半透明，松手后自动重排并重新编号 <code>.sort-index</code>。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-max-md">
+                <p class="demo-label">Release checklist — drag to reorder</p>
+                <ol class="sort-list" data-sort-list>
+                  <li class="sort-item" draggable="true">
+                    <span class="sort-handle" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-grip-vertical"/></svg></span>
+                    <span class="sort-index">01</span>
+                    <span style="font-weight: 500">Connect repository</span>
+                    <span class="badge">Done</span>
+                    <span class="sort-meta">2m</span>
+                  </li>
+                  <li class="sort-item" draggable="true">
+                    <span class="sort-handle" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-grip-vertical"/></svg></span>
+                    <span class="sort-index">02</span>
+                    <span style="font-weight: 500">Configure build settings</span>
+                    <span class="badge">Done</span>
+                    <span class="sort-meta">42s</span>
+                  </li>
+                  <li class="sort-item" draggable="true">
+                    <span class="sort-handle" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-grip-vertical"/></svg></span>
+                    <span class="sort-index">03</span>
+                    <span style="font-weight: 500">Review &amp; deploy</span>
+                    <span class="badge badge-solid">Current</span>
+                    <span class="sort-meta">now</span>
+                  </li>
+                  <li class="sort-item" draggable="true">
+                    <span class="sort-handle" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-grip-vertical"/></svg></span>
+                    <span class="sort-index">04</span>
+                    <span style="font-weight: 500">Invite team</span>
+                    <span class="badge badge-outline">Optional</span>
+                    <span class="sort-meta">—</span>
+                  </li>
+                </ol>
+                <p class="demo-note">In product code, sync the new order to your backend on <code>dragend</code>.</p>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 优先级、步骤顺序与看板列排序；条目数量建议 3–12 个。</span>
+            <span><b>Avoid</b> 只依赖拖拽完成关键排序（提供上移 / 下移按钮作为键盘替代）；不要对超过一屏的列表使用。</span>
+          </div>
+        </article>
+
+        <!-- Tree -->
+        <article class="specimen" id="tree" data-component="tree">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Tree <code class="specimen-tag">.tree · .tree-row · details/summary · .tree-chevron</code></h2>
+              <p class="specimen-desc">文件与层级结构：基于嵌套 <code>&lt;details&gt;</code> 展开 / 收起，子级以 1px 发丝竖线缩进 12px。文件夹行包含可旋转的 14px 箭头、文件夹图标、名称与右侧等宽元信息；文件行为 32px 高的链接，当前项使用 <code>.is-active</code>。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <nav class="tree demo-max-sm" aria-label="Project files">
+                <ul>
+                  <li>
+                    <details open>
+                      <summary class="tree-row"><svg class="icon icon-sm tree-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>src</span><span class="tree-meta">6 files</span></summary>
+                      <ul>
+                        <li>
+                          <details open>
+                            <summary class="tree-row"><svg class="icon icon-sm tree-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>components</span><span class="tree-meta">3 files</span></summary>
+                            <ul>
+                              <li><a class="tree-row is-active" href="#tree" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>button.html</span></a></li>
+                              <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>dialog.html</span></a></li>
+                              <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>table.html</span></a></li>
+                            </ul>
+                          </details>
+                        </li>
+                        <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>main.js</span><span class="tree-meta">4.2 KB</span></a></li>
+                        <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>styles.css</span><span class="tree-meta">18 KB</span></a></li>
+                      </ul>
+                    </details>
+                  </li>
+                  <li>
+                    <details>
+                      <summary class="tree-row"><svg class="icon icon-sm tree-chevron" aria-hidden="true"><use href="#i-chevron-right"/></svg><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span>public</span><span class="tree-meta">2 files</span></summary>
+                      <ul>
+                        <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>favicon.svg</span></a></li>
+                        <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>og.png</span></a></li>
+                      </ul>
+                    </details>
+                  </li>
+                  <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>package.json</span><span class="tree-meta">612 B</span></a></li>
+                  <li><a class="tree-row" href="#tree"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span>README.md</span><span class="tree-meta">2.1 KB</span></a></li>
+                </ul>
+              </nav>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 文件浏览器、层级分类、组织架构与嵌套菜单；默认展开通往当前项的路径。</span>
+            <span><b>Avoid</b> 超过 4 层的嵌套；不要把树形结构用于扁平的互斥选项（使用 Radio 或 Select）。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foundations · Yunn UI</title>
+  <meta name="description" content="Yunn UI 基础：中性色阶、Geist 排印、4px 间距、圆角边框、耳语阴影、动效、98 个线性图标与十字准星发丝网格。">
+  <link rel="stylesheet" href="assets/yunn.css">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body data-root="" data-page="foundations">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Foundations</p>
+          <span class="doc-hero-index">Yunn UI / 01</span>
+        </div>
+        <h1>Foundations</h1>
+        <p class="lede">构成 Yunn UI 的八个底层决定：校准过的中性色阶、负字距排印、4px 间距刻度、克制的圆角与耳语阴影，以及贯穿全站的 1px 十字发丝网格。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>8</b> sections</span>
+          <span><b>CSS</b> variables · assets/yunn.css</span>
+          <span><b>98</b> icons</span>
+          <span><b>0</b> external requests</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Color -->
+        <article class="specimen" id="color" data-component="color">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Color <code class="specimen-tag">--bg-* · --ink-* · --border-*</code></h2>
+              <p class="specimen-desc">99% 校准过的中性灰阶，零暖冷偏移。彩色被严格限制在 <code>&lt; 1%</code> 表面积内——只作为 6px 语义状态微点出现。点击任意色卡复制 Hex。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="swatch-grid">
+                <button class="swatch-card" type="button" data-hex="#FFFFFF">
+                  <span class="swatch-chip" style="background:#FFFFFF"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Pure Daylight Canvas <span class="swatch-hex">#FFFFFF</span></span>
+                    <span class="swatch-role">主页面背景 — 明亮通透的纯白画布</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#FAFAFA">
+                  <span class="swatch-chip" style="background:#FAFAFA"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Ghost Neutral <span class="swatch-hex">#FAFAFA</span></span>
+                    <span class="swatch-role">次级凹陷带、产品外框、非激活胶囊底色</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#F5F5F5">
+                  <span class="swatch-chip" style="background:#F5F5F5"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Hover Mist <span class="swatch-hex">#F5F5F5</span></span>
+                    <span class="swatch-role">列表行与菜单项悬停、代码小标签底色</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#EAEAEA">
+                  <span class="swatch-chip" style="background:#EAEAEA"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Razor Hairline <span class="swatch-hex">#EAEAEA</span></span>
+                    <span class="swatch-role">结构性 1px 分隔线、容器边框、表格边线</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#D4D4D4">
+                  <span class="swatch-chip" style="background:#D4D4D4"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Border Active <span class="swatch-hex">#D4D4D4</span></span>
+                    <span class="swatch-role">悬停时的次级按钮边框、十字准星标记</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#8F8F8F">
+                  <span class="swatch-chip" style="background:#8F8F8F"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Muted Metadata <span class="swatch-hex">#8F8F8F</span></span>
+                    <span class="swatch-role">说明文字、时间戳、快捷键提示、弱化标签</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#666666">
+                  <span class="swatch-chip" style="background:#666666"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Slate Body Ink <span class="swatch-hex">#666666</span></span>
+                    <span class="swatch-role">长文正文、副标题、解释性描述</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#171717">
+                  <span class="swatch-chip" style="background:#171717"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Carbon Ink <span class="swatch-hex">#171717</span></span>
+                    <span class="swatch-role">主标题、实心主按钮、高对比图标 — 永不用纯黑</span>
+                  </span>
+                </button>
+                <button class="swatch-card" type="button" data-hex="#0070F3">
+                  <span class="swatch-chip" style="background:#0070F3"></span>
+                  <span class="swatch-info">
+                    <span class="swatch-name">Signal Dot Blue <span class="swatch-hex">#0070F3</span></span>
+                    <span class="swatch-role">严格 &lt; 1% 的语义微点：仅用于 live / 在线状态</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Semantic micro-dots — the only chromatic pigment allowed</p>
+                <div class="cluster" style="gap: 14px 22px">
+                  <span class="status"><span class="status-dot is-live is-pulse"></span>live · #0070F3</span>
+                  <span class="status"><span class="status-dot is-success"></span>success · #17A34A</span>
+                  <span class="status"><span class="status-dot is-warning"></span>warning · #D97706</span>
+                  <span class="status"><span class="status-dot is-danger"></span>danger · #DC2626</span>
+                  <span class="status"><span class="status-dot"></span>neutral · #A3A3A3</span>
+                </div>
+              </div>
+
+              <div class="code-block" style="margin-top: 28px">
+                <div class="code-head">
+                  <span>tokens.css</span>
+                  <span class="code-lang">css</span>
+                  <button class="btn btn-ghost btn-xs" type="button" data-copy="#color-tokens-code" aria-label="Copy color tokens"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><code id="color-tokens-code">:root {
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #FAFAFA;
+  --bg-hover: #F5F5F5;
+  --ink-primary: #171717;
+  --ink-secondary: #666666;
+  --ink-muted: #8F8F8F;
+  --border-hairline: #EAEAEA;
+  --border-strong: #D4D4D4;
+  --btn-bg: #171717;
+  --btn-ink: #FFFFFF;
+  --accent-dot: #0070F3;
+  --dot-success: #17A34A;
+  --dot-warning: #D97706;
+  --dot-danger: #DC2626;
+}</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 所有表面、边框与文字都来自这套色板；语义色只放在 <code>.status-dot</code> 微点里。</span>
+            <span><b>Avoid</b> 彩色按钮、渐变光晕、纯黑 #000000、带暖色或冷色偏移的灰。</span>
+          </div>
+        </article>
+
+        <!-- Typography -->
+        <article class="specimen" id="typography" data-component="typography">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Typography <code class="specimen-tag">Geist + Noto Sans SC · Geist Mono</code></h2>
+              <p class="specimen-desc">展示标题使用紧致负字距（-0.04em）与压缩行高（1.04–1.12），正文以 15–16px、1.7 行高和 64ch 阅读宽度呈现。技术标签、徽标与快捷键使用 Geist Mono。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="type-row">
+                <div class="type-meta"><b>Display / H1</b>clamp(2.5rem, 5.5vw, 4rem)<br>600 · -0.045em · 1.05</div>
+                <div class="type-sample"><div class="t-display">Precision, distilled.</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Heading / H2</b>clamp(1.75rem, 3vw, 2.25rem)<br>600 · -0.038em · 1.12</div>
+                <div class="type-sample"><div class="t-h2">Every component, one hairline away.</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Heading / H3</b>1.25rem<br>600 · -0.025em · 1.25</div>
+                <div class="type-sample"><div class="t-h3">Deployments overview</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Lede</b>19px<br>400 · 1.7 · #666666</div>
+                <div class="type-sample"><div class="t-lede">纯白画布上的精密结构：发丝线划分空间，墨色承载重点，其余一切退回到灰阶里。</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Body</b>15.5px · max 64ch<br>400 · 1.75 · #666666</div>
+                <div class="type-sample"><div class="t-body">Yunn UI 把视觉复杂度压缩到最低：每一处结构都由 1px 发丝线与留白完成，而不是阴影或颜色。正文使用 Slate Body Ink #666666，让标题自然浮现；单行阅读宽度不超过 64ch。</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Label</b>13.5px<br>500 · #171717</div>
+                <div class="type-sample"><div class="t-label">Workspace name</div></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Mono</b>Geist Mono · 11.5–13px<br>tabular-nums</div>
+                <div class="type-sample" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px"><span class="t-mono">GET /api/deployments · 200 OK · 42ms</span><span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta"><b>Eyebrow</b>11.5px<br>500 · 0.06em · uppercase</div>
+                <div class="type-sample"><div class="t-eyebrow">Section 03 — Pricing</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 展示标题保持 600–700 字重与负字距；中文正文交给 Noto Sans SC，数字与代码交给 Geist Mono。</span>
+            <span><b>Avoid</b> Inter、衬线标题、圆润展示字体、大标题正字距，以及超过 64ch 的正文行宽。</span>
+          </div>
+        </article>
+
+        <!-- Spacing -->
+        <article class="specimen" id="spacing" data-component="spacing">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Spacing <code class="specimen-tag">--space-1 … --space-24</code></h2>
+              <p class="specimen-desc">4px 基准刻度。组件内部使用 8–24px，区块之间 24–48px，营销区块留白 56–96px。间距永远来自刻度，不使用随意数值。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="space-grid">
+                <div class="space-row"><span class="space-token">--space-1</span><span class="space-bar" style="--w:4px"></span><span class="space-value">4px</span></div>
+                <div class="space-row"><span class="space-token">--space-2</span><span class="space-bar" style="--w:8px"></span><span class="space-value">8px</span></div>
+                <div class="space-row"><span class="space-token">--space-3</span><span class="space-bar" style="--w:12px"></span><span class="space-value">12px</span></div>
+                <div class="space-row"><span class="space-token">--space-4</span><span class="space-bar" style="--w:16px"></span><span class="space-value">16px</span></div>
+                <div class="space-row"><span class="space-token">--space-5</span><span class="space-bar" style="--w:20px"></span><span class="space-value">20px</span></div>
+                <div class="space-row"><span class="space-token">--space-6</span><span class="space-bar" style="--w:24px"></span><span class="space-value">24px</span></div>
+                <div class="space-row"><span class="space-token">--space-8</span><span class="space-bar" style="--w:32px"></span><span class="space-value">32px</span></div>
+                <div class="space-row"><span class="space-token">--space-10</span><span class="space-bar" style="--w:40px"></span><span class="space-value">40px</span></div>
+                <div class="space-row"><span class="space-token">--space-12</span><span class="space-bar" style="--w:48px"></span><span class="space-value">48px</span></div>
+                <div class="space-row"><span class="space-token">--space-16</span><span class="space-bar" style="--w:64px"></span><span class="space-value">64px</span></div>
+                <div class="space-row"><span class="space-token">--space-20</span><span class="space-bar" style="--w:80px"></span><span class="space-value">80px</span></div>
+                <div class="space-row"><span class="space-token">--space-24</span><span class="space-bar" style="--w:96px"></span><span class="space-value">96px</span></div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Common rhythm</p>
+                <div class="cluster" style="gap:8px">
+                  <span class="badge">Field gap · 8px</span>
+                  <span class="badge">Card padding · 22–24px</span>
+                  <span class="badge">Control height · 44px</span>
+                  <span class="badge">Section padding · 56px 48px</span>
+                  <span class="badge">Touch target · ≥ 44px</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 所有边距、间隙与内边距从 <code>--space-*</code> 或 4px 的倍数里取值。</span>
+            <span><b>Avoid</b> 13px、18px 之类的随意间距；移动端保持 44px 最小点击高度。</span>
+          </div>
+        </article>
+
+        <!-- Radius & Border -->
+        <article class="specimen" id="radius-border" data-component="radius-border">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Radius &amp; Border <code class="specimen-tag">--radius-* · 1px hairline</code></h2>
+              <p class="specimen-desc">克制的圆角：小控件 6px、按钮 8px、输入框 6px、产品框架 12px。永远不要零圆角粗野块，也不要 24px 气泡卡片。结构靠 1px 发丝线，不靠阴影。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="radius-grid">
+                <div class="radius-item"><span class="radius-box" style="--r:4px"></span><span class="radius-meta"><b>--radius-xs</b>4px · 标签/行内代码</span></div>
+                <div class="radius-item"><span class="radius-box" style="--r:6px"></span><span class="radius-meta"><b>--radius-sm</b>6px · 输入框/小按钮</span></div>
+                <div class="radius-item"><span class="radius-box" style="--r:8px"></span><span class="radius-meta"><b>--radius-md</b>8px · 按钮/分段器</span></div>
+                <div class="radius-item"><span class="radius-box" style="--r:12px"></span><span class="radius-meta"><b>--radius-lg</b>12px · 卡片/弹窗</span></div>
+                <div class="radius-item"><span class="radius-box" style="--r:16px"></span><span class="radius-meta"><b>--radius-xl</b>16px · 大型面板</span></div>
+                <div class="radius-item"><span class="radius-box" style="--r:999px"></span><span class="radius-meta"><b>--radius-full</b>999px · 胶囊/圆点</span></div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Border tokens</p>
+                <div class="line-samples">
+                  <div class="line-sample"><span class="line"></span><span>--border-hairline · #EAEAEA · 默认分隔与容器边框</span></div>
+                  <div class="line-sample"><span class="line is-strong"></span><span>--border-strong · #D4D4D4 · 悬停边框与准星标记</span></div>
+                  <div class="line-sample"><span class="line is-ink"></span><span>--ink-primary · #171717 · 聚焦边框，配合 2px 中性光晕</span></div>
+                  <div class="line-sample"><span class="line is-dashed"></span><span>1px dashed --border-strong · 上传区与占位区域</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 共享边框网格用 <code>gap: 1px</code> + 发丝线背景实现，单元格本身不重复描边。</span>
+            <span><b>Avoid</b> 粗边框、彩色描边、同一容器里混用 6px 与 12px 圆角。</span>
+          </div>
+        </article>
+
+        <!-- Elevation -->
+        <article class="specimen" id="elevation" data-component="elevation">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Elevation <code class="specimen-tag">--shadow-whisper · --shadow-pop · --shadow-dialog</code></h2>
+              <p class="specimen-desc">先发丝线，后阴影。卡片与区块默认零阴影；只有真正悬浮于内容之上的菜单、弹层与对话框才允许克制的投影。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="elev-grid">
+                <div class="elev-item"><div class="elev-sample">Hairline · 0 shadow</div><span class="radius-meta"><b>Default</b>卡片、区块、表格、输入框</span></div>
+                <div class="elev-item"><div class="elev-sample is-whisper">Whisper</div><span class="radius-meta"><b>--shadow-whisper</b>0 1px 2px rgba(0,0,0,.03)</span></div>
+                <div class="elev-item"><div class="elev-sample is-pop">Pop</div><span class="radius-meta"><b>--shadow-pop</b>菜单、浮层、Toast</span></div>
+                <div class="elev-item"><div class="elev-sample is-dialog">Dialog</div><span class="radius-meta"><b>--shadow-dialog</b>模态框与抽屉</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 浮层需要与下方内容拉开层级时，使用对应层级的唯一阴影变量。</span>
+            <span><b>Avoid</b> <code>0 20px 50px rgba(0,0,0,.15)</code> 一类的重投影，以及给静态卡片加浮空阴影。</span>
+          </div>
+        </article>
+
+        <!-- Motion -->
+        <article class="specimen" id="motion" data-component="motion">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Motion <code class="specimen-tag">--dur-fast · --dur · --dur-slow · --ease</code></h2>
+              <p class="specimen-desc">清脆的仪器物理：悬停即时响应（120ms），状态过渡 180ms，弹层入场 260ms，全程零回弹。只对 <code>transform</code> 与 <code>opacity</code> 做动画；列表入场以 40ms 级联。把鼠标悬停在轨道上查看时长。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="motion-list">
+                <div class="motion-row"><span class="motion-name">Fast · 120ms<br>--dur-fast · color / border</span><div class="motion-track"><span class="motion-dot" style="--d:120ms"></span></div></div>
+                <div class="motion-row"><span class="motion-name">Base · 180ms<br>--dur · dropdown / tabs</span><div class="motion-track"><span class="motion-dot" style="--d:180ms"></span></div></div>
+                <div class="motion-row"><span class="motion-name">Slow · 260ms<br>--dur-slow · dialog / drawer</span><div class="motion-track"><span class="motion-dot" style="--d:260ms"></span></div></div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Tokens</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>motion.css</span>
+                    <span class="code-lang">css</span>
+                    <button class="btn btn-ghost btn-xs" type="button" data-copy="#motion-tokens-code" aria-label="Copy motion tokens"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                  </div>
+                  <pre><code id="motion-tokens-code">:root {
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 260ms;
+}
+/* Framer Motion equivalent: stiffness 240, damping 28 */
+/* Stagger lists with 40ms increments (see .stagger)   */</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 状态变化只动画 <code>transform</code> / <code>opacity</code>；尊重 <code>prefers-reduced-motion</code>。</span>
+            <span><b>Avoid</b> 回弹超过一次的弹簧、长时间循环动画、布局属性动画与干扰阅读的入场。</span>
+          </div>
+        </article>
+
+        <!-- Icons -->
+        <article class="specimen" id="icons" data-component="icons">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Icons <code class="specimen-tag">98 symbols · 24 viewBox · stroke 1.75</code></h2>
+              <p class="specimen-desc">线性 SVG 图标，通过 <code>&lt;svg class="icon"&gt;&lt;use href="#i-name"/&gt;&lt;/svg&gt;</code> 引用，继承 <code>currentColor</code>。点击任意图标复制片段。尺寸变体：<code>.icon-sm</code> 14px、<code>.icon</code> 16px、<code>.icon-lg</code> 20px、<code>.icon-xl</code> 24px。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="icon-grid">
+                <button class="icon-cell" type="button" data-icon="plus" aria-label="Copy plus icon"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg><span class="icon-cell-name">plus</span></button>
+            <button class="icon-cell" type="button" data-icon="minus" aria-label="Copy minus icon"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg><span class="icon-cell-name">minus</span></button>
+            <button class="icon-cell" type="button" data-icon="x" aria-label="Copy x icon"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg><span class="icon-cell-name">x</span></button>
+            <button class="icon-cell" type="button" data-icon="check" aria-label="Copy check icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span class="icon-cell-name">check</span></button>
+            <button class="icon-cell" type="button" data-icon="chevron-down" aria-label="Copy chevron-down icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg><span class="icon-cell-name">chevron-down</span></button>
+            <button class="icon-cell" type="button" data-icon="chevron-up" aria-label="Copy chevron-up icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up"/></svg><span class="icon-cell-name">chevron-up</span></button>
+            <button class="icon-cell" type="button" data-icon="chevron-left" aria-label="Copy chevron-left icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg><span class="icon-cell-name">chevron-left</span></button>
+            <button class="icon-cell" type="button" data-icon="chevron-right" aria-label="Copy chevron-right icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg><span class="icon-cell-name">chevron-right</span></button>
+            <button class="icon-cell" type="button" data-icon="chevron-up-down" aria-label="Copy chevron-up-down icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron-up-down"/></svg><span class="icon-cell-name">chevron-up-down</span></button>
+            <button class="icon-cell" type="button" data-icon="chevrons-left" aria-label="Copy chevrons-left icon"><svg class="icon" aria-hidden="true"><use href="#i-chevrons-left"/></svg><span class="icon-cell-name">chevrons-left</span></button>
+            <button class="icon-cell" type="button" data-icon="chevrons-right" aria-label="Copy chevrons-right icon"><svg class="icon" aria-hidden="true"><use href="#i-chevrons-right"/></svg><span class="icon-cell-name">chevrons-right</span></button>
+            <button class="icon-cell" type="button" data-icon="arrow-right" aria-label="Copy arrow-right icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg><span class="icon-cell-name">arrow-right</span></button>
+            <button class="icon-cell" type="button" data-icon="arrow-left" aria-label="Copy arrow-left icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span class="icon-cell-name">arrow-left</span></button>
+            <button class="icon-cell" type="button" data-icon="arrow-up" aria-label="Copy arrow-up icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg><span class="icon-cell-name">arrow-up</span></button>
+            <button class="icon-cell" type="button" data-icon="arrow-down" aria-label="Copy arrow-down icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg><span class="icon-cell-name">arrow-down</span></button>
+            <button class="icon-cell" type="button" data-icon="arrow-up-right" aria-label="Copy arrow-up-right icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg><span class="icon-cell-name">arrow-up-right</span></button>
+            <button class="icon-cell" type="button" data-icon="search" aria-label="Copy search icon"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="icon-cell-name">search</span></button>
+            <button class="icon-cell" type="button" data-icon="command" aria-label="Copy command icon"><svg class="icon" aria-hidden="true"><use href="#i-command"/></svg><span class="icon-cell-name">command</span></button>
+            <button class="icon-cell" type="button" data-icon="copy" aria-label="Copy copy icon"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span class="icon-cell-name">copy</span></button>
+            <button class="icon-cell" type="button" data-icon="settings" aria-label="Copy settings icon"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span class="icon-cell-name">settings</span></button>
+            <button class="icon-cell" type="button" data-icon="user" aria-label="Copy user icon"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span class="icon-cell-name">user</span></button>
+            <button class="icon-cell" type="button" data-icon="users" aria-label="Copy users icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span class="icon-cell-name">users</span></button>
+            <button class="icon-cell" type="button" data-icon="home" aria-label="Copy home icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span class="icon-cell-name">home</span></button>
+            <button class="icon-cell" type="button" data-icon="folder" aria-label="Copy folder icon"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="icon-cell-name">folder</span></button>
+            <button class="icon-cell" type="button" data-icon="file" aria-label="Copy file icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span class="icon-cell-name">file</span></button>
+            <button class="icon-cell" type="button" data-icon="file-text" aria-label="Copy file-text icon"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg><span class="icon-cell-name">file-text</span></button>
+            <button class="icon-cell" type="button" data-icon="calendar" aria-label="Copy calendar icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span class="icon-cell-name">calendar</span></button>
+            <button class="icon-cell" type="button" data-icon="clock" aria-label="Copy clock icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="icon-cell-name">clock</span></button>
+            <button class="icon-cell" type="button" data-icon="bell" aria-label="Copy bell icon"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg><span class="icon-cell-name">bell</span></button>
+            <button class="icon-cell" type="button" data-icon="mail" aria-label="Copy mail icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span class="icon-cell-name">mail</span></button>
+            <button class="icon-cell" type="button" data-icon="lock" aria-label="Copy lock icon"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span class="icon-cell-name">lock</span></button>
+            <button class="icon-cell" type="button" data-icon="key" aria-label="Copy key icon"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg><span class="icon-cell-name">key</span></button>
+            <button class="icon-cell" type="button" data-icon="eye" aria-label="Copy eye icon"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg><span class="icon-cell-name">eye</span></button>
+            <button class="icon-cell" type="button" data-icon="eye-off" aria-label="Copy eye-off icon"><svg class="icon" aria-hidden="true"><use href="#i-eye-off"/></svg><span class="icon-cell-name">eye-off</span></button>
+            <button class="icon-cell" type="button" data-icon="trash" aria-label="Copy trash icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span class="icon-cell-name">trash</span></button>
+            <button class="icon-cell" type="button" data-icon="pencil" aria-label="Copy pencil icon"><svg class="icon" aria-hidden="true"><use href="#i-pencil"/></svg><span class="icon-cell-name">pencil</span></button>
+            <button class="icon-cell" type="button" data-icon="download" aria-label="Copy download icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span class="icon-cell-name">download</span></button>
+            <button class="icon-cell" type="button" data-icon="upload" aria-label="Copy upload icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span class="icon-cell-name">upload</span></button>
+            <button class="icon-cell" type="button" data-icon="filter" aria-label="Copy filter icon"><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg><span class="icon-cell-name">filter</span></button>
+            <button class="icon-cell" type="button" data-icon="sliders" aria-label="Copy sliders icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span class="icon-cell-name">sliders</span></button>
+            <button class="icon-cell" type="button" data-icon="more-horizontal" aria-label="Copy more-horizontal icon"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"/></svg><span class="icon-cell-name">more-horizontal</span></button>
+            <button class="icon-cell" type="button" data-icon="more-vertical" aria-label="Copy more-vertical icon"><svg class="icon" aria-hidden="true"><use href="#i-more-vertical"/></svg><span class="icon-cell-name">more-vertical</span></button>
+            <button class="icon-cell" type="button" data-icon="external-link" aria-label="Copy external-link icon"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg><span class="icon-cell-name">external-link</span></button>
+            <button class="icon-cell" type="button" data-icon="menu" aria-label="Copy menu icon"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><span class="icon-cell-name">menu</span></button>
+            <button class="icon-cell" type="button" data-icon="panel-left" aria-label="Copy panel-left icon"><svg class="icon" aria-hidden="true"><use href="#i-panel-left"/></svg><span class="icon-cell-name">panel-left</span></button>
+            <button class="icon-cell" type="button" data-icon="layout-grid" aria-label="Copy layout-grid icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg><span class="icon-cell-name">layout-grid</span></button>
+            <button class="icon-cell" type="button" data-icon="layers" aria-label="Copy layers icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span class="icon-cell-name">layers</span></button>
+            <button class="icon-cell" type="button" data-icon="box" aria-label="Copy box icon"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg><span class="icon-cell-name">box</span></button>
+            <button class="icon-cell" type="button" data-icon="terminal" aria-label="Copy terminal icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span class="icon-cell-name">terminal</span></button>
+            <button class="icon-cell" type="button" data-icon="code" aria-label="Copy code icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span class="icon-cell-name">code</span></button>
+            <button class="icon-cell" type="button" data-icon="git-branch" aria-label="Copy git-branch icon"><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg><span class="icon-cell-name">git-branch</span></button>
+            <button class="icon-cell" type="button" data-icon="info" aria-label="Copy info icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span class="icon-cell-name">info</span></button>
+            <button class="icon-cell" type="button" data-icon="alert-triangle" aria-label="Copy alert-triangle icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span class="icon-cell-name">alert-triangle</span></button>
+            <button class="icon-cell" type="button" data-icon="alert-circle" aria-label="Copy alert-circle icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"/></svg><span class="icon-cell-name">alert-circle</span></button>
+            <button class="icon-cell" type="button" data-icon="check-circle" aria-label="Copy check-circle icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg><span class="icon-cell-name">check-circle</span></button>
+            <button class="icon-cell" type="button" data-icon="x-circle" aria-label="Copy x-circle icon"><svg class="icon" aria-hidden="true"><use href="#i-x-circle"/></svg><span class="icon-cell-name">x-circle</span></button>
+            <button class="icon-cell" type="button" data-icon="sun" aria-label="Copy sun icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg><span class="icon-cell-name">sun</span></button>
+            <button class="icon-cell" type="button" data-icon="moon" aria-label="Copy moon icon"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg><span class="icon-cell-name">moon</span></button>
+            <button class="icon-cell" type="button" data-icon="monitor" aria-label="Copy monitor icon"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="icon-cell-name">monitor</span></button>
+            <button class="icon-cell" type="button" data-icon="globe" aria-label="Copy globe icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span class="icon-cell-name">globe</span></button>
+            <button class="icon-cell" type="button" data-icon="link" aria-label="Copy link icon"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg><span class="icon-cell-name">link</span></button>
+            <button class="icon-cell" type="button" data-icon="refresh" aria-label="Copy refresh icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span class="icon-cell-name">refresh</span></button>
+            <button class="icon-cell" type="button" data-icon="play" aria-label="Copy play icon"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span class="icon-cell-name">play</span></button>
+            <button class="icon-cell" type="button" data-icon="list" aria-label="Copy list icon"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span class="icon-cell-name">list</span></button>
+            <button class="icon-cell" type="button" data-icon="bar-chart" aria-label="Copy bar-chart icon"><svg class="icon" aria-hidden="true"><use href="#i-bar-chart"/></svg><span class="icon-cell-name">bar-chart</span></button>
+            <button class="icon-cell" type="button" data-icon="activity" aria-label="Copy activity icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span class="icon-cell-name">activity</span></button>
+            <button class="icon-cell" type="button" data-icon="database" aria-label="Copy database icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><span class="icon-cell-name">database</span></button>
+            <button class="icon-cell" type="button" data-icon="cloud" aria-label="Copy cloud icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg><span class="icon-cell-name">cloud</span></button>
+            <button class="icon-cell" type="button" data-icon="credit-card" aria-label="Copy credit-card icon"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg><span class="icon-cell-name">credit-card</span></button>
+            <button class="icon-cell" type="button" data-icon="tag" aria-label="Copy tag icon"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span class="icon-cell-name">tag</span></button>
+            <button class="icon-cell" type="button" data-icon="bookmark" aria-label="Copy bookmark icon"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span class="icon-cell-name">bookmark</span></button>
+            <button class="icon-cell" type="button" data-icon="share" aria-label="Copy share icon"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span class="icon-cell-name">share</span></button>
+            <button class="icon-cell" type="button" data-icon="log-out" aria-label="Copy log-out icon"><svg class="icon" aria-hidden="true"><use href="#i-log-out"/></svg><span class="icon-cell-name">log-out</span></button>
+            <button class="icon-cell" type="button" data-icon="help-circle" aria-label="Copy help-circle icon"><svg class="icon" aria-hidden="true"><use href="#i-help-circle"/></svg><span class="icon-cell-name">help-circle</span></button>
+            <button class="icon-cell" type="button" data-icon="send" aria-label="Copy send icon"><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span class="icon-cell-name">send</span></button>
+            <button class="icon-cell" type="button" data-icon="message-square" aria-label="Copy message-square icon"><svg class="icon" aria-hidden="true"><use href="#i-message-square"/></svg><span class="icon-cell-name">message-square</span></button>
+            <button class="icon-cell" type="button" data-icon="inbox" aria-label="Copy inbox icon"><svg class="icon" aria-hidden="true"><use href="#i-inbox"/></svg><span class="icon-cell-name">inbox</span></button>
+            <button class="icon-cell" type="button" data-icon="paperclip" aria-label="Copy paperclip icon"><svg class="icon" aria-hidden="true"><use href="#i-paperclip"/></svg><span class="icon-cell-name">paperclip</span></button>
+            <button class="icon-cell" type="button" data-icon="image" aria-label="Copy image icon"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span class="icon-cell-name">image</span></button>
+            <button class="icon-cell" type="button" data-icon="star" aria-label="Copy star icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span class="icon-cell-name">star</span></button>
+            <button class="icon-cell" type="button" data-icon="heart" aria-label="Copy heart icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg><span class="icon-cell-name">heart</span></button>
+            <button class="icon-cell" type="button" data-icon="zap" aria-label="Copy zap icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg><span class="icon-cell-name">zap</span></button>
+            <button class="icon-cell" type="button" data-icon="shield" aria-label="Copy shield icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="icon-cell-name">shield</span></button>
+            <button class="icon-cell" type="button" data-icon="bot" aria-label="Copy bot icon"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg><span class="icon-cell-name">bot</span></button>
+            <button class="icon-cell" type="button" data-icon="book-open" aria-label="Copy book-open icon"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg><span class="icon-cell-name">book-open</span></button>
+            <button class="icon-cell" type="button" data-icon="hash" aria-label="Copy hash icon"><svg class="icon" aria-hidden="true"><use href="#i-hash"/></svg><span class="icon-cell-name">hash</span></button>
+            <button class="icon-cell" type="button" data-icon="table" aria-label="Copy table icon"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg><span class="icon-cell-name">table</span></button>
+            <button class="icon-cell" type="button" data-icon="kanban" aria-label="Copy kanban icon"><svg class="icon" aria-hidden="true"><use href="#i-kanban"/></svg><span class="icon-cell-name">kanban</span></button>
+            <button class="icon-cell" type="button" data-icon="gauge" aria-label="Copy gauge icon"><svg class="icon" aria-hidden="true"><use href="#i-gauge"/></svg><span class="icon-cell-name">gauge</span></button>
+            <button class="icon-cell" type="button" data-icon="history" aria-label="Copy history icon"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg><span class="icon-cell-name">history</span></button>
+            <button class="icon-cell" type="button" data-icon="phone" aria-label="Copy phone icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span class="icon-cell-name">phone</span></button>
+            <button class="icon-cell" type="button" data-icon="map-pin" aria-label="Copy map-pin icon"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg><span class="icon-cell-name">map-pin</span></button>
+            <button class="icon-cell" type="button" data-icon="building" aria-label="Copy building icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg><span class="icon-cell-name">building</span></button>
+            <button class="icon-cell" type="button" data-icon="grip-vertical" aria-label="Copy grip-vertical icon"><svg class="icon" aria-hidden="true"><use href="#i-grip-vertical"/></svg><span class="icon-cell-name">grip-vertical</span></button>
+            <button class="icon-cell" type="button" data-icon="maximize" aria-label="Copy maximize icon"><svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg><span class="icon-cell-name">maximize</span></button>
+            <button class="icon-cell" type="button" data-icon="mouse-pointer" aria-label="Copy mouse-pointer icon"><svg class="icon" aria-hidden="true"><use href="#i-mouse-pointer"/></svg><span class="icon-cell-name">mouse-pointer</span></button>
+            <button class="icon-cell" type="button" data-icon="circle" aria-label="Copy circle icon"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg><span class="icon-cell-name">circle</span></button>
+            <button class="icon-cell" type="button" data-icon="layout-dashboard" aria-label="Copy layout-dashboard icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg><span class="icon-cell-name">layout-dashboard</span></button>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 图标只做辅助，始终与文字标签或 <code>aria-label</code> 搭配；默认 16px、1.75 描边。</span>
+            <span><b>Avoid</b> 彩色图标、填充风格混用、表情符号替代图标，以及没有可访问名称的图标按钮。</span>
+          </div>
+        </article>
+
+        <!-- Grid & Rails -->
+        <article class="specimen" id="grid" data-component="grid">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Grid &amp; Rails <code class="specimen-tag">.rails · .rail-section · .grid-lines · .split</code></h2>
+              <p class="specimen-desc">标志性的发丝线框架：内容列（1120px，宽版 1280px）被连续的 1px 垂直轨道包裹，水平分区在交点处嵌入 11px 的 “+” 十字准星。没有浮空的三等分阴影卡片——只有共享边框的单元格。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width:100%">
+                <section class="rail-section is-flush">
+                  <div class="hero">
+                    <div class="hero-main" style="padding:32px 32px 28px;gap:12px">
+                      <span class="eyebrow">Hairline rail frame</span>
+                      <h3 style="font-size:24px;letter-spacing:-0.035em">Precision grid, 1120px</h3>
+                      <p class="muted" style="font-size:13.5px;line-height:1.65;max-width:38ch">1px rails 与 11px “+” 准星在每一个分区交点相扣。左侧 1.15fr，右侧 0.85fr。</p>
+                    </div>
+                    <div class="hero-side" style="padding:24px">
+                      <div class="frame" style="width:100%">
+                        <div class="frame-chrome"><span class="frame-dots"><span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span></span><span class="frame-title">split · 1.15fr / 0.85fr</span></div>
+                        <div class="frame-body" style="padding:14px">
+                          <div class="progress"><div class="progress-head"><span>Rails</span><span class="mono">1120px</span></div><div class="progress-track"><div class="progress-bar" style="--value:100%"></div></div></div>
+                          <div class="progress" style="margin-top:12px"><div class="progress-head"><span>Wide</span><span class="mono">1280px</span></div><div class="progress-track"><div class="progress-bar" style="--value:88%"></div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="rail-section" style="padding:20px 32px">
+                  <div class="grid-lines cols-4" style="border:1px solid var(--border-hairline)">
+                    <div class="mono text-xs faint">01 · stack</div>
+                    <div class="mono text-xs faint">02 · cluster</div>
+                    <div class="mono text-xs faint">03 · grid-lines</div>
+                    <div class="mono text-xs faint">04 · crosshair</div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Usage</p>
+                <div class="code-block">
+                  <div class="code-head">
+                    <span>rails.html</span>
+                    <span class="code-lang">html</span>
+                    <button class="btn btn-ghost btn-xs" type="button" data-copy="#rails-code" aria-label="Copy rails markup"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                  </div>
+                  <pre><code id="rails-code">&lt;main class="rails"&gt;
+  &lt;section class="rail-section"&gt;
+    &lt;p class="eyebrow"&gt;Section 01&lt;/p&gt;
+    &lt;h2&gt;A framed section with crosshairs&lt;/h2&gt;
+  &lt;/section&gt;
+  &lt;section class="rail-section is-subtle"&gt;…&lt;/section&gt;
+  &lt;section class="rail-section is-dark"&gt;…&lt;/section&gt;
+&lt;/main&gt;
+
+&lt;!-- Shared 1px border grid: no duplicated borders --&gt;
+&lt;div class="grid-lines cols-3"&gt;
+  &lt;div&gt;Cell 01&lt;/div&gt;&lt;div&gt;Cell 02&lt;/div&gt;&lt;div&gt;Cell 03&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>Breakpoints</b> ≥1024 完整布局 · 768–1023 紧凑双列 · &lt;768 单列、隐藏准星、去侧轨、保持 44px 点击区。</span>
+            <span><b>Viewport</b> 使用 <code>min-height: 100dvh</code>，永远不要 <code>100vh</code>；任何宽度下不得出现横向溢出。</span>
+            <span><b>Avoid</b> 三张等宽浮空卡片、重投影与超过两种分栏比例。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="assets/sprite.js"></script>
+  <script src="assets/yunn.js"></script>
+  <script src="assets/docs.js"></script>
+</body>
+</html>

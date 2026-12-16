@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Pattern · Yunn UI</title>
+  <meta name="description" content="Yunn UI Dashboard 模式：应用外壳、顶栏、页面标题、KPI 数据带、柱状图、部署表格与活动时间线。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Patterns / 02</p>
+          <span class="doc-hero-index">1 composition</span>
+        </div>
+        <h1>Dashboard</h1>
+        <p class="lede">完整仪表盘组合：应用外壳、顶栏、页面标题、KPI 数据带、图表卡片、部署数据表与活动时间线。所有内容共享同一套发丝线、灰阶与等宽数字。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>1</b> composition</span>
+          <span><b>.app-shell</b> root</span>
+          <span><b>4</b> KPI cells</span>
+          <span><b>chart + table + timeline</b></span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Dashboard Overview -->
+        <article class="specimen" id="dashboard-overview" data-component="dashboard-overview">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Dashboard Overview <code class="specimen-tag">.app-shell · .app-content.is-subtle · .page-head · .kpi-band · .dash-grid</code></h2>
+              <p class="specimen-desc">一个可直接使用的项目总览页。外壳为 232px <code>#FAFAFA</code> 侧栏 + 白色主区；顶栏显示环境状态与主操作；内容区切换为 <code>#FAFAFA</code> 底以衬托白色卡片。信息层级自上而下：页面标题区 → 4 个 KPI → 图表 + 活动流 → 部署表格。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="app-shell">
+                <!-- Sidebar -->
+                <aside class="app-sidebar">
+                  <div class="app-brand"><span class="brand-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>yunn-ui<span class="badge">Pro</span></div>
+                  <nav class="app-nav side-nav" aria-label="Project navigation">
+                    <p class="side-nav-label">Project</p>
+                    <a class="side-link is-active" href="#dashboard-overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"/></svg>Overview</a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Deployments<span class="badge-count">12</span></a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-bar-chart"/></svg>Analytics</a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Logs</a>
+                    <p class="side-nav-label">Configure</p>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Domains</a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg>Storage</a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Team</a>
+                    <a class="side-link" href="#dashboard-overview"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Settings</a>
+                  </nav>
+                  <div class="app-user">
+                    <span class="avatar avatar-sm">MK</span>
+                    <div style="min-width: 0"><div class="app-user-name">Mika Kato</div><div class="app-user-mail">mika@acme.dev</div></div>
+                    <button class="btn btn-ghost btn-icon btn-xs" type="button" aria-label="Account menu" style="margin-left: auto"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up-down"/></svg></button>
+                  </div>
+                </aside>
+
+                <!-- Main -->
+                <div class="app-main">
+                  <div class="app-topbar">
+                    <div class="app-topbar-left">
+                      <span class="status-dot is-success"></span>
+                      <span class="app-topbar-title">yunn-ui</span>
+                      <span class="badge">Production</span>
+                    </div>
+                    <div class="toolbar-group">
+                      <button class="btn btn-ghost btn-sm" type="button" data-command-open="#docs-command" aria-label="Open command palette"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span class="mono text-xs faint">⌘K</span></button>
+                      <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Notifications" data-tooltip="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+                      <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>Logs</button>
+                      <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"/></svg>Deploy</button>
+                    </div>
+                  </div>
+
+                  <div class="app-content is-subtle">
+                    <!-- Page header -->
+                    <header class="page-head">
+                      <div class="page-head-main">
+                        <nav aria-label="Breadcrumb">
+                          <ol class="breadcrumb">
+                            <li><a href="#dashboard-overview">Projects</a></li>
+                            <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                            <li><span aria-current="page">yunn-ui</span></li>
+                          </ol>
+                        </nav>
+                        <h1>Overview</h1>
+                        <p class="lede">Monitor deployments, traffic and build health across the edge network.</p>
+                        <div class="page-head-meta">
+                          <span>main · 8f3c2a9</span>
+                          <span>hkg1</span>
+                          <span>Updated 2m ago</span>
+                        </div>
+                      </div>
+                      <div class="page-head-actions">
+                        <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                        <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                      </div>
+                    </header>
+
+                    <!-- KPI band -->
+                    <div class="kpi-band">
+                      <div class="stat">
+                        <span class="stat-label">Deployments</span>
+                        <div class="stat-row"><span class="stat-value">1,284</span></div>
+                        <div class="stat-meta"><span class="is-up">↑ 12.4%</span><span>30 days</span></div>
+                      </div>
+                      <div class="stat">
+                        <span class="stat-label">Build · p95</span>
+                        <div class="stat-row"><span class="stat-value">42<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">s</span></span></div>
+                        <div class="stat-meta"><span class="is-up">↓ 18.2%</span><span>faster</span></div>
+                      </div>
+                      <div class="stat">
+                        <span class="stat-label">Requests · 24h</span>
+                        <div class="stat-row"><span class="stat-value">84.2k</span></div>
+                        <div class="stat-meta"><span class="is-up">↑ 6.8%</span><span>vs prev.</span></div>
+                      </div>
+                      <div class="stat">
+                        <span class="stat-label">Error rate</span>
+                        <div class="stat-row"><span class="stat-value">0.42<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">%</span></span></div>
+                        <div class="stat-meta"><span class="is-up">↓ 0.08%</span><span>7d avg</span></div>
+                      </div>
+                    </div>
+
+                    <!-- Chart + Activity -->
+                    <div class="dash-grid">
+                      <div class="card">
+                        <div class="card-header">
+                          <div>
+                            <h3 class="card-title">Deployments per day</h3>
+                            <p class="card-desc">Last 7 days · production</p>
+                          </div>
+                          <div class="segmented segmented-sm" role="radiogroup" aria-label="Chart range">
+                            <input type="radio" name="dash-range" id="dash-7" checked><label for="dash-7">7d</label>
+                            <input type="radio" name="dash-range" id="dash-30"><label for="dash-30">30d</label>
+                            <input type="radio" name="dash-range" id="dash-90"><label for="dash-90">90d</label>
+                          </div>
+                        </div>
+                        <div class="card-body">
+                          <div class="between" style="align-items: flex-end; margin-bottom: 16px">
+                            <div>
+                              <div class="stat-label">Total this week</div>
+                              <div class="stat-value" style="font-size: 28px; margin-top: 4px">357</div>
+                            </div>
+                            <div class="stat-meta"><span class="is-up" style="display: inline-flex; align-items: center; gap: 2px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>12.4%</span><span>vs last week</span></div>
+                          </div>
+                          <div class="chart">
+                            <div class="chart-bars" role="img" aria-label="Daily deployments: Mon 38, Tue 52, Wed 45, Thu 71, Fri 96, Sat 24, Sun 31">
+                              <span class="chart-bar" style="--h: 38%" title="Mon · 38"></span>
+                              <span class="chart-bar" style="--h: 52%" title="Tue · 52"></span>
+                              <span class="chart-bar" style="--h: 45%" title="Wed · 45"></span>
+                              <span class="chart-bar" style="--h: 71%" title="Thu · 71"></span>
+                              <span class="chart-bar is-peak" style="--h: 96%" title="Fri · 96"></span>
+                              <span class="chart-bar" style="--h: 24%" title="Sat · 24"></span>
+                              <span class="chart-bar" style="--h: 31%" title="Sun · 31"></span>
+                            </div>
+                            <div class="chart-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                          </div>
+                        </div>
+                        <div class="card-footer">
+                          <div class="chart-legend"><span><span class="chart-swatch is-muted"></span>Deployments</span><span><span class="chart-swatch"></span>Peak day</span></div>
+                          <span class="mono">Peak · Fri 96</span>
+                        </div>
+                      </div>
+
+                      <div class="card">
+                        <div class="card-header">
+                          <div>
+                            <h3 class="card-title">Activity</h3>
+                            <p class="card-desc">Latest project events</p>
+                          </div>
+                          <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Refresh activity" data-tooltip="Refresh"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+                        </div>
+                        <div class="card-body">
+                          <ol class="timeline">
+                            <li class="timeline-item">
+                              <span class="timeline-dot is-live"></span>
+                              <div class="timeline-content">
+                                <div class="timeline-title">Deployment started on <span class="mono">main</span></div>
+                                <div class="timeline-meta"><span>8f3c2a9</span><span>·</span><span>just now</span></div>
+                              </div>
+                            </li>
+                            <li class="timeline-item">
+                              <span class="timeline-dot is-filled"></span>
+                              <div class="timeline-content">
+                                <div class="timeline-title">Mika merged pull request <a class="link" href="#dashboard-overview">#128</a></div>
+                                <div class="timeline-desc">Adds the hairline rail grid and crosshair markers.</div>
+                                <div class="timeline-meta"><span>4 minutes ago</span></div>
+                              </div>
+                            </li>
+                            <li class="timeline-item">
+                              <span class="timeline-dot"></span>
+                              <div class="timeline-content">
+                                <div class="timeline-title">Build cache restored</div>
+                                <div class="timeline-meta"><span>6 minutes ago</span><span>·</span><span>1.2s</span></div>
+                              </div>
+                            </li>
+                            <li class="timeline-item">
+                              <span class="timeline-dot is-filled"></span>
+                              <div class="timeline-content">
+                                <div class="timeline-title">Alias assigned to <span class="mono">yunn-ui.dev</span></div>
+                                <div class="timeline-meta"><span>2 hours ago</span></div>
+                              </div>
+                            </li>
+                          </ol>
+                        </div>
+                        <div class="card-footer">
+                          <span>Updated just now</span>
+                          <span class="status"><span class="status-dot is-live is-pulse"></span>Streaming</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Deployments table -->
+                    <div class="card">
+                      <div class="card-header">
+                        <div>
+                          <h3 class="card-title">Recent deployments</h3>
+                          <p class="card-desc">Production and preview builds across all projects.</p>
+                        </div>
+                        <a class="link-arrow" href="#dashboard-overview" style="font-size: 13px">View all<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                      </div>
+                      <div class="table-wrap" style="border: 0; border-top: 1px solid var(--border-hairline); border-radius: 0 0 var(--radius-lg) var(--radius-lg)">
+                        <table class="table" data-sortable>
+                          <thead>
+                            <tr>
+                              <th aria-sort="none"><button class="th-sort" type="button">Project<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button></th>
+                              <th>Status</th>
+                              <th>Environment</th>
+                              <th class="num" aria-sort="none"><button class="th-sort" type="button">Build<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button></th>
+                              <th class="col-actions"><span class="sr-only">Open</span></th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td>
+                                <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                                  <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>
+                                  <div><div style="font-weight: 550">yunn-ui</div><div class="cell-mono">2m ago · main</div></div>
+                                </div>
+                              </td>
+                              <td><span class="badge"><span class="status-dot is-success"></span>Ready</span></td>
+                              <td><span class="badge badge-outline">Production</span></td>
+                              <td class="cell-mono num" data-sort-value="42">42s</td>
+                              <td class="col-actions"><button class="btn btn-ghost btn-icon btn-xs" type="button" aria-label="Open deployment" data-tooltip="Open deployment"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></button></td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                                  <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+                                  <div><div style="font-weight: 550">docs-portal</div><div class="cell-mono">2h ago · main</div></div>
+                                </div>
+                              </td>
+                              <td><span class="badge"><span class="status-dot is-success"></span>Ready</span></td>
+                              <td><span class="badge badge-outline">Production</span></td>
+                              <td class="cell-mono num" data-sort-value="38">38s</td>
+                              <td class="col-actions"><button class="btn btn-ghost btn-icon btn-xs" type="button" aria-label="Open deployment" data-tooltip="Open deployment"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></button></td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                                  <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                                  <div><div style="font-weight: 550">tokens-builder</div><div class="cell-mono">6h ago · feat/rails</div></div>
+                                </div>
+                              </td>
+                              <td><span class="badge"><span class="status-dot is-live is-pulse"></span>Building</span></td>
+                              <td><span class="badge badge-outline">Preview</span></td>
+                              <td class="cell-mono num" data-sort-value="51">51s</td>
+                              <td class="col-actions"><button class="btn btn-ghost btn-icon btn-xs" type="button" aria-label="Open deployment" data-tooltip="Open deployment"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></button></td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                                  <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-database"/></svg></span>
+                                  <div><div style="font-weight: 550">registry-sync</div><div class="cell-mono">1d ago · main</div></div>
+                                </div>
+                              </td>
+                              <td><span class="badge"><span class="status-dot is-warning"></span>Queued</span></td>
+                              <td><span class="badge badge-outline">Preview</span></td>
+                              <td class="cell-mono num" data-sort-value="999">—</td>
+                              <td class="col-actions"><button class="btn btn-ghost btn-icon btn-xs" type="button" aria-label="Open deployment" data-tooltip="Open deployment"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-external-link"/></svg></button></td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>Structure</b> 以 <code>.app-shell</code> 为根；侧栏 232px 只放导航与用户；主区顶栏 56px 放环境状态与全局操作；内容区 <code>.app-content.is-subtle</code> 使用 <code>#FAFAFA</code> 底。</span>
+            <span><b>Hierarchy</b> 页面标题区最大，4 个 KPI 用共享边框的 <code>.kpi-band</code>，图表与活动流放在 <code>.dash-grid</code>（1.55fr / 1fr），表格收尾并支持排序。</span>
+            <span><b>Responsive</b> 980px 以下图表与活动流堆叠；820px 以下侧栏隐藏；表格在 <code>.table-wrap</code> 内横向滚动，始终不产生页面级横向溢出。</span>
+            <span><b>Avoid</b> 一屏超过 6 个卡片、给仪表盘卡片加浮空阴影或彩色 KPI 数字；所有数值都使用 <code>tabular-nums</code>。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing Patterns · Yunn UI</title>
+  <meta name="description" content="Yunn UI Marketing 模式：发丝网格 Hero、Logo Cloud、Feature Bento、Metrics Band、Pricing、FAQ 与 CTA Band。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="marketing">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Patterns / 01</p>
+          <span class="doc-hero-index">7 blocks</span>
+        </div>
+        <h1>Marketing</h1>
+        <p class="lede">可直接拼装的营销页面区块：发丝网格框架首屏、客户标志墙、Bento 特性区、指标带、共享边框定价表、FAQ 与深色 CTA。每个区块都是自包含的 <code>.rails &gt; .rail-section</code> 片段，按顺序堆叠即可成页。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>7</b> blocks</span>
+          <span><b>1120px</b> rails container</span>
+          <span><b>1.15fr / 0.85fr</b> hero split</span>
+          <span><b>0</b> shadows on cards</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Hero -->
+        <article class="specimen" id="hero" data-component="hero">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Hero <code class="specimen-tag">.rails · .rail-section · .hero · .hero-main · .hero-side · .hero-title</code></h2>
+              <p class="specimen-desc">发丝框架首屏：1.15fr / 0.85fr 非对称分栏，左侧依次为状态胶囊（<code>#FAFAFA</code> 底、发丝边框、6px 蓝色 live 微点）、超大负字距标题、两行副文案、一个墨色主 CTA + 一个发丝边框次按钮与等宽信任信息；右侧 Ghost Neutral 底上嵌入白底产品框架。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div class="hero">
+                    <div class="hero-main">
+                      <span class="pill"><span class="status-dot is-live is-pulse"></span>v2.4 · Edge runtime is live</span>
+                      <h1 class="hero-title">Precision in every pixel.</h1>
+                      <p class="hero-sub">The monochrome interface layer for teams who ship to the edge. 72 components, one hairline grid, zero build steps.</p>
+                      <div class="hero-actions">
+                        <a class="btn btn-primary" href="#hero">Start deploying<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                        <a class="btn btn-secondary" href="#features">Read documentation</a>
+                      </div>
+                      <div class="hero-meta">
+                        <span><span class="status-dot is-success"></span>Free for hobby projects</span>
+                        <span><span class="status-dot"></span>No credit card required</span>
+                      </div>
+                    </div>
+                    <div class="hero-side">
+                      <div class="frame">
+                        <div class="frame-chrome">
+                          <span class="frame-dots"><span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span></span>
+                          <span class="frame-title">deployments</span>
+                          <span class="badge" style="margin-left: auto">Production</span>
+                        </div>
+                        <div class="frame-body" style="padding: 14px">
+                          <div class="between" style="align-items: flex-end; padding: 2px 2px 12px">
+                            <div>
+                              <div class="stat-label">Build time · p95</div>
+                              <div class="stat-value" style="font-size: 28px; margin-top: 4px">42<span style="font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted); margin-left: 2px">s</span></div>
+                            </div>
+                            <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Build time trending down">
+                              <path class="sparkline-area" d="M2 28 L16 24 L30 26 L44 18 L58 20 L72 12 L86 15 L100 8 L110 6 L110 36 L2 36 Z"/>
+                              <path d="M2 28 L16 24 L30 26 L44 18 L58 20 L72 12 L86 15 L100 8 L110 6"/>
+                            </svg>
+                          </div>
+                          <div class="divider"></div>
+                          <div class="between" style="padding: 10px 2px 4px"><span class="status"><span class="status-dot is-live is-pulse"></span>yunn-ui</span><span class="mono text-xs faint">just now</span></div>
+                          <div class="between" style="padding: 8px 2px 4px"><span class="status"><span class="status-dot is-success"></span>docs-portal</span><span class="mono text-xs faint">2h ago</span></div>
+                          <div class="between" style="padding: 8px 2px 4px"><span class="status"><span class="status-dot is-success"></span>tokens-builder</span><span class="mono text-xs faint">6h ago</span></div>
+                          <div class="between" style="padding: 8px 2px 2px"><span class="status"><span class="status-dot is-warning"></span>registry-sync</span><span class="mono text-xs faint">1d ago</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 营销首页首屏；标题控制在 2–3 行、13ch 以内，副文案不超过 46ch。</span>
+            <span><b>Avoid</b> 居中大标题 + 渐变光晕；主 CTA 只保留一个，另一个使用次级按钮或箭头链接。</span>
+          </div>
+        </article>
+
+        <!-- Logo Cloud -->
+        <article class="specimen" id="logo-cloud" data-component="logo-cloud">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Logo Cloud <code class="specimen-tag">.logo-row · .logo-cell</code></h2>
+              <p class="specimen-desc">6 列共享边框标志墙：<code>.logo-row</code> 以 1px 发丝线分隔每个 84px 高的 <code>.logo-cell</code>，文字使用 12px 等宽大写 <code>#8F8F8F</code>。可以替换为真实 SVG 字标，但保持单色与同一视觉高度。760px 以下折叠为 3 列。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div style="padding: 28px 32px 20px; text-align: center">
+                    <span class="eyebrow">Trusted by teams shipping at the edge</span>
+                  </div>
+                  <div class="logo-row">
+                    <div class="logo-cell">Northwind</div>
+                    <div class="logo-cell">Lumen</div>
+                    <div class="logo-cell">Gridline</div>
+                    <div class="logo-cell">Halcyon</div>
+                    <div class="logo-cell">Vantage</div>
+                    <div class="logo-cell">Meridian</div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 首屏下方的社会证明；标志数量选 6 或 12 个，整行铺满发丝网格。</span>
+            <span><b>Avoid</b> 彩色客户 Logo 墙与自动滚动跑马灯；不要放超过 12 个而稀释可信度。</span>
+          </div>
+        </article>
+
+        <!-- Features -->
+        <article class="specimen" id="features" data-component="features">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Feature Bento <code class="specimen-tag">.bento · .span-8 / .span-4 · .is-subtle · .feature-item</code></h2>
+              <p class="specimen-desc">12 列共享边框 Bento：顶部是标准 <code>.section-heading</code>（左 eyebrow + 短标题，右一句说明），下方是 1px 发丝线间隙的单元格。主特性占 8 列并内嵌一个产品框架，其余 4 列交替白底与 Ghost Neutral 底，每格只放 34px 图标、一句短标题与两行说明。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">Features</p>
+                      <h2 style="margin-top: 12px">Everything you need. Nothing you don’t.</h2>
+                    </div>
+                    <p>设计系统被收窄成少数几个清晰的决定：发丝线、灰阶、负字距与极少的彩色微点。</p>
+                  </div>
+                </section>
+                <section class="rail-section is-flush">
+                  <div class="bento">
+                    <div class="span-8">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></span>
+                      <h3 style="margin-top: 16px; font-size: 20px">A grid that holds its edges.</h3>
+                      <p class="muted text-sm" style="margin-top: 8px; max-width: 46ch">Every section lives inside 1px rails with crosshair intersections. No floating cards, no noisy shadows.</p>
+                      <div class="frame" style="margin-top: 22px">
+                        <div class="frame-chrome">
+                          <span class="frame-dots"><span class="frame-dot"></span><span class="frame-dot"></span><span class="frame-dot"></span></span>
+                          <span class="frame-title">deployments · last 7 days</span>
+                          <span class="badge" style="margin-left: auto">357 total</span>
+                        </div>
+                        <div class="frame-body" style="padding: 16px 18px 14px">
+                          <div class="chart-bars" style="height: 120px" role="img" aria-label="Weekly deployments bar chart">
+                            <span class="chart-bar" style="--h: 38%"></span><span class="chart-bar" style="--h: 52%"></span><span class="chart-bar" style="--h: 45%"></span><span class="chart-bar" style="--h: 71%"></span><span class="chart-bar is-peak" style="--h: 96%"></span><span class="chart-bar" style="--h: 24%"></span><span class="chart-bar" style="--h: 31%"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="span-4 is-subtle">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+                      <h3 style="margin-top: 16px; font-size: 17px">Monochrome by default.</h3>
+                      <p class="muted text-sm" style="margin-top: 8px">99% calibrated neutral grays. Color appears only in 6px semantic dots.</p>
+                      <div class="cluster" style="gap: 14px; margin-top: 18px">
+                        <span class="status"><span class="status-dot is-live"></span>live</span>
+                        <span class="status"><span class="status-dot is-success"></span>ready</span>
+                        <span class="status"><span class="status-dot is-warning"></span>queued</span>
+                        <span class="status"><span class="status-dot is-danger"></span>error</span>
+                      </div>
+                    </div>
+                    <div class="span-4">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-bot"/></svg></span>
+                      <h3 style="margin-top: 16px; font-size: 17px">Agent-ready markup.</h3>
+                      <p class="muted text-sm" style="margin-top: 8px">Plain HTML with stable class names. Copy a block and it works.</p>
+                      <div class="code-inline" style="margin-top: 16px; display: inline-block">&lt;button class="btn btn-primary"&gt;</div>
+                    </div>
+                    <div class="span-4 is-subtle">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                      <h3 style="margin-top: 16px; font-size: 17px">Geist + Noto Sans SC.</h3>
+                      <p class="muted text-sm" style="margin-top: 8px">Tight negative tracking for display, 64ch measure for body, tabular numerals everywhere.</p>
+                    </div>
+                    <div class="span-4">
+                      <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+                      <h3 style="margin-top: 16px; font-size: 17px">Zero build step.</h3>
+                      <p class="muted text-sm" style="margin-top: 8px">One stylesheet, one optional script, local fonts. No bundler, no runtime.</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 3–5 个能力点的营销区块；主特性占 8 列并带真实界面预览，其余 4 列保持一句话密度。</span>
+            <span><b>Avoid</b> 六张一模一样的等宽浮空卡片；每格说明不要超过两行。</span>
+          </div>
+        </article>
+
+        <!-- Metrics -->
+        <article class="specimen" id="metrics" data-component="metrics">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Metrics Band <code class="specimen-tag">.metrics-band · .metric · .stat-value</code></h2>
+              <p class="specimen-desc">四列共享边框的数据带，直接夹在两个 <code>.rail-section</code> 之间。每格 32px 内边距、等宽大写标签、clamp 到 2.5rem 的负字距数值与一行等宽说明；760px 以下折叠为 2×2。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div class="metrics-band">
+                    <div class="metric">
+                      <div class="stat-label">Deployments served</div>
+                      <div class="stat-value">12.8M</div>
+                      <div class="stat-meta"><span>across 34 edge regions</span></div>
+                    </div>
+                    <div class="metric">
+                      <div class="stat-label">Median build time</div>
+                      <div class="stat-value">42s</div>
+                      <div class="stat-meta"><span>p95 · Node.js 22</span></div>
+                    </div>
+                    <div class="metric">
+                      <div class="stat-label">Uptime</div>
+                      <div class="stat-value">99.99%</div>
+                      <div class="stat-meta"><span>trailing 90 days</span></div>
+                    </div>
+                    <div class="metric">
+                      <div class="stat-label">Lighthouse</div>
+                      <div class="stat-value">100</div>
+                      <div class="stat-meta"><span>performance · median</span></div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 紧接首屏或特性区之后，用 4 个可验证的硬指标建立可信度。</span>
+            <span><b>Avoid</b> 放超过 4 个指标或带小数的虚假精度；说明文字保持等宽与灰色。</span>
+          </div>
+        </article>
+
+        <!-- Pricing -->
+        <article class="specimen" id="pricing" data-component="pricing">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Pricing <code class="specimen-tag">.pricing-grid · .price-col · .price-col.is-featured · .price-list</code></h2>
+              <p class="specimen-desc">三列共享边框定价表：每列 32px 内边距，顶部是等宽方案名与徽标，随后是 clamp 到 3rem 的价格、一段 44px 高的说明、按钮、发丝分隔线与功能清单。中间列加 <code>.is-featured</code> 切换为 Ghost Neutral 底并使用墨色实心按钮；未包含的功能用 <code>.is-muted</code> 与减号图标。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">Pricing</p>
+                      <h2 style="margin-top: 12px">Simple pricing for every stage.</h2>
+                    </div>
+                    <p>Start free, upgrade when your team grows. Every plan includes the full component library and edge network.</p>
+                  </div>
+                </section>
+                <section class="rail-section is-flush">
+                  <div class="pricing-grid">
+                    <div class="price-col">
+                      <div class="price-head"><span class="price-name">Hobby</span><span class="badge">Free</span></div>
+                      <div class="price-value">$0<small>/ month</small></div>
+                      <p class="price-desc">For personal projects and experiments on the edge.</p>
+                      <a class="btn btn-secondary" href="#pricing">Start for free</a>
+                      <ul class="price-list">
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>10 personal projects</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>100 GB bandwidth</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Community support</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Automatic HTTPS</li>
+                        <li class="is-muted"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-minus"/></svg>Team roles &amp; permissions</li>
+                      </ul>
+                    </div>
+                    <div class="price-col is-featured">
+                      <div class="price-head"><span class="price-name">Pro</span><span class="badge badge-solid">Recommended</span></div>
+                      <div class="price-value">$20<small>/ seat / month</small></div>
+                      <p class="price-desc">For teams shipping production apps with collaboration.</p>
+                      <a class="btn btn-primary" href="#pricing">Start 14-day trial</a>
+                      <ul class="price-list">
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Unlimited projects</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>1 TB bandwidth included</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Preview deployments &amp; comments</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Password protection</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Email support</li>
+                      </ul>
+                    </div>
+                    <div class="price-col">
+                      <div class="price-head"><span class="price-name">Enterprise</span><span class="badge">Custom</span></div>
+                      <div class="price-value" style="font-size: 2.25rem">Custom</div>
+                      <p class="price-desc">For organizations with compliance and scale requirements.</p>
+                      <a class="btn btn-secondary" href="#pricing">Contact sales</a>
+                      <ul class="price-list">
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Everything in Pro</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>SAML SSO &amp; SCIM</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Audit logs &amp; retention</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>99.99% uptime SLA</li>
+                        <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Dedicated support engineer</li>
+                      </ul>
+                    </div>
+                  </div>
+                </section>
+                <section class="rail-section">
+                  <p class="hint" style="text-align: center; margin: 0">All prices in USD. Yearly billing saves 20%. <a class="link" href="#pricing">Compare plans in detail</a></p>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 三档方案对比；把最想卖的方案放在中间并只给它一个实心主按钮。</span>
+            <span><b>Avoid</b> 四列以上的定价卡、彩色 “最受欢迎” 渐变标签与浮空阴影。</span>
+          </div>
+        </article>
+
+        <!-- FAQ -->
+        <article class="specimen" id="faq" data-component="faq">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">FAQ <code class="specimen-tag">.section-heading · .accordion · details[name]</code></h2>
+              <p class="specimen-desc">常见问题区块：标准 <code>.section-heading</code> 下方直接接入 <code>.accordion</code>，在同一 <code>name</code> 下互斥展开。问题使用 15.5px / 500 墨色标题，回答限制在 64ch 内并保持 <code>#666666</code>；第一项默认展开，直接回答最高频的疑问。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section">
+                  <div class="section-heading">
+                    <div>
+                      <p class="eyebrow">FAQ</p>
+                      <h2 style="margin-top: 12px">Questions, answered.</h2>
+                    </div>
+                    <p>Everything you need to know about the library, licensing and deployment.</p>
+                  </div>
+                  <div class="accordion">
+                    <details class="accordion-item" name="pricing-faq" open>
+                      <summary>Is Yunn UI free to use in commercial projects?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                      <div class="accordion-body">Yes. The component library is released under the MIT license. Copy, modify and ship it in personal or commercial products without attribution.</div>
+                    </details>
+                    <details class="accordion-item" name="pricing-faq">
+                      <summary>Do I need a build step or JavaScript framework?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                      <div class="accordion-body">No. Link <span class="mono">assets/yunn.css</span> and every visual component works immediately. Interactive components such as dialogs, tabs, command palette and calendar are progressively enhanced by <span class="mono">assets/yunn.js</span>.</div>
+                    </details>
+                    <details class="accordion-item" name="pricing-faq">
+                      <summary>Can I switch the primary ink colour to my brand colour?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                      <div class="accordion-body">Yes — override <span class="mono">--ink-primary</span>, <span class="mono">--btn-bg</span> and <span class="mono">--accent-dot</span> in <span class="mono">:root</span>. Keep the rest of the neutral ramp achromatic and avoid chromatic surfaces above 1% of the viewport.</div>
+                    </details>
+                    <details class="accordion-item" name="pricing-faq">
+                      <summary>What is included in the Pro trial?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                      <div class="accordion-body">All Pro features for 14 days, including unlimited projects, preview deployments, team roles and password protection. No credit card is required to start.</div>
+                    </details>
+                    <details class="accordion-item" name="pricing-faq">
+                      <summary>How do I cancel or change plans?<span class="accordion-icon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+                      <div class="accordion-body">Change plans at any time from the billing page. Upgrades are prorated instantly; downgrades take effect at the end of the current billing period.</div>
+                    </details>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 定价页下方或独立 FAQ 页；4–6 个真实高频问题，回答在 2–3 句内。</span>
+            <span><b>Avoid</b> 默认全部收起；不要用 FAQ 掩盖本应写在定价卡上的关键限制。</span>
+          </div>
+        </article>
+
+        <!-- CTA -->
+        <article class="specimen" id="cta" data-component="cta">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">CTA Band <code class="specimen-tag">.rail-section.is-flush.cta-band · .cta-band-actions · .btn-inverse</code></h2>
+              <p class="specimen-desc">页面收尾的墨色行动号召区：<code>#171717</code> 底、两侧 48px 留白。左侧是 eyebrow、短标题（最大 16ch）与一句说明（白色 62% 透明度），右侧并排一个白底反相主按钮与一个透明白发丝边框次按钮。移动端纵向堆叠。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="rails" style="max-width: 100%">
+                <section class="rail-section is-flush cta-band">
+                  <div>
+                    <p class="eyebrow">Start building</p>
+                    <h2 style="margin-top: 12px">Ship the monochrome edge.</h2>
+                    <p>Copy the markup, link one stylesheet and deploy anywhere. No build step, no dependencies, no drift.</p>
+                  </div>
+                  <div class="cta-band-actions">
+                    <a class="btn btn-inverse" href="#cta">Get started<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a class="btn btn-inverse-ghost" href="#pricing">Talk to sales</a>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 营销页最后一个区块，紧接页脚之前；一屏只出现一次深色 CTA。</span>
+            <span><b>Avoid</b> 在深色底上使用彩色按钮或装饰插画；按钮文案保持具体动词。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

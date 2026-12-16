@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templates · Yunn UI</title>
+  <meta name="description" content="Yunn UI 页面模板：分栏登录页、设置页、文档文章页与 404 错误页。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="templates">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Patterns / 03</p>
+          <span class="doc-hero-index">4 templates</span>
+        </div>
+        <h1>Templates</h1>
+        <p class="lede">完整页面模板：分栏登录页、设置页、文档文章页与 404 错误页。每一个都由现有组件拼装而成，可以直接替换文案后投入使用。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>4</b> templates</span>
+          <span><b>Sign in</b> split layout</span>
+          <span><b>Settings</b> app shell</span>
+          <span><b>Article</b> 3-column docs</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Sign In -->
+        <article class="specimen" id="sign-in" data-component="sign-in">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Sign In <code class="specimen-tag">.auth-split · .auth-panel · .auth-form · .auth-aside</code></h2>
+              <p class="specimen-desc">分栏登录页：左侧白底表单列（最大 360px、垂直居中），右侧 Ghost Neutral 底的品牌旁白列（发丝线分隔）放状态胶囊、大字引言与三格数据。表单自上而下为品牌、标题、第三方登录按钮组、带标签的分隔线、邮箱与密码字段（含显隐切换）、记住设备、整宽主按钮与注册链接。820px 以下隐藏旁白列。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="auth-split" style="border: 1px solid var(--border-hairline); border-radius: var(--radius-lg); overflow: hidden">
+                <div class="auth-panel">
+                  <div class="auth-form">
+                    <a class="nav-brand" href="#sign-in" style="margin-bottom: 4px"><span class="nav-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme</a>
+                    <div>
+                      <h2 style="font-size: 28px; letter-spacing: -0.035em">Welcome back</h2>
+                      <p class="muted text-sm" style="margin-top: 6px">Sign in to continue to your workspace.</p>
+                    </div>
+                    <div class="stack gap-2">
+                      <button class="btn btn-secondary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>Continue with GitHub</button>
+                      <button class="btn btn-secondary btn-block" type="button"><svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>Continue with SSO</button>
+                    </div>
+                    <div class="divider-labeled">or sign in with email</div>
+                    <div class="field">
+                      <label class="label" for="signin-email">Work email</label>
+                      <div class="control-wrap has-icon-left">
+                        <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                        <input class="control" id="signin-email" type="email" placeholder="you@company.com" autocomplete="email">
+                      </div>
+                    </div>
+                    <div class="field">
+                      <div class="label"><label for="signin-password">Password</label><a class="link link-muted" style="font-size: 12.5px; text-decoration: none" href="#sign-in">Forgot password?</a></div>
+                      <div class="control-wrap has-icon-left has-icon-right">
+                        <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                        <input class="control" id="signin-password" type="password" placeholder="••••••••••••" autocomplete="current-password">
+                        <button class="control-icon is-action" type="button" data-password-toggle="signin-password" aria-label="Show password" aria-pressed="false">
+                          <svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg>
+                          <svg class="icon icon-eye-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                    <label class="choice">
+                      <input class="checkbox" type="checkbox" checked>
+                      <span class="choice-text"><span class="choice-title">Remember this device for 30 days</span></span>
+                    </label>
+                    <button class="btn btn-primary btn-block" type="button" data-toast="Signed in" data-toast-desc="Welcome back, Mika." data-toast-tone="success">Sign in<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                    <p class="hint" style="text-align: center">New to Acme? <a class="link" href="#sign-in">Create an account</a></p>
+                  </div>
+                </div>
+                <aside class="auth-aside">
+                  <div class="between" style="flex-wrap: wrap; gap: 10px">
+                    <span class="pill"><span class="status-dot is-live is-pulse"></span>Edge network · operational</span>
+                    <span class="mono text-xs faint">v2.4</span>
+                  </div>
+                  <div>
+                    <p class="auth-quote">“Precision is not decoration. It is the absence of everything that gets in the way.”</p>
+                    <div class="cluster" style="margin-top: 22px">
+                      <span class="avatar avatar-sm">MK</span>
+                      <div>
+                        <div style="font-size: 12.5px; font-weight: 500">Mika Kato</div>
+                        <div class="mono" style="font-size: 10.5px; color: var(--ink-muted)">Design Systems Lead · Acme</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stack gap-4">
+                    <div class="divider"></div>
+                    <div class="grid-lines cols-3" style="border: 1px solid var(--border-hairline); border-radius: 10px; overflow: hidden">
+                      <div style="padding: 14px"><div class="stat-label">Builds</div><div class="mono" style="font-size: 13px; margin-top: 4px">42s p95</div></div>
+                      <div style="padding: 14px"><div class="stat-label">Regions</div><div class="mono" style="font-size: 13px; margin-top: 4px">34 edge</div></div>
+                      <div style="padding: 14px"><div class="stat-label">Uptime</div><div class="mono" style="font-size: 13px; margin-top: 4px">99.99%</div></div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 登录、注册与找回密码；第三方登录放在顶部，主提交按钮唯一且整宽。</span>
+            <span><b>Avoid</b> 把注册与登录混在同一表单；不要在登录页放超过两条辅助链接。</span>
+          </div>
+        </article>
+
+        <!-- Settings -->
+        <article class="specimen" id="settings" data-component="settings">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Settings <code class="specimen-tag">.app-shell · .page-head · .dash-grid · .fields · .card</code></h2>
+              <p class="specimen-desc">设置页模板：复用 <code>.app-shell</code> 与左侧设置分组导航（Personal / Workspace）。右侧主区顶部是 <code>.page-head</code>（标题、说明、Discard + Save changes），主体用 <code>.dash-grid</code> 分为主表单列（Workspace profile、Danger zone）和 280px 左右的辅助列（Plan &amp; usage 进度、Notifications 开关）。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="app-shell">
+                <aside class="app-sidebar">
+                  <div class="app-brand"><span class="brand-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme<span class="badge">Pro</span></div>
+                  <nav class="app-nav side-nav" aria-label="Settings navigation">
+                    <p class="side-nav-label">Personal</p>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>Profile</a>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg>Notifications</a>
+                    <p class="side-nav-label">Workspace</p>
+                    <a class="side-link is-active" href="#settings" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>General</a>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Members<span class="badge-count">8</span></a>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-credit-card"/></svg>Billing</a>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Integrations</a>
+                    <a class="side-link" href="#settings"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Security</a>
+                  </nav>
+                  <div class="app-user">
+                    <span class="avatar avatar-sm">MK</span>
+                    <div style="min-width: 0"><div class="app-user-name">Mika Kato</div><div class="app-user-mail">mika@acme.dev</div></div>
+                  </div>
+                </aside>
+                <div class="app-main">
+                  <div class="app-topbar">
+                    <div class="app-topbar-left">
+                      <svg class="icon icon-sm faint" aria-hidden="true"><use href="#i-settings"/></svg>
+                      <span class="app-topbar-title">Settings</span>
+                      <span class="faint">/</span>
+                      <span class="muted text-sm">General</span>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" type="button"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Docs</button>
+                  </div>
+                  <div class="app-content">
+                    <header class="page-head">
+                      <div class="page-head-main">
+                        <p class="eyebrow" style="margin-bottom: 10px">Workspace settings</p>
+                        <h1>General</h1>
+                        <p class="lede">Update your workspace profile, plan and notification preferences.</p>
+                      </div>
+                      <div class="page-head-actions">
+                        <button class="btn btn-secondary btn-sm" type="button">Discard</button>
+                        <button class="btn btn-primary btn-sm" type="button" data-toast="Settings saved" data-toast-desc="Your workspace profile was updated." data-toast-tone="success">Save changes</button>
+                      </div>
+                    </header>
+
+                    <div class="dash-grid">
+                      <div class="stack gap-5">
+                        <div class="card">
+                          <div class="card-header">
+                            <div>
+                              <h3 class="card-title">Workspace profile</h3>
+                              <p class="card-desc">Shown to members and on public project pages.</p>
+                            </div>
+                            <span class="badge">Acme Design</span>
+                          </div>
+                          <div class="card-body stack gap-5">
+                            <div class="field">
+                              <label class="label" for="set-name">Workspace name</label>
+                              <input class="control" id="set-name" type="text" value="Acme Design">
+                            </div>
+                            <div class="field">
+                              <label class="label" for="set-slug">Workspace URL</label>
+                              <div class="input-group">
+                                <span class="input-addon">yunn.dev/</span>
+                                <input class="control mono" id="set-slug" type="text" value="acme">
+                              </div>
+                            </div>
+                            <div class="field">
+                              <label class="label" for="set-desc">Description <span class="optional">Optional</span></label>
+                              <textarea class="control" id="set-desc" rows="3">Precision monochrome design systems for teams shipping on the edge.</textarea>
+                              <p class="hint">Visible to everyone in your workspace.</p>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="card">
+                          <div class="card-header">
+                            <div>
+                              <h3 class="card-title">Danger zone</h3>
+                              <p class="card-desc">Irreversible actions for this workspace.</p>
+                            </div>
+                            <span class="status-dot is-danger" aria-hidden="true"></span>
+                          </div>
+                          <div class="card-body between" style="flex-wrap: wrap; gap: 16px">
+                            <div style="max-width: 42ch">
+                              <div class="t-label">Delete workspace</div>
+                              <p class="hint" style="margin-top: 4px">Permanently remove Acme Design, its 12 projects and 8 members.</p>
+                            </div>
+                            <button class="btn btn-secondary btn-sm" type="button">Delete workspace…</button>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="stack gap-5">
+                        <div class="card">
+                          <div class="card-header">
+                            <div>
+                              <h3 class="card-title">Plan &amp; usage</h3>
+                              <p class="card-desc">Pro · $20 per seat / month</p>
+                            </div>
+                            <span class="badge badge-solid">Pro</span>
+                          </div>
+                          <div class="card-body stack gap-4">
+                            <div class="progress">
+                              <div class="progress-head"><span>Seats used</span><span class="mono">8 / 12</span></div>
+                              <div class="progress-track"><div class="progress-bar" style="--value: 67%"></div></div>
+                            </div>
+                            <div class="progress">
+                              <div class="progress-head"><span>Bandwidth</span><span class="mono">412 / 1024 GB</span></div>
+                              <div class="progress-track"><div class="progress-bar" style="--value: 40%"></div></div>
+                            </div>
+                            <button class="btn btn-secondary btn-sm btn-block" type="button">Manage billing</button>
+                          </div>
+                        </div>
+
+                        <div class="card">
+                          <div class="card-header">
+                            <div>
+                              <h3 class="card-title">Notifications</h3>
+                              <p class="card-desc">Email preferences for your account.</p>
+                            </div>
+                          </div>
+                          <div class="card-body stack gap-4">
+                            <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                              <span class="choice-text"><span class="choice-title">Weekly digest</span><span class="choice-desc">Deployments, errors and traffic.</span></span>
+                              <input class="switch switch-sm" type="checkbox" checked>
+                            </label>
+                            <div class="divider"></div>
+                            <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                              <span class="choice-text"><span class="choice-title">Product updates</span><span class="choice-desc">New components and features.</span></span>
+                              <input class="switch switch-sm" type="checkbox">
+                            </label>
+                            <div class="divider"></div>
+                            <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                              <span class="choice-text"><span class="choice-title">Usage alerts</span><span class="choice-desc">When a limit reaches 80%.</span></span>
+                              <input class="switch switch-sm" type="checkbox" checked>
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 工作区设置、账户中心与项目配置；主表单在左，计划用量与快捷开关在右。</span>
+            <span><b>Avoid</b> 把保存按钮分散到每个卡片里（整页一个主保存）；危险操作必须与普通设置分区。</span>
+          </div>
+        </article>
+
+        <!-- Docs Article -->
+        <article class="specimen" id="docs-article" data-component="docs-article">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Docs Article <code class="specimen-tag">.article-layout · .article-nav · .article-main · .article-toc · .prose</code></h2>
+              <p class="specimen-desc">三栏文档页：左侧 208px 的 Ghost Neutral 导航（分组链接，当前页高亮），中间正文列（面包屑、eyebrow、标题、更新时间、64ch 正文、代码块、提示与上一篇 / 下一篇），右侧 156px 粘性页内目录。1040px 以下收起目录栏，720px 以下收起左侧导航。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="article-layout">
+                <aside class="article-nav">
+                  <nav class="side-nav" aria-label="Documentation">
+                    <p class="side-nav-label">Getting started</p>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg>Introduction</a>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Quickstart</a>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Design tokens</a>
+                    <p class="side-nav-label">Components</p>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-mouse-pointer"/></svg>Actions</a>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg>Forms</a>
+                    <a class="side-link is-active" href="#docs-article" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Data Display</a>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Navigation</a>
+                    <a class="side-link" href="#docs-article"><svg class="icon" aria-hidden="true"><use href="#i-message-square"/></svg>Feedback</a>
+                  </nav>
+                </aside>
+                <div class="article-main">
+                  <article style="min-width: 0">
+                    <nav aria-label="Breadcrumb">
+                      <ol class="breadcrumb">
+                        <li><a href="#docs-article">Docs</a></li>
+                        <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                        <li><a href="#docs-article">Components</a></li>
+                        <li aria-hidden="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></li>
+                        <li><span aria-current="page">Table</span></li>
+                      </ol>
+                    </nav>
+                    <p class="eyebrow" style="margin-top: 20px">Data Display</p>
+                    <h2 style="font-size: clamp(1.75rem, 3vw, 2.25rem); margin-top: 10px">Data tables</h2>
+                    <p class="lede" style="margin-top: 12px; font-size: 16px">Hairline-bordered tables for comparing structured records, with sorting, row selection and toolbar actions.</p>
+                    <div class="page-head-meta" style="margin-top: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-hairline)">
+                      <span>Updated Dec 16, 2026</span>
+                      <span>5 min read</span>
+                    </div>
+                    <div class="prose" style="margin-top: 20px">
+                      <p>Tables are the densest surface in Yunn UI. Use one hairline per row, mono uppercase headers on Ghost Neutral, and right-aligned tabular numerals for every metric.</p>
+                      <h3 style="margin-top: 26px; font-size: 17px; letter-spacing: -0.02em">Anatomy</h3>
+                      <p style="margin-top: 8px">Wrap every table in <code>.table-wrap</code> so it scrolls horizontally inside its own container. Sortable headers use a button with <code>.th-sort</code> and the <code>aria-sort</code> attribute.</p>
+                    </div>
+                    <div class="code-block" style="margin-top: 18px">
+                      <div class="code-head">
+                        <span>table.html</span>
+                        <span class="code-lang">html</span>
+                        <button class="btn btn-ghost btn-xs" type="button" data-copy="#article-code" aria-label="Copy sample table markup"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                      </div>
+                      <pre><code id="article-code">&lt;div class="table-wrap"&gt;
+  &lt;table class="table" data-sortable&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th aria-sort="none"&gt;
+          &lt;button class="th-sort" type="button"&gt;Project&lt;svg class="icon icon-sm"&gt;&lt;use href="#i-chevron-up"/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;/th&gt;
+        &lt;th&gt;Status&lt;/th&gt;
+        &lt;th class="num"&gt;Build&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;td&gt;yunn-ui&lt;/td&gt;
+        &lt;td&gt;&lt;span class="badge"&gt;&lt;span class="status-dot is-success"&gt;&lt;/span&gt;Ready&lt;/span&gt;&lt;/td&gt;
+        &lt;td class="cell-mono num"&gt;42s&lt;/td&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+                    </div>
+                    <div class="alert alert-subtle" style="margin-top: 22px">
+                      <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+                      <div class="alert-body">
+                        <div class="alert-title">Tip</div>
+                        <div class="alert-desc">Add <code class="code-inline">data-check-scope</code> and a header checkbox with <code class="code-inline">data-check-all</code> to enable row selection.</div>
+                      </div>
+                    </div>
+                    <div class="divider" style="margin: 28px 0 18px"></div>
+                    <div class="between">
+                      <a class="link-arrow" href="#docs-article" style="font-size: 13px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left"/></svg>Previous: Progress</a>
+                      <a class="link-arrow" href="#docs-article" style="font-size: 13px">Next: Code Block<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    </div>
+                  </article>
+                  <aside class="article-toc" aria-label="On this page">
+                    <p class="eyebrow" style="margin-bottom: 10px">On this page</p>
+                    <nav class="toc">
+                      <a href="#docs-article" class="is-active" aria-current="true">Overview</a>
+                      <a href="#docs-article">Anatomy</a>
+                      <a href="#docs-article">Sorting</a>
+                      <a href="#docs-article">Selection</a>
+                      <a href="#docs-article">Accessibility</a>
+                    </nav>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 组件文档、指南、API 参考与更新日志；正文列限制 64ch，代码块与提示保持同宽。</span>
+            <span><b>Avoid</b> 在文档页堆叠超过三级导航；右侧目录只列出当前文章的 H2/H3。</span>
+          </div>
+        </article>
+
+        <!-- Error 404 -->
+        <article class="specimen" id="error-404" data-component="error-404">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Error 404 <code class="specimen-tag">.result · .result-title · .result-desc · .result-actions</code></h2>
+              <p class="specimen-desc">极简错误页模板：发丝边框容器内，顶部只有品牌与系统状态；居中巨号等宽 “404”（clamp 到 7rem、-0.06em 字距），随后是 20px 级标题、一句解释、回到首页的主按钮与查看状态页的次按钮，底部保留请求 ID 与搜索快捷键提示。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="card" style="overflow: hidden">
+                <div class="between" style="padding: 16px 24px; border-bottom: 1px solid var(--border-hairline); flex-wrap: wrap; gap: 10px">
+                  <a class="nav-brand" href="#error-404"><span class="nav-mark"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>Acme</a>
+                  <span class="status"><span class="status-dot is-success"></span>All systems operational</span>
+                </div>
+                <div class="result" style="padding: 60px 24px 52px">
+                  <span class="result-code">Error 404 · Not found</span>
+                  <div class="result-code" style="font-size: clamp(4rem, 10vw, 7rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.95; color: var(--ink-primary); margin: 10px 0 14px">404</div>
+                  <h2 class="result-title">This page drifted off the grid.</h2>
+                  <p class="result-desc">The link may be broken, or the page may have moved to another deployment. Check the URL or head back to familiar ground.</p>
+                  <div class="result-actions">
+                    <a class="btn btn-primary" href="#error-404">Back to home<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                    <a class="btn btn-secondary" href="#error-404">View status page</a>
+                  </div>
+                  <div class="cluster" style="margin-top: 20px; justify-content: center">
+                    <span class="mono text-xs faint">Request ID · req_4d91c0f2</span>
+                    <span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd><span>Search</span></span>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div class="between" style="padding: 16px 24px; flex-wrap: wrap; gap: 10px">
+                  <span class="hint">Need a hand? <a class="link" href="#error-404">Contact support</a></span>
+                  <div class="cluster" style="gap: 16px">
+                    <a class="link link-muted" href="#error-404" style="font-size: 13px">Docs</a>
+                    <a class="link link-muted" href="#error-404" style="font-size: 13px">Status</a>
+                    <a class="link link-muted" href="#error-404" style="font-size: 13px">Changelog</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 404、403、500 等整页错误；保留品牌标识、一个主出口（回到首页）和一个次出口（状态页或支持）。</span>
+            <span><b>Avoid</b> 大号彩色插画、自动跳转倒计时与只显示错误码而不给下一步。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

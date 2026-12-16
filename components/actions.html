@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Actions · Yunn UI</title>
+  <meta name="description" content="Yunn UI Actions：Button、Icon Button、Button Group、Split Button、Copy Button 与 Link。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="actions">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 02</p>
+          <span class="doc-hero-index">6 components</span>
+        </div>
+        <h1>Actions</h1>
+        <p class="lede">按钮、图标按钮、组合按钮与链接。每个视图只保留一个明确的墨色主操作，其余动作以发丝线和灰阶退后。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>6</b> components</span>
+          <span><b>44px</b> default height</span>
+          <span><b>8px</b> button radius</span>
+          <span><b>150ms</b> hover response</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Button -->
+        <article class="specimen" id="button" data-component="button">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Button <code class="specimen-tag">.btn · .btn-primary · .btn-secondary · .btn-ghost</code></h2>
+              <p class="specimen-desc">主操作是实心墨色 <code>#171717</code>（悬停变浅为 <code>#383838</code>，按下位移 1px），次级操作为白底发丝边框配耳语阴影，幽灵按钮用于低权重工具动作。加载态用单色旋转环替换内容。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Variants</p>
+                <div class="demo-row">
+                  <button class="btn btn-primary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg>Deploy project</button>
+                  <button class="btn btn-secondary" type="button">View logs</button>
+                  <button class="btn btn-ghost" type="button">Cancel</button>
+                  <a class="btn btn-secondary" href="#button"><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Documentation<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Sizes — 48 / 44 / 36 / 30</p>
+                <div class="demo-row">
+                  <button class="btn btn-primary btn-lg" type="button">Large · 48</button>
+                  <button class="btn btn-primary" type="button">Default · 44</button>
+                  <button class="btn btn-primary btn-sm" type="button">Small · 36</button>
+                  <button class="btn btn-primary btn-xs" type="button">Compact · 30</button>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">States</p>
+                <div class="demo-row">
+                  <button class="btn btn-primary is-loading" type="button" aria-busy="true">Deploying</button>
+                  <button class="btn btn-secondary is-loading" type="button" aria-busy="true">Loading</button>
+                  <button class="btn btn-primary" type="button" disabled>Disabled</button>
+                  <button class="btn btn-secondary" type="button" disabled>Disabled</button>
+                  <button class="btn btn-ghost" type="button" disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div class="demo-block demo-max-sm">
+                <p class="demo-label">Block buttons</p>
+                <div class="demo-col" style="align-items: stretch">
+                  <button class="btn btn-primary btn-block" type="button">Create workspace<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+                  <button class="btn btn-secondary btn-block" type="button">Invite teammates later</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 每个视图只保留一个 <code>.btn-primary</code>，标签使用具体动词：Deploy、Save changes、Send invite。</span>
+            <span><b>Avoid</b> 两个主按钮并排、把主按钮改成蓝色或紫色、用主按钮承载低权重操作。</span>
+          </div>
+        </article>
+
+        <!-- Icon Button -->
+        <article class="specimen" id="icon-button" data-component="icon-button">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Icon Button <code class="specimen-tag">.btn.btn-icon · [data-tooltip] · [aria-pressed]</code></h2>
+              <p class="specimen-desc">纯图标按钮必须带有 <code>aria-label</code>，并在悬停或键盘聚焦时通过 <code>data-tooltip</code> 显示名称。切换类操作使用 <code>aria-pressed</code> 表示按下状态。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Variants &amp; sizes</p>
+                <div class="demo-row" style="gap: 10px">
+                  <button class="btn btn-secondary btn-icon" type="button" aria-label="Copy link" data-tooltip="Copy link"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button>
+                  <button class="btn btn-ghost btn-icon" type="button" aria-label="More actions" data-tooltip="More actions"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                  <button class="btn btn-primary btn-icon" type="button" aria-label="Create project" data-tooltip="Create project"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Settings" data-tooltip="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+                  <button class="btn btn-secondary btn-icon btn-xs" type="button" aria-label="Delete draft" data-tooltip="Delete draft"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg></button>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Toggle &amp; disabled</p>
+                <div class="demo-row" style="gap: 10px">
+                  <button class="btn btn-secondary btn-icon" type="button" aria-label="Bookmark this page" aria-pressed="true" data-tooltip="Bookmarked"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></button>
+                  <button class="btn btn-secondary btn-icon" type="button" aria-label="Star this project" aria-pressed="false" data-tooltip="Star"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></button>
+                  <button class="btn btn-ghost btn-icon" type="button" aria-label="Notifications" aria-pressed="true" data-tooltip="Muted"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+                  <button class="btn btn-ghost btn-icon" type="button" aria-label="Archive" disabled data-tooltip="Unavailable"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 工具栏、表格行尾、卡片角落等空间有限的位置；图标语义必须无歧义。</span>
+            <span><b>Avoid</b> 用图标按钮承载主操作、没有 <code>aria-label</code> 或没有 tooltip 的孤立图标。</span>
+          </div>
+        </article>
+
+        <!-- Button Group -->
+        <article class="specimen" id="button-group" data-component="button-group">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Button Group <code class="specimen-tag">.btn-group</code></h2>
+              <p class="specimen-desc">把 2–4 个同层级的次级操作拼接为一组，共享 1px 边框并只保留首尾圆角。适合视图切换、范围选择或相邻的图标动作。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Text group</p>
+                <div class="btn-group" role="group" aria-label="View mode">
+                  <button class="btn btn-secondary btn-sm" type="button" aria-pressed="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"/></svg>List</button>
+                  <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Board</button>
+                  <button class="btn btn-secondary btn-sm" type="button" aria-pressed="false">Timeline</button>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Icon group &amp; mixed weights</p>
+                <div class="demo-row" style="gap: 14px">
+                  <div class="btn-group" role="group" aria-label="Layout density">
+                    <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="List layout" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Grid layout" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-layout-grid"/></svg></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" type="button" aria-label="Kanban layout" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-kanban"/></svg></button>
+                  </div>
+                  <div class="btn-group" role="group" aria-label="Save actions">
+                    <button class="btn btn-primary" type="button">Save changes</button>
+                    <button class="btn btn-secondary" type="button">Discard</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 相邻动作共享同一种视觉权重，例如视图切换、分组筛选或并列的图标工具。</span>
+            <span><b>Avoid</b> 把主操作塞进按钮组中间、在一组里混用不同高度或圆角。</span>
+          </div>
+        </article>
+
+        <!-- Split Button -->
+        <article class="specimen" id="split-button" data-component="split-button">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Split Button <code class="specimen-tag">.split-btn[data-dropdown]</code></h2>
+              <p class="specimen-desc">一个默认主操作 + 一个 40px 的下拉触发按钮。右侧按钮与主按钮共享 1px 接缝，点击后展开 <code>.dropdown-menu</code> 列出动作变体。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Primary &amp; secondary split</p>
+                <div class="demo-row" style="gap: 14px">
+                  <div class="split-btn" data-dropdown>
+                    <button class="btn btn-primary" type="button">Deploy</button>
+                    <button class="btn btn-primary" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="More deploy options"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div class="dropdown-menu dropdown-menu-end" role="menu" aria-label="Deploy options">
+                      <p class="dropdown-label">Deploy with</p>
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Production deployment queued" data-toast-desc="yunn-ui@2.4.0 is building." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>Production<span class="dropdown-shortcut">⌘ ↵</span></button>
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Preview deployment ready" data-toast-desc="Branch preview will be available in 40s." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Preview branch</button>
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Staging deployment skipped" data-toast-desc="Staging is locked by release freeze." data-toast-tone="warning"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Staging</button>
+                      <div class="dropdown-separator" role="separator"></div>
+                      <button class="dropdown-item" type="button" role="menuitem" data-dialog-open="split-deploy-dialog"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>Configure deployment…</button>
+                    </div>
+                  </div>
+                  <div class="split-btn" data-dropdown>
+                    <button class="btn btn-secondary" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</button>
+                    <button class="btn btn-secondary" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="More download formats"><svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                    <div class="dropdown-menu dropdown-menu-end" role="menu" aria-label="Download formats">
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Preparing CSV export" data-toast-desc="We’ll email the file when it’s ready." data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Export as CSV</button>
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Preparing JSON export" data-toast-desc="We’ll email the file when it’s ready." data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>Export as JSON</button>
+                      <button class="dropdown-item" type="button" role="menuitem" data-toast="Preparing PDF export" data-toast-desc="We’ll email the file when it’s ready." data-toast-tone="success"><svg class="icon" aria-hidden="true"><use href="#i-file-text"/></svg>Export as PDF</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 存在一个高频默认动作，同时有少量变体（环境、格式、导出范围）。</span>
+            <span><b>Avoid</b> 在移动端把触发区做得小于 40px；不要把最常用的动作藏进菜单。</span>
+          </div>
+        </article>
+
+        <!-- Copy Button -->
+        <article class="specimen" id="copy-button" data-component="copy-button">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Copy Button <code class="specimen-tag">[data-copy] · [data-copy-label]</code></h2>
+              <p class="specimen-desc">点击后复制文本或任意目标元素的内容（<code>data-copy="#id"</code>），并把标签与图标切换为 <code>Copied</code> / 对勾，1.6 秒后自动还原。适合 API Key、安装命令与代码片段。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="align-items: flex-start; gap: 16px">
+                <div class="cluster">
+                  <button class="btn btn-secondary btn-sm" type="button" data-copy="self" data-copy-text="npm install yunn-ui"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-copy="#copy-demo-value"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy token</span></button>
+                </div>
+                <div class="input-group demo-max-sm">
+                  <span class="input-addon"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-key"/></svg></span>
+                  <input class="control mono" id="copy-demo-value" type="text" value="yunn_live_8f3c2a91d4" readonly aria-label="API token">
+                  <button class="btn btn-secondary" type="button" data-copy="#copy-demo-value" aria-label="Copy API token"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 任何需要原样带走的短文本：密钥、命令、URL、代码块。</span>
+            <span><b>Avoid</b> 只换图标不给文字反馈；复制失败时要静默回退，不弹阻塞式对话框。</span>
+          </div>
+        </article>
+
+        <!-- Link -->
+        <article class="specimen" id="link" data-component="link">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Link <code class="specimen-tag">.link · .link-muted · .link-arrow</code></h2>
+              <p class="specimen-desc">行内链接保留下划线，颜色为发丝强度（<code>#D4D4D4</code>），悬停时加深到墨色；<code>.link-muted</code> 用于次要引用；<code>.link-arrow</code> 用于卡片与列表的出口，悬停时箭头右移 3px。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="align-items: flex-start; gap: 18px">
+                <p class="prose" style="font-size: 14.5px">Read the <a class="link" href="#link">deployment guide</a> before shipping to production, or browse the <a class="link link-muted" href="#link">release notes</a> for breaking changes.</p>
+                <div class="cluster" style="gap: 20px">
+                  <a class="link-arrow" href="#link">Open documentation<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                  <a class="link-arrow is-external" href="#link">View source<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                  <a class="link" href="#link">Forgot password?</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 正文中的引用使用带下划线的 <code>.link</code>；整块区域可点击时使用卡片或 <code>.link-arrow</code>。</span>
+            <span><b>Avoid</b> 用链接替代按钮执行破坏性操作；不要移除可识别链接的下划线。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Dialog used by Split Button demo -->
+  <dialog class="dialog dialog-sm" id="split-deploy-dialog" data-backdrop-close aria-labelledby="split-deploy-title">
+    <div class="dialog-header">
+      <div class="dialog-heading">
+        <h3 class="dialog-title" id="split-deploy-title">Deployment settings</h3>
+        <p class="dialog-desc">Choose how this project should be built and promoted.</p>
+      </div>
+      <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="dialog-body">
+      <label class="choice"><input class="checkbox" type="checkbox" checked><span class="choice-text"><span class="choice-title">Auto-assign production domains</span><span class="choice-desc">Point yunn-ui.dev to the latest production build.</span></span></label>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn btn-secondary btn-sm" type="button" data-dialog-close>Cancel</button>
+      <button class="btn btn-primary btn-sm" type="button" data-dialog-close data-toast="Deployment settings saved" data-toast-tone="success">Save settings</button>
+    </div>
+  </dialog>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

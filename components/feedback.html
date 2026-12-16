@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback · Yunn UI</title>
+  <meta name="description" content="Yunn UI Feedback：Alert、Banner、Toast、Dialog、Confirm Dialog、Drawer、Popover、Tooltip、Loading 与 Result。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="feedback">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 06</p>
+          <span class="doc-hero-index">10 components</span>
+        </div>
+        <h1>Feedback</h1>
+        <p class="lede">提示、弹层、抽屉与结果页。浮层只在真正需要打断用户时出现，其余反馈保持内联与克制；状态语义由线性图标与 6px 微点承担。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>10</b> components</span>
+          <span><b>Native</b> &lt;dialog&gt; overlays</span>
+          <span><b>Esc</b> closes every layer</span>
+          <span><b>Focus</b> restored on close</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Alert -->
+        <article class="specimen" id="alert" data-component="alert">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Alert <code class="specimen-tag">.alert · .alert-subtle · .alert.is-solid · .alert-actions</code></h2>
+              <p class="specimen-desc">内联提示条：白底、发丝边框、10px 圆角，左侧 16px 线性图标，右侧标题（600）与说明（<code>#666666</code>）。语义由图标区分——info、check-circle、alert-triangle、alert-circle——而不是彩色背景。<code>.alert-subtle</code> 使用 Ghost Neutral 底，<code>.is-solid</code> 为墨色反相强调。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 12px; align-items: stretch">
+                <div class="alert">
+                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></span>
+                  <div class="alert-body">
+                    <div class="alert-title">Deployment protection is off</div>
+                    <div class="alert-desc">Anyone with the preview URL can access this deployment until you enable protection.</div>
+                  </div>
+                </div>
+                <div class="alert alert-subtle">
+                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                  <div class="alert-body">
+                    <div class="alert-title">Domain verified</div>
+                    <div class="alert-desc">yunn.dev now points to your production deployment with automatic HTTPS.</div>
+                    <div class="alert-actions">
+                      <button class="btn btn-secondary btn-xs" type="button">View DNS records</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="alert">
+                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"/></svg></span>
+                  <div class="alert-body">
+                    <div class="alert-title">Usage at 80% of your monthly limit</div>
+                    <div class="alert-desc">Bandwidth will be throttled on Dec 22 if usage reaches 100%.</div>
+                  </div>
+                </div>
+                <div class="alert">
+                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></span>
+                  <div class="alert-body">
+                    <div class="alert-title">Build failed <span class="status-dot is-danger" aria-hidden="true"></span></div>
+                    <div class="alert-desc">Command “next build” exited with code 1 after 12 seconds.</div>
+                    <div class="alert-actions">
+                      <button class="btn btn-primary btn-xs" type="button">View build logs</button>
+                      <button class="btn btn-ghost btn-xs" type="button">Redeploy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demo-block">
+                <p class="demo-label">Inverted emphasis</p>
+                <div class="alert is-solid">
+                  <span class="alert-icon"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+                  <div class="alert-body">
+                    <div class="alert-title">New runtime defaults</div>
+                    <div class="alert-desc">Node.js 22 is now the default for new projects. Existing projects stay on Node.js 20 until you opt in.</div>
+                  </div>
+                  <button class="btn btn-inverse btn-xs" type="button">Review settings</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 页面内的持续状态说明、警告与可操作的结果；放在相关内容附近，而不是页面顶部堆积。</span>
+            <span><b>Avoid</b> 彩色背景横幅与彩色边框；同一屏不要超过 2 个 Alert，否则改用 Banner 或专门的结果页。</span>
+          </div>
+        </article>
+
+        <!-- Banner -->
+        <article class="specimen" id="banner" data-component="banner">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Banner <code class="specimen-tag">.banner · .banner-light · [data-banner-close]</code></h2>
+              <p class="specimen-desc">全宽公告条，位于页面最顶部（导航之上）。深色 <code>#171717</code> 版本用于发布公告，<code>.banner-light</code> 用于维护通知等次要信息。可包含 Badge、状态微点、下划线链接与关闭按钮；点击关闭按钮会移除整条 Banner。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 14px; align-items: stretch">
+                <div class="banner" role="status" style="border-radius: 10px">
+                  <span class="badge">NEW</span>
+                  <span>Yunn UI v1.0 is live — 72 components, one hairline grid.</span>
+                  <a class="banner-link" href="#banner">Read the changelog<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                  <button class="banner-close" type="button" aria-label="Dismiss announcement" data-banner-close><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="banner banner-light" role="status" style="border-radius: 10px">
+                  <span class="status"><span class="status-dot is-warning"></span>Scheduled maintenance</span>
+                  <span>Edge network upgrades on Dec 18, 02:00–02:30 UTC.</span>
+                  <a class="banner-link" href="#banner">Status page<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+                  <button class="banner-close" type="button" aria-label="Dismiss notice" data-banner-close><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+              </div>
+              <p class="demo-note">Try the dismiss buttons — in product pages the banner spans the full viewport width with no radius.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 发布公告、限时活动、全站维护与需要所有用户看到的一次性通知。</span>
+            <span><b>Avoid</b> 同时显示多条 Banner；不要用它承载错误信息或需要用户反复查看的内容。</span>
+          </div>
+        </article>
+
+        <!-- Toast -->
+        <article class="specimen" id="toast" data-component="toast">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Toast <code class="specimen-tag">[data-toast] · .toast-region · .toast</code></h2>
+              <p class="specimen-desc">操作完成后的短暂确认，固定出现在视口右下角（宽 360px）。通过 <code>data-toast</code>（标题）、<code>data-toast-desc</code>、<code>data-toast-tone</code>（info / success / warning / danger）即时生成；4.2 秒后自动消失，悬停暂停计时，可手动关闭。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Trigger live toasts — bottom-right region</p>
+                <div class="demo-row">
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="Deployment queued" data-toast-desc="yunn-ui will be live in about 40 seconds." data-toast-tone="info"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-info"/></svg>Info toast</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="Deployment ready" data-toast-desc="yunn-ui.dev is serving the latest build." data-toast-tone="success"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check-circle"/></svg>Success toast</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="Usage limit approaching" data-toast-desc="You have used 92% of your monthly bandwidth." data-toast-tone="warning"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert-triangle"/></svg>Warning toast</button>
+                  <button class="btn btn-secondary btn-sm" type="button" data-toast="Build failed" data-toast-desc="Command “next build” exited with code 1." data-toast-tone="danger"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert-circle"/></svg>Danger toast</button>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Anatomy — static examples with action</p>
+                <div class="demo-grid demo-grid-2">
+                  <div class="toast" style="animation: none">
+                    <span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                    <div class="toast-body">
+                      <div class="toast-title">Changes saved</div>
+                      <div class="toast-desc">Your project settings were updated.</div>
+                      <button class="toast-action" type="button">View changes</button>
+                    </div>
+                    <button class="toast-close" type="button" aria-label="Dismiss"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                  </div>
+                  <div class="toast" style="animation: none">
+                    <span class="toast-icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"/></svg></span>
+                    <div class="toast-body">
+                      <div class="toast-title">Could not save changes</div>
+                      <div class="toast-desc">Check your connection and try again.</div>
+                    </div>
+                    <button class="toast-close" type="button" aria-label="Dismiss"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 不阻断流程的轻量确认或失败提示，例如保存、复制、后台任务排队。</span>
+            <span><b>Avoid</b> 用 Toast 承载需要用户决策的问题；错误信息不要只出现在 Toast 里。</span>
+          </div>
+        </article>
+
+        <!-- Dialog -->
+        <article class="specimen" id="dialog" data-component="dialog">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Dialog <code class="specimen-tag">dialog.dialog[data-backdrop-close] · [data-dialog-open] · [data-dialog-close]</code></h2>
+              <p class="specimen-desc">基于原生 <code>&lt;dialog&gt;</code> 的模态框：480px 宽（<code>.dialog-sm</code> 400px、<code>.dialog-lg</code> 640px），12px 圆角、发丝边框与 <code>--shadow-dialog</code>，背景为 <code>rgba(23,23,23,.32)</code> 加 2px 模糊。焦点被原生锁定在框内，Esc 或点击遮罩关闭并自动归还焦点。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row">
+                <button class="btn btn-primary btn-sm" type="button" data-dialog-open="fb-dialog-invite"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-users"/></svg>Open dialog</button>
+                <span class="hint">Click to open · Esc or backdrop closes</span>
+              </div>
+
+              <dialog class="dialog" id="fb-dialog-invite" data-backdrop-close aria-labelledby="fb-dialog-invite-title">
+                <div class="dialog-header">
+                  <div class="dialog-heading">
+                    <h3 class="dialog-title" id="fb-dialog-invite-title">Invite teammates</h3>
+                    <p class="dialog-desc">They’ll get access to yunn-ui and its preview deployments.</p>
+                  </div>
+                  <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="dialog-body" style="display: flex; flex-direction: column; gap: 16px">
+                  <div class="field">
+                    <label class="label" for="fb-invite-email">Email address</label>
+                    <div class="control-wrap has-icon-left">
+                      <span class="control-icon control-icon-left"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+                      <input class="control" id="fb-invite-email" type="email" placeholder="teammate@acme.dev" data-autofocus>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="fb-invite-role">Role</label>
+                    <div class="select-wrap">
+                      <select class="control" id="fb-invite-role">
+                        <option>Member · can deploy</option>
+                        <option>Viewer · read only</option>
+                        <option>Admin · full access</option>
+                      </select>
+                    </div>
+                  </div>
+                  <label class="choice">
+                    <input class="checkbox" type="checkbox" checked>
+                    <span class="choice-text"><span class="choice-title">Send a welcome email</span></span>
+                  </label>
+                </div>
+                <div class="dialog-footer">
+                  <button class="btn btn-secondary btn-sm" type="button" data-dialog-close>Cancel</button>
+                  <button class="btn btn-primary btn-sm" type="button" data-dialog-close data-toast="Invitation sent" data-toast-desc="teammate@acme.dev can now join yunn-ui." data-toast-tone="success">Send invite</button>
+                </div>
+              </dialog>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 需要集中注意力完成的短任务：邀请成员、重命名、创建密钥；主体内容不超过 3 个字段。</span>
+            <span><b>Avoid</b> 用对话框展示长表单或多步流程（改用 Drawer 或独立页面）；不要嵌套对话框。</span>
+          </div>
+        </article>
+
+        <!-- Confirm Dialog -->
+        <article class="specimen" id="confirm-dialog" data-component="confirm-dialog">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Confirm Dialog <code class="specimen-tag">.dialog-sm · .dialog-icon</code></h2>
+              <p class="specimen-desc">不可逆操作的二次确认：400px 窄框、顶部 40px 圆形图标、标题直接写出对象（“Delete yunn-ui?”），正文说明后果与影响范围，并要求输入项目名以确认。破坏性主按钮仍是墨色实心——用明确的动词与后果文案表达危险，而不是红色。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row">
+                <button class="btn btn-secondary btn-sm" type="button" data-dialog-open="fb-dialog-confirm"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-trash"/></svg>Delete project…</button>
+                <span class="hint">Deletes are permanent and require typing the project name.</span>
+              </div>
+
+              <dialog class="dialog dialog-sm" id="fb-dialog-confirm" data-backdrop-close aria-labelledby="fb-confirm-title">
+                <div class="dialog-header" style="padding-bottom: 0">
+                  <span></span>
+                  <button class="dialog-close" type="button" data-dialog-close aria-label="Close dialog"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="dialog-body" style="padding-top: 6px">
+                  <div class="dialog-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-alert-triangle"/></svg></div>
+                  <h3 class="dialog-title" id="fb-confirm-title">Delete yunn-ui?</h3>
+                  <p class="dialog-desc" style="margin-top: 6px">This permanently removes the project, all 12 deployments and 2 custom domains. This action cannot be undone.</p>
+                  <div class="field" style="margin-top: 18px">
+                    <label class="label" for="fb-confirm-name" style="justify-content: flex-start; gap: 5px">Type <span class="mono" style="color: var(--ink-primary)">yunn-ui</span> to confirm</label>
+                    <input class="control" id="fb-confirm-name" type="text" placeholder="yunn-ui" autocomplete="off" data-autofocus>
+                  </div>
+                </div>
+                <div class="dialog-footer">
+                  <button class="btn btn-secondary btn-sm" type="button" data-dialog-close>Keep project</button>
+                  <button class="btn btn-primary btn-sm" type="button" data-dialog-close data-toast="Project deleted" data-toast-desc="yunn-ui and its deployments were removed." data-toast-tone="danger">Delete project</button>
+                </div>
+              </dialog>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 删除、转移所有权、撤销发布等不可逆动作；安全选项（Keep project）放在左侧并默认聚焦。</span>
+            <span><b>Avoid</b> 对常规操作使用确认框；不要只写 “Are you sure?” 而不说明后果；不要用红色按钮。</span>
+          </div>
+        </article>
+
+        <!-- Drawer -->
+        <article class="specimen" id="drawer" data-component="drawer">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Drawer <code class="specimen-tag">dialog.drawer · .drawer-header · .drawer-body · .drawer-footer</code></h2>
+              <p class="specimen-desc">从右侧滑入的全高面板（最大 440px），同样基于原生 <code>&lt;dialog&gt;</code>：头部固定、主体独立滚动、底部操作栏使用 Ghost Neutral 底。与 Dialog 相同的数据属性驱动，加 <code>.drawer-left</code> 可从左侧滑入。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row">
+                <button class="btn btn-secondary btn-sm" type="button" data-dialog-open="fb-drawer-filters"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sliders"/></svg>Open drawer</button>
+                <span class="hint">Right-side sheet · header, scrollable body, footer</span>
+              </div>
+
+              <dialog class="drawer" id="fb-drawer-filters" data-backdrop-close aria-labelledby="fb-drawer-title">
+                <div class="drawer-header">
+                  <div>
+                    <h3 class="dialog-title" id="fb-drawer-title">Deployment filters</h3>
+                    <p class="dialog-desc">Narrow the list by environment, status and branch.</p>
+                  </div>
+                  <button class="dialog-close" type="button" data-dialog-close aria-label="Close filters"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+                </div>
+                <div class="drawer-body" style="display: flex; flex-direction: column; gap: 22px">
+                  <div class="field">
+                    <p class="label">Environment</p>
+                    <div class="demo-col" style="gap: 12px; align-items: flex-start">
+                      <label class="choice"><input class="checkbox" type="checkbox" checked><span class="choice-text"><span class="choice-title">Production</span></span></label>
+                      <label class="choice"><input class="checkbox" type="checkbox" checked><span class="choice-text"><span class="choice-title">Preview</span></span></label>
+                      <label class="choice"><input class="checkbox" type="checkbox"><span class="choice-text"><span class="choice-title">Development</span></span></label>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="fb-drawer-branch">Branch</label>
+                    <div class="select-wrap">
+                      <select class="control" id="fb-drawer-branch">
+                        <option>All branches</option>
+                        <option selected>main</option>
+                        <option>feat/rails</option>
+                        <option>fix/contrast</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="fb-drawer-since">Since</label>
+                    <input class="control" id="fb-drawer-since" type="date" value="2026-12-01">
+                    <p class="hint">Only deployments created on or after this date.</p>
+                  </div>
+                </div>
+                <div class="drawer-footer">
+                  <button class="btn btn-ghost btn-sm" type="button">Reset</button>
+                  <button class="btn btn-primary btn-sm" type="button" data-dialog-close data-toast="Filters applied" data-toast-desc="Showing deployments from main since Dec 1." data-toast-tone="success">Apply filters</button>
+                </div>
+              </dialog>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 表单较长、需要保留页面上下文、或与列表并排比较的编辑 / 筛选任务。</span>
+            <span><b>Avoid</b> 在 Drawer 里再打开 Drawer；超过两屏的表单请使用独立页面。</span>
+          </div>
+        </article>
+
+        <!-- Popover -->
+        <article class="specimen" id="popover" data-component="popover">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Popover <code class="specimen-tag">.popover-panel · .popover-title · .popover-desc</code></h2>
+              <p class="specimen-desc">锚定在触发按钮下方的富内容浮层（宽 300px、16px 内边距、<code>--shadow-pop</code>）。与下拉菜单共享 <code>[data-dropdown]</code> 的开关逻辑，但内部可以放开关、表单控件与链接；点击浮层内部不会关闭，点击外部或按 Esc 才关闭。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row" style="gap: 16px; align-items: flex-start">
+                <div class="dropdown" data-dropdown>
+                  <button class="btn btn-secondary btn-sm" type="button" data-dropdown-trigger aria-haspopup="dialog" aria-expanded="false"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-sliders"/></svg>Preview settings<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                  <div class="popover-panel" role="dialog" aria-label="Preview environment settings">
+                    <div class="between" style="align-items: flex-start">
+                      <div>
+                        <p class="popover-title">Preview environment</p>
+                        <p class="popover-desc">Variables applied to every preview deployment.</p>
+                      </div>
+                      <span class="badge">main</span>
+                    </div>
+                    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+                      <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                        <span class="choice-title">Protect previews</span>
+                        <input class="switch switch-sm" type="checkbox" checked>
+                      </label>
+                      <label class="choice" style="align-items: center; justify-content: space-between; width: 100%">
+                        <span class="choice-title">Auto-assign aliases</span>
+                        <input class="switch switch-sm" type="checkbox">
+                      </label>
+                    </div>
+                    <div class="divider" style="margin: 14px 0"></div>
+                    <a class="link-arrow" href="#popover" style="font-size: 13px">Manage environment variables<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                  </div>
+                </div>
+                <p class="hint" style="max-width: 28ch; padding-top: 8px">A focused surface for a few related settings attached to a trigger.</p>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 少量相关设置、快速预览或上下文信息（2–4 个控件），无需离开当前页面。</span>
+            <span><b>Avoid</b> 把长表单或需要滚动的内容塞进 Popover；不要在 Popover 里再开浮层。</span>
+          </div>
+        </article>
+
+        <!-- Tooltip -->
+        <article class="specimen" id="tooltip" data-component="tooltip">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Tooltip <code class="specimen-tag">[data-tooltip] · [data-tooltip-pos="top|bottom|left|right"]</code></h2>
+              <p class="specimen-desc">纯 CSS 的文字提示：悬停或键盘聚焦 120ms 后淡入，墨色底、白色 11.5px 文字、6px 圆角，最多一行短句。通过属性声明位置，默认在元素上方；完全不需要 JavaScript。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-row" style="gap: 16px; justify-content: center; padding: 28px 0 34px">
+                <button class="btn btn-secondary btn-sm" type="button" data-tooltip="Top · Redeploy from main">Top</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-tooltip="Bottom · Opens the build logs" data-tooltip-pos="bottom">Bottom</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-tooltip="Left · Copy deployment URL" data-tooltip-pos="left">Left</button>
+                <button class="btn btn-secondary btn-sm" type="button" data-tooltip="Right · More actions" data-tooltip-pos="right">Right</button>
+                <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Settings" data-tooltip="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
+              </div>
+              <p class="demo-note" style="text-align: center">Hover or keyboard-focus any button to reveal its tooltip.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 解释纯图标按钮或补充简短说明；内容不超过 60 个字符，不放交互元素。</span>
+            <span><b>Avoid</b> 把关键信息只放在 Tooltip 里；触屏设备没有悬停——必须同时有 aria-label 或可见文本。</span>
+          </div>
+        </article>
+
+        <!-- Loading -->
+        <article class="specimen" id="loading" data-component="loading">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Loading <code class="specimen-tag">.spinner · .btn.is-loading · .top-progress · .loading-overlay</code></h2>
+              <p class="specimen-desc">全部为单色加载指示：1.75px 描边的旋转环（12 / 16 / 24px）、按钮内嵌旋转环、2px 不定进度条（<code>.top-progress</code>），以及覆盖在卡片上的半透明白色遮罩（<code>.loading-overlay</code> + <code>.loading-host</code>）。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="demo-col" style="gap: 24px; align-items: flex-start">
+                  <div>
+                    <p class="demo-label">Spinners</p>
+                    <div class="demo-row" style="gap: 18px">
+                      <span class="spinner spinner-sm" role="status" aria-label="Loading"></span>
+                      <span class="spinner" role="status" aria-label="Loading"></span>
+                      <span class="spinner spinner-lg" role="status" aria-label="Loading"></span>
+                      <span class="loading-label"><span class="spinner spinner-sm"></span>Loading deployments…</span>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="demo-label">Buttons</p>
+                    <div class="demo-row">
+                      <button class="btn btn-primary btn-sm is-loading" type="button" aria-busy="true">Deploying</button>
+                      <button class="btn btn-secondary btn-sm is-loading" type="button" aria-busy="true">Save</button>
+                    </div>
+                  </div>
+                  <div style="width: 100%; max-width: 320px">
+                    <p class="demo-label">Indeterminate top progress</p>
+                    <div class="top-progress" role="progressbar" aria-label="Loading page"><span class="sr-only">Loading</span></div>
+                  </div>
+                </div>
+                <div class="card loading-host" aria-busy="true" style="min-height: 190px">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Production logs</h3>
+                      <p class="card-desc">Live tail from hkg1</p>
+                    </div>
+                    <span class="badge">Streaming</span>
+                  </div>
+                  <div class="card-body">
+                    <div class="skeleton-stack">
+                      <span class="skeleton skeleton-text" style="width: 82%"></span>
+                      <span class="skeleton skeleton-text" style="width: 64%"></span>
+                      <span class="skeleton skeleton-text" style="width: 74%"></span>
+                    </div>
+                  </div>
+                  <div class="loading-overlay"><span class="loading-label"><span class="spinner"></span>Connecting…</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 操作耗时超过 300ms 且无法立即渲染内容；按钮内联加载时禁用重复提交。</span>
+            <span><b>Avoid</b> 彩色或彩虹旋转器、多个 spinner 同时出现在同一视区；页面首次加载优先用 Skeleton。</span>
+          </div>
+        </article>
+
+        <!-- Result -->
+        <article class="specimen" id="result" data-component="result">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Result <code class="specimen-tag">.result · .result-icon · .result-title · .result-desc · .result-actions</code></h2>
+              <p class="specimen-desc">整页或整卡的结果状态：48px 圆形图标底座（或大号等宽状态码）、20px 级标题、一句说明与至多两个出口动作，底部补充等宽元信息（构建号、请求 ID）。适用于部署完成、支付成功、404 与 500。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="card">
+                  <div class="result">
+                    <span class="result-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-check-circle"/></svg></span>
+                    <span class="result-code">200 · Deployment ready</span>
+                    <h3 class="result-title">You’re live on the edge</h3>
+                    <p class="result-desc">yunn-ui.dev is now serving the latest production build from 34 edge locations.</p>
+                    <div class="result-actions">
+                      <button class="btn btn-primary btn-sm" type="button">Visit site<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></button>
+                      <button class="btn btn-secondary btn-sm" type="button">View deployment</button>
+                    </div>
+                    <span class="result-meta">Build 8f3c2a9 · 42s · hkg1</span>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="result">
+                    <span class="result-code" style="font-size: 48px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: var(--ink-primary); margin-bottom: 10px">404</span>
+                    <h3 class="result-title">Page not found</h3>
+                    <p class="result-desc">The deployment you’re looking for may have been deleted, or the URL was mistyped.</p>
+                    <div class="result-actions">
+                      <a class="btn btn-primary btn-sm" href="#result">Back to dashboard</a>
+                      <a class="btn btn-secondary btn-sm" href="#result">Contact support</a>
+                    </div>
+                    <span class="result-meta">Request ID · req_4d91c0f2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 流程终点或错误页：明确告诉用户发生了什么、下一步去哪里，并提供一个主出口。</span>
+            <span><b>Avoid</b> 大号彩色插画或自动跳转倒计时；不要只显示错误码而不解释含义。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

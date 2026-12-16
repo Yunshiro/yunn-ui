@@ -1,0 +1,841 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Display · Yunn UI</title>
+  <meta name="description" content="Yunn UI Data Display：Avatar、Badge、Tag、Status、Kbd、Table、Description List、Stat、Progress、Skeleton、Empty State、Timeline、Code Block、Carousel 与 Chart。">
+  <link rel="stylesheet" href="../assets/yunn.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body data-root="../" data-page="data-display">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="doc-header" id="doc-header"></header>
+
+  <div class="doc-shell">
+    <aside class="doc-sidebar" id="docs-sidebar" aria-label="Documentation navigation"></aside>
+    <div class="doc-scrim"></div>
+
+    <main class="doc-main" id="main">
+      <header class="doc-hero">
+        <div class="doc-hero-top">
+          <p class="eyebrow">Components / Collection 04</p>
+          <span class="doc-hero-index">15 components</span>
+        </div>
+        <h1>Data Display</h1>
+        <p class="lede">用等宽数字、共享边框表格与克制的进度反馈呈现数据。灰阶层级承担全部信息密度，彩色只留给 6px 的状态微点。</p>
+        <div class="doc-meta-row">
+          <span><span class="status-dot is-ink"></span><b>15</b> components</span>
+          <span><b>tabular-nums</b> everywhere</span>
+          <span><b>SVG</b> sparklines</span>
+          <span><b>0</b> chart libraries</span>
+        </div>
+      </header>
+
+      <div class="doc-body">
+
+        <!-- Avatar -->
+        <article class="specimen" id="avatar" data-component="avatar">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Avatar <code class="specimen-tag">.avatar · .avatar-sm · .avatar-lg · .avatar-group</code></h2>
+              <p class="specimen-desc">头像以 <code>#F5F5F5</code> 为底、发丝线描边、等宽字母作为默认回退。尺寸从 22px 到 64px，右下角的 6px 存在状态微点（带 2px 白色外环）使用语义色；多个头像重叠 8px 组成头像组。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Sizes — 22 / 28 / 36 / 44 / 64</p>
+                <div class="demo-row" style="gap: 14px">
+                  <span class="avatar avatar-xs">YU</span>
+                  <span class="avatar avatar-sm">AL</span>
+                  <span class="avatar">MK</span>
+                  <span class="avatar avatar-lg">JD</span>
+                  <span class="avatar avatar-xl">SN</span>
+                  <span class="avatar avatar-lg is-square"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-bot"/></svg></span>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Presence dot &amp; avatar group</p>
+                <div class="demo-row" style="gap: 22px">
+                  <span class="avatar" aria-label="Mika Kato · online"><span>MK</span><span class="status-dot is-success"></span></span>
+                  <span class="avatar" aria-label="Aiko Lindqvist · away"><span>AL</span><span class="status-dot is-warning"></span></span>
+                  <div class="avatar-group" role="img" aria-label="4 teammates">
+                    <span class="avatar avatar-sm">YU</span>
+                    <span class="avatar avatar-sm">AL</span>
+                    <span class="avatar avatar-sm">MK</span>
+                    <span class="avatar avatar-sm">+5</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 用户、团队、工作区或 Agent 身份；用姓名首字母作为无图回退。</span>
+            <span><b>Avoid</b> 随机彩色渐变头像；不要把头像单独作为唯一的可点击控件而不给名称。</span>
+          </div>
+        </article>
+
+        <!-- Badge -->
+        <article class="specimen" id="badge" data-component="badge">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Badge <code class="specimen-tag">.badge · .badge-solid · .badge-outline · .badge-count</code></h2>
+              <p class="specimen-desc">22px 高的等宽小徽标，6px 圆角（<code>.badge-pill</code> 为胶囊）。默认 <code>#FAFAFA</code> 底 + 发丝线；<code>.badge-solid</code> 反转为墨色；数字计数用 <code>.badge-count</code> 并保持等宽数字。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Variants</p>
+                <div class="demo-row">
+                  <span class="badge">Default</span>
+                  <span class="badge badge-solid">Solid</span>
+                  <span class="badge badge-outline">Outline</span>
+                  <span class="badge badge-pill">Pill</span>
+                  <span class="badge badge-lg">Large · 26px</span>
+                  <span class="badge"><span class="status-dot is-live"></span>Live</span>
+                  <span class="badge"><span class="status-dot is-warning"></span>Building</span>
+                  <span class="badge"><span class="status-dot is-danger"></span>Failed</span>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Counts &amp; inside buttons</p>
+                <div class="demo-row">
+                  <button class="btn btn-secondary btn-sm" type="button">Inbox <span class="badge-count is-solid">12</span></button>
+                  <button class="btn btn-ghost btn-sm" type="button">Notifications <span class="badge-count">3</span></button>
+                  <button class="btn btn-secondary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-bell"/></svg>Alerts <span class="badge-count">9+</span></button>
+                  <span class="badge">v2.4.0</span>
+                  <span class="badge badge-outline">MIT</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 版本号、环境、计数、状态摘要与短标签；文本控制在 1–2 个词。</span>
+            <span><b>Avoid</b> 彩色底徽标、超过 20 个字符的长句，以及用徽标替代按钮。</span>
+          </div>
+        </article>
+
+        <!-- Tag -->
+        <article class="specimen" id="tag" data-component="tag">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Tag <code class="specimen-tag">.tag · .tag-remove · .tag.is-active · [data-toggle]</code></h2>
+              <p class="specimen-desc">28px 高的可移除标签或可筛选 Chip。<code>.tag-remove</code> 提供 18px 的幽灵关闭按钮；带 <code>data-toggle</code>（或 <code>data-toggle-group</code> 单选组）的标签可点击切换 <code>aria-pressed</code> 与 <code>.is-active</code> 墨色反相态。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-block">
+                <p class="demo-label">Removable &amp; static tags</p>
+                <div class="demo-row">
+                  <span class="tag">Design<button class="tag-remove" type="button" aria-label="Remove Design"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+                  <span class="tag">Monochrome<button class="tag-remove" type="button" aria-label="Remove Monochrome"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-x"/></svg></button></span>
+                  <span class="tag"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-git-branch"/></svg>main</span>
+                  <span class="tag tag-sm">tag-sm</span>
+                  <span class="tag is-active"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Selected</span>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Selectable filter chips — single select group</p>
+                <div class="cluster" style="gap: 8px" data-toggle-group aria-label="Filter by environment">
+                  <button class="tag is-active" type="button" data-toggle aria-pressed="true"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg>Production</button>
+                  <button class="tag" type="button" data-toggle aria-pressed="false">Preview</button>
+                  <button class="tag" type="button" data-toggle aria-pressed="false">Branch</button>
+                  <button class="tag" type="button" data-toggle aria-pressed="false">Failed</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 多选筛选、关键词、分支名与分类标记。</span>
+            <span><b>Avoid</b> 用标签执行导航或提交表单；状态请优先使用 Status 或 Badge。</span>
+          </div>
+        </article>
+
+        <!-- Status -->
+        <article class="specimen" id="status" data-component="status">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Status <code class="specimen-tag">.status · .status-dot.is-success · .is-warning · .is-danger · .is-live</code></h2>
+              <p class="specimen-desc">6px 的状态微点是整套设计中唯一允许出现彩色的地方。<code>.is-live</code> 使用 Signal Dot Blue 并带轻微脉冲；success、warning、danger 分别对应绿、琥珀、红；默认 neutral 灰点表示取消或未开始。状态总是“微点 + 文字”，不单靠颜色表意。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="demo-col" style="gap: 13px; align-items: flex-start">
+                  <span class="status"><span class="status-dot is-live is-pulse"></span>Live · deploy in progress</span>
+                  <span class="status"><span class="status-dot is-success"></span>Ready · production</span>
+                  <span class="status"><span class="status-dot is-warning"></span>Queued · waiting for runner</span>
+                  <span class="status"><span class="status-dot is-danger"></span>Failed · build exited with code 1</span>
+                  <span class="status"><span class="status-dot"></span>Canceled · superseded by newer commit</span>
+                </div>
+                <div class="demo-col" style="gap: 12px; align-items: flex-start">
+                  <span class="badge"><span class="status-dot is-live is-pulse"></span>Building</span>
+                  <span class="badge"><span class="status-dot is-success"></span>Ready</span>
+                  <span class="badge"><span class="status-dot is-warning"></span>Queued</span>
+                  <span class="badge"><span class="status-dot is-danger"></span>Error</span>
+                  <span class="badge"><span class="status-dot"></span>Canceled</span>
+                  <span class="badge badge-solid"><span class="status-dot is-live" style="background:#fff"></span>Streaming logs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 部署、任务、服务健康度与连接状态；永远与文字标签一起出现。</span>
+            <span><b>Avoid</b> 放大状态点、把状态色用作背景块或按钮色、只用颜色区分状态。</span>
+          </div>
+        </article>
+
+        <!-- Kbd -->
+        <article class="specimen" id="kbd" data-component="kbd">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Kbd <code class="specimen-tag">.kbd · .kbd-lg · .kbd-group</code></h2>
+              <p class="specimen-desc">20px 高的等宽按键帽：发丝边框、略深的下边线、<code>#FAFAFA</code> 底。多个按键用 <code>.kbd-group</code> 组合，中间可插入 “then” 表达序列。放在搜索框右侧时使用 <code>.control-kbd</code> 定位。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-col" style="gap: 20px; align-items: flex-start">
+                <div class="cluster" style="gap: 20px">
+                  <span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span>
+                  <span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">⇧</kbd><kbd class="kbd">P</kbd></span>
+                  <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">Enter</kbd></span>
+                  <span class="kbd-group"><kbd class="kbd">G</kbd><span>then</span><kbd class="kbd">D</kbd></span>
+                  <span class="kbd-group"><kbd class="kbd kbd-lg">ESC</kbd><span>Large</span></span>
+                </div>
+                <div class="toolbar" style="width: 100%; max-width: 460px">
+                  <div class="control-wrap has-icon-left has-icon-right" style="flex: 1">
+                    <span class="control-icon control-icon-left"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <input class="control control-sm" type="search" placeholder="Quick switch…" aria-label="Quick switch">
+                    <span class="control-kbd"><span class="kbd-group"><kbd class="kbd">⌘</kbd><kbd class="kbd">K</kbd></span></span>
+                  </div>
+                  <button class="btn btn-ghost btn-icon btn-sm" type="button" aria-label="Open command palette" data-command-open="#docs-command" data-tooltip="Command palette"><svg class="icon" aria-hidden="true"><use href="#i-command"/></svg></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 快捷键提示、命令面板入口、菜单项右对齐的加速键。</span>
+            <span><b>Avoid</b> 在移动端展示键盘快捷键；不要用 <code>&lt;kbd&gt;</code> 表示普通按钮。</span>
+          </div>
+        </article>
+
+        <!-- Table -->
+        <article class="specimen" id="table" data-component="table">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Table <code class="specimen-tag">.table-wrap · .table[data-sortable] · [data-check-all]</code></h2>
+              <p class="specimen-desc">共享 1px 发丝线的数据表格：表头为 <code>#FAFAFA</code> 底的等宽大写标签，行悬停变为 <code>#F5F5F5</code>，选中行显示 <code>#FAFAFA</code> 底色。点击表头按钮可排序（读取 <code>data-sort-value</code> 或单元格文本），表头复选框支持全选与半选。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="table-wrap">
+                <div class="table-toolbar">
+                  <div class="control-wrap has-icon-left has-icon-right" style="flex: 1; min-width: 180px; max-width: 280px">
+                    <span class="control-icon control-icon-left"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-search"/></svg></span>
+                    <input class="control control-sm" type="search" placeholder="Search projects…" aria-label="Search projects">
+                  </div>
+                  <div class="cluster" style="gap: 8px">
+                    <div class="segmented segmented-sm" role="radiogroup" aria-label="Filter by environment">
+                      <input type="radio" name="table-env" id="te-all" checked><label for="te-all">All</label>
+                      <input type="radio" name="table-env" id="te-prod"><label for="te-prod">Production</label>
+                      <input type="radio" name="table-env" id="te-prev"><label for="te-prev">Preview</label>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-download"/></svg>Export</button>
+                  </div>
+                </div>
+                <table class="table" data-sortable data-check-scope>
+                  <thead>
+                    <tr>
+                      <th class="col-check"><input class="checkbox" type="checkbox" data-check-all aria-label="Select all deployments"></th>
+                      <th aria-sort="none"><button class="th-sort" type="button">Project<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button></th>
+                      <th>Status</th>
+                      <th>Environment</th>
+                      <th class="num" aria-sort="none"><button class="th-sort" type="button">Build<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button></th>
+                      <th aria-sort="none"><button class="th-sort" type="button">Updated<svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-up"/></svg></button></th>
+                      <th class="col-actions"><span class="sr-only">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="col-check"><input class="checkbox" type="checkbox" data-row-check aria-label="Select yunn-ui"></td>
+                      <td>
+                        <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                          <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-box"/></svg></span>
+                          <div>
+                            <div style="font-weight: 550">yunn-ui</div>
+                            <div class="cell-mono">yunn-dev/yunn-ui</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="badge"><span class="status-dot is-success"></span>Ready</span></td>
+                      <td><span class="badge badge-outline">Production</span></td>
+                      <td class="cell-mono num" data-sort-value="42">42s</td>
+                      <td class="cell-mono" data-sort-value="2026-12-16T10:02">2m ago</td>
+                      <td class="col-actions">
+                        <div class="dropdown" data-dropdown data-dropdown-fixed>
+                          <button class="btn btn-ghost btn-icon btn-xs" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Actions for yunn-ui"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                          <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-toast="Redeploy queued" data-toast-desc="yunn-ui is rebuilding on main." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://yunn-ui.vercel.app"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="checkbox" type="checkbox" data-row-check aria-label="Select docs-portal"></td>
+                      <td>
+                        <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                          <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book-open"/></svg></span>
+                          <div>
+                            <div style="font-weight: 550">docs-portal</div>
+                            <div class="cell-mono">yunn-dev/docs-portal</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="badge"><span class="status-dot is-success"></span>Ready</span></td>
+                      <td><span class="badge badge-outline">Production</span></td>
+                      <td class="cell-mono num" data-sort-value="38">38s</td>
+                      <td class="cell-mono" data-sort-value="2026-12-16T08:10">2h ago</td>
+                      <td class="col-actions">
+                        <div class="dropdown" data-dropdown data-dropdown-fixed>
+                          <button class="btn btn-ghost btn-icon btn-xs" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Actions for docs-portal"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                          <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-toast="Redeploy queued" data-toast-desc="docs-portal is rebuilding on main." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://docs.yunn.dev"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="checkbox" type="checkbox" data-row-check aria-label="Select tokens-builder"></td>
+                      <td>
+                        <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                          <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                          <div>
+                            <div style="font-weight: 550">tokens-builder</div>
+                            <div class="cell-mono">yunn-dev/tokens</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="badge"><span class="status-dot is-live is-pulse"></span>Building</span></td>
+                      <td><span class="badge badge-outline">Preview</span></td>
+                      <td class="cell-mono num" data-sort-value="51">51s</td>
+                      <td class="cell-mono" data-sort-value="2026-12-16T06:30">6h ago</td>
+                      <td class="col-actions">
+                        <div class="dropdown" data-dropdown data-dropdown-fixed>
+                          <button class="btn btn-ghost btn-icon btn-xs" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Actions for tokens-builder"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                          <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-toast="Redeploy queued" data-toast-desc="tokens-builder is rebuilding on preview." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://tokens-builder.vercel.app"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="checkbox" type="checkbox" data-row-check aria-label="Select registry-sync"></td>
+                      <td>
+                        <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                          <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-database"/></svg></span>
+                          <div>
+                            <div style="font-weight: 550">registry-sync</div>
+                            <div class="cell-mono">yunn-dev/registry</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="badge"><span class="status-dot is-warning"></span>Queued</span></td>
+                      <td><span class="badge badge-outline">Preview</span></td>
+                      <td class="cell-mono num" data-sort-value="999">—</td>
+                      <td class="cell-mono" data-sort-value="2026-12-15T10:00">1d ago</td>
+                      <td class="col-actions">
+                        <div class="dropdown" data-dropdown data-dropdown-up>
+                          <button class="btn btn-ghost btn-icon btn-xs" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Actions for registry-sync"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                          <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-toast="Redeploy queued" data-toast-desc="registry-sync is rebuilding." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://registry-sync.vercel.app"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="col-check"><input class="checkbox" type="checkbox" data-row-check aria-label="Select legacy-site"></td>
+                      <td>
+                        <div class="demo-row" style="gap: 10px; flex-wrap: nowrap">
+                          <span class="avatar avatar-sm is-square"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                          <div>
+                            <div style="font-weight: 550">legacy-site</div>
+                            <div class="cell-mono">yunn-dev/legacy</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td><span class="badge"><span class="status-dot is-danger"></span>Error</span></td>
+                      <td><span class="badge badge-outline">Preview</span></td>
+                      <td class="cell-mono num" data-sort-value="12">12s</td>
+                      <td class="cell-mono" data-sort-value="2026-12-13T10:00">3d ago</td>
+                      <td class="col-actions">
+                        <div class="dropdown" data-dropdown data-dropdown-up>
+                          <button class="btn btn-ghost btn-icon btn-xs" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Actions for legacy-site"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-more-horizontal"/></svg></button>
+                          <div class="dropdown-menu dropdown-menu-end" role="menu">
+                            <button class="dropdown-item" type="button" role="menuitem"><svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>Visit</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-toast="Redeploy queued" data-toast-desc="legacy-site is rebuilding." data-toast-tone="info"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Redeploy</button>
+                            <button class="dropdown-item" type="button" role="menuitem" data-copy="self" data-copy-text="https://legacy-site.vercel.app"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy URL</button>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="table-footer">
+                  <span>Showing 5 of 24 deployments</span>
+                  <nav class="pagination" aria-label="Deployments pagination">
+                    <button class="page-btn" type="button" aria-label="Previous page" disabled><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                    <button class="page-btn" type="button" aria-current="page" aria-label="Page 1">1</button>
+                    <button class="page-btn" type="button" aria-label="Page 2">2</button>
+                    <button class="page-btn" type="button" aria-label="Page 3">3</button>
+                    <button class="page-btn" type="button" aria-label="Page 4">4</button>
+                    <button class="page-btn" type="button" aria-label="Page 5">5</button>
+                    <button class="page-btn" type="button" aria-label="Next page"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                  </nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 需要横向比较、排序或多选的结构化记录；表格外层始终用 <code>.table-wrap</code> 包裹以支持横向滚动。</span>
+            <span><b>Avoid</b> 斑马纹与网格竖线；数字列不右对齐；把操作菜单放在会被裁切的方向（末尾行加 <code>.dropdown-up</code>）。</span>
+          </div>
+        </article>
+
+        <!-- Description List -->
+        <article class="specimen" id="description-list" data-component="description-list">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Description List <code class="specimen-tag">.desc-list · .desc-row</code></h2>
+              <p class="specimen-desc">键值对列表：左侧为 11.5px 等宽大写标签（<code>#8F8F8F</code>），右侧为 13.5px 的值，每行之间以发丝线分隔。适合项目元数据、部署详情与账户信息。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <dl class="desc-list demo-max-lg">
+                <div class="desc-row"><dt>Project ID</dt><dd class="mono">prj_8f3c2a91d4e7</dd></div>
+                <div class="desc-row"><dt>Framework</dt><dd>Next.js 16 · App Router</dd></div>
+                <div class="desc-row"><dt>Production branch</dt><dd class="mono">main</dd></div>
+                <div class="desc-row"><dt>Domains</dt><dd><span class="cluster" style="gap: 6px"><span class="tag tag-sm">yunn-ui.vercel.app</span><span class="tag tag-sm">yunn.dev</span></span></dd></div>
+                <div class="desc-row"><dt>Created</dt><dd>Dec 16, 2026 by <a class="link" href="#description-list">Mika Kato</a></dd></div>
+              </dl>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 只读的实体属性与设置摘要；两列结构在移动端自动收敛为单列。</span>
+            <span><b>Avoid</b> 在描述列表里放可编辑控件；那应该使用 Form Layout。</span>
+          </div>
+        </article>
+
+        <!-- Stat -->
+        <article class="specimen" id="stat" data-component="stat">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Stat <code class="specimen-tag">.stat · .stat-label · .stat-value · .stat-meta · .sparkline</code></h2>
+              <p class="specimen-desc">指标单元：等宽大写标签、34px 负字距数值（<code>tabular-nums</code>）与趋势行。右侧可嵌入 112×36px 的 SVG 迷你折线图——只有 1.5px 墨色描边与 4% 透明度的面积填充。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="grid-lines cols-4">
+                <div class="stat">
+                  <span class="stat-label">Deployments · 30d</span>
+                  <div class="stat-row">
+                    <span class="stat-value">1,284</span>
+                    <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Upward trend">
+                      <path class="sparkline-area" d="M2 30 L16 26 L30 27 L44 20 L58 22 L72 14 L86 16 L100 8 L110 5 L110 36 L2 36 Z"/>
+                      <path d="M2 30 L16 26 L30 27 L44 20 L58 22 L72 14 L86 16 L100 8 L110 5"/>
+                    </svg>
+                  </div>
+                  <div class="stat-meta"><span class="is-up" style="display: inline-flex; align-items: center; gap: 2px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>12.4%</span><span>vs last month</span></div>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Build time · p95</span>
+                  <div class="stat-row">
+                    <span class="stat-value">42<span style="font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">s</span></span>
+                    <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Downward trend">
+                      <path class="sparkline-area" d="M2 8 L16 12 L30 10 L44 18 L58 16 L72 24 L86 22 L100 29 L110 31 L110 36 L2 36 Z"/>
+                      <path d="M2 8 L16 12 L30 10 L44 18 L58 16 L72 24 L86 22 L100 29 L110 31"/>
+                    </svg>
+                  </div>
+                  <div class="stat-meta"><span class="is-up" style="display: inline-flex; align-items: center; gap: 2px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>18.2%</span><span>faster than last month</span></div>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Error rate</span>
+                  <div class="stat-row">
+                    <span class="stat-value">0.42<span style="font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)">%</span></span>
+                    <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Stable low error rate">
+                      <path class="sparkline-area" d="M2 26 L16 22 L30 28 L44 24 L58 27 L72 25 L86 29 L100 26 L110 24 L110 36 L2 36 Z"/>
+                      <path d="M2 26 L16 22 L30 28 L44 24 L58 27 L72 25 L86 29 L100 26 L110 24"/>
+                    </svg>
+                  </div>
+                  <div class="stat-meta"><span class="is-up" style="display: inline-flex; align-items: center; gap: 2px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-down"/></svg>0.08%</span><span>vs last week</span></div>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Bandwidth</span>
+                  <div class="stat-row">
+                    <span class="stat-value">1.8<span style="font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-muted)"> TB</span></span>
+                    <svg class="sparkline" viewBox="0 0 112 36" role="img" aria-label="Upward trend">
+                      <path class="sparkline-area" d="M2 28 L16 25 L30 22 L44 24 L58 17 L72 19 L86 12 L100 13 L110 9 L110 36 L2 36 Z"/>
+                      <path d="M2 28 L16 25 L30 22 L44 24 L58 17 L72 19 L86 12 L100 13 L110 9"/>
+                    </svg>
+                  </div>
+                  <div class="stat-meta"><span class="is-up" style="display: inline-flex; align-items: center; gap: 2px"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-up"/></svg>6.1%</span><span>vs last month</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 仪表盘顶部的 3–4 个核心 KPI；标签在上、数值最大、趋势在最后。</span>
+            <span><b>Avoid</b> 用彩色涨跌（红绿）区分趋势——方向箭头与符号已足够；不要超过 4 个并列指标。</span>
+          </div>
+        </article>
+
+        <!-- Progress -->
+        <article class="specimen" id="progress" data-component="progress">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Progress <code class="specimen-tag">.progress · .progress-track · .progress-steps · .progress-ring</code></h2>
+              <p class="specimen-desc">进度条以 <code>--value</code> 自定义属性驱动宽度；轨道为 <code>#F5F5F5</code>、指示条为墨色。<code>.progress-track.is-thin</code> 提供 3px 细线，<code>.progress-steps</code> 为分段进度，<code>.progress-ring</code> 使用 SVG 圆环（<code>--value: 0–1</code>）。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="demo-col" style="gap: 24px; align-items: stretch">
+                  <div class="progress">
+                    <div class="progress-head"><span>Storage used</span><span class="mono">6.4 / 10 GB</span></div>
+                    <div class="progress-track"><div class="progress-bar" style="--value: 64%"></div></div>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-head"><span>Bandwidth · thin variant</span><span class="mono">82%</span></div>
+                    <div class="progress-track is-thin"><div class="progress-bar" style="--value: 82%"></div></div>
+                  </div>
+                  <div class="progress">
+                    <div class="progress-head"><span>Setup checklist</span><span class="mono">3 / 5 steps</span></div>
+                    <div class="progress-steps" role="img" aria-label="3 of 5 steps complete">
+                      <span class="is-done"></span><span class="is-done"></span><span class="is-done"></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="demo-row" style="gap: 28px; align-items: center">
+                  <div class="progress-ring" style="--value: 0.62" role="img" aria-label="62 percent complete">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"/><circle class="ring-value" cx="32" cy="32" r="26"/></svg>
+                    <span class="ring-label">62%</span>
+                  </div>
+                  <div class="progress-ring" style="--value: 0.9" role="img" aria-label="90 percent complete">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"/><circle class="ring-value" cx="32" cy="32" r="26"/></svg>
+                    <span class="ring-label">90%</span>
+                  </div>
+                  <div class="progress-ring" style="--value: 1" role="img" aria-label="100 percent complete">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring-track" cx="32" cy="32" r="26"/><circle class="ring-value" cx="32" cy="32" r="26"/></svg>
+                    <span class="ring-label">100%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 上传、构建、配额与分步完成度；有确定总量时优先使用条形进度。</span>
+            <span><b>Avoid</b> 不确定时长时伪造百分比——使用 <code>.top-progress</code> 或 <code>.spinner</code>。</span>
+          </div>
+        </article>
+
+        <!-- Skeleton -->
+        <article class="specimen" id="skeleton" data-component="skeleton">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Skeleton <code class="specimen-tag">.skeleton · .skeleton-text · .skeleton-title · .skeleton-circle</code></h2>
+              <p class="specimen-desc">加载占位使用 <code>#F2F2F2 → #F7F7F7</code> 的 1.8s 中性微光渐变，形状与真实内容的行宽、头像与标题一一对应。不要使用彩色或高对比度的闪烁。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="demo-grid demo-grid-2">
+                <div class="card" aria-hidden="true">
+                  <div class="card-body" style="display: flex; gap: 14px; align-items: center">
+                    <span class="skeleton skeleton-circle" style="width: 44px; height: 44px; flex: none"></span>
+                    <div class="skeleton-stack" style="flex: 1">
+                      <span class="skeleton skeleton-text" style="width: 42%"></span>
+                      <span class="skeleton skeleton-text" style="width: 68%"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="skeleton-stack" aria-hidden="true">
+                  <span class="skeleton skeleton-title"></span>
+                  <span class="skeleton skeleton-text"></span>
+                  <span class="skeleton skeleton-text" style="width: 92%"></span>
+                  <span class="skeleton skeleton-text" style="width: 76%"></span>
+                </div>
+              </div>
+              <div class="demo-block">
+                <p class="demo-label">Table rows</p>
+                <div class="skeleton-stack" style="gap: 14px" aria-hidden="true">
+                  <div class="demo-row" style="flex-wrap: nowrap; gap: 14px"><span class="skeleton skeleton-circle" style="width: 24px; height: 24px; flex: none"></span><span class="skeleton skeleton-text" style="width: 28%"></span><span class="skeleton skeleton-text" style="width: 14%; margin-left: auto"></span><span class="skeleton skeleton-text" style="width: 10%"></span></div>
+                  <div class="demo-row" style="flex-wrap: nowrap; gap: 14px"><span class="skeleton skeleton-circle" style="width: 24px; height: 24px; flex: none"></span><span class="skeleton skeleton-text" style="width: 36%"></span><span class="skeleton skeleton-text" style="width: 14%; margin-left: auto"></span><span class="skeleton skeleton-text" style="width: 10%"></span></div>
+                  <div class="demo-row" style="flex-wrap: nowrap; gap: 14px"><span class="skeleton skeleton-circle" style="width: 24px; height: 24px; flex: none"></span><span class="skeleton skeleton-text" style="width: 22%"></span><span class="skeleton skeleton-text" style="width: 14%; margin-left: auto"></span><span class="skeleton skeleton-text" style="width: 10%"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 首次加载或切换视图时，占位形状与即将出现的内容保持一致，容器标记 <code>aria-busy="true"</code>。</span>
+            <span><b>Avoid</b> 超过 3 秒仍停留在骨架屏；加载失败时切换为 Alert 或 Empty State。</span>
+          </div>
+        </article>
+
+        <!-- Empty State -->
+        <article class="specimen" id="empty-state" data-component="empty-state">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Empty State <code class="specimen-tag">.empty · .empty-icon · .empty-title · .empty-desc</code></h2>
+              <p class="specimen-desc">居中的空状态：44px 圆形图标底座（发丝线 + Ghost Neutral）、15px 标题、一句说明“为什么是空的”与至多两个出口动作。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="card demo-max-lg">
+                <div class="empty">
+                  <span class="empty-icon"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-inbox"/></svg></span>
+                  <h3 class="empty-title">No deployments yet</h3>
+                  <p class="empty-desc">Connect a Git repository or run the CLI to ship your first project to the edge.</p>
+                  <div class="cluster">
+                    <button class="btn btn-primary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-git-branch"/></svg>Connect repository</button>
+                    <button class="btn btn-secondary btn-sm" type="button"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-terminal"/></svg>Use CLI</button>
+                  </div>
+                </div>
+              </div>
+              <p class="demo-note">A compact inline empty state can drop the buttons and use a single <code>.link-arrow</code>.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 列表为空、搜索无结果或尚未创建任何内容；说明下一步而不是只写 “No data”。</span>
+            <span><b>Avoid</b> 在空状态里放插画吉祥物或大面积彩色图形；最多保留一个主按钮。</span>
+          </div>
+        </article>
+
+        <!-- Timeline -->
+        <article class="specimen" id="timeline" data-component="timeline">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Timeline <code class="specimen-tag">.timeline · .timeline-item · .timeline-dot</code></h2>
+              <p class="specimen-desc">纵向活动流：13px 圆点沿 1px 发丝线排列，圆点可为空心、墨色实心或带蓝点的 live 状态。标题 13.5px / 500，元信息使用等宽字体。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <ol class="timeline demo-max-lg">
+                <li class="timeline-item">
+                  <span class="timeline-dot is-live"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-title">Deployment started for <span class="mono">yunn-ui</span></div>
+                    <div class="timeline-meta"><span>main</span><span>·</span><span>8f3c2a9</span><span>·</span><span>just now</span></div>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot is-filled"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-title">Mika Kato merged pull request <a class="link" href="#timeline">#128</a></div>
+                    <div class="timeline-desc">Adds the hairline rail grid, crosshair markers and token documentation.</div>
+                    <div class="timeline-meta"><span>4 minutes ago</span></div>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-title">Build cache restored from previous deployment</div>
+                    <div class="timeline-meta"><span>6 minutes ago</span><span>·</span><span>1.2s</span></div>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-dot is-filled"></span>
+                  <div class="timeline-content">
+                    <div class="timeline-title">Production alias assigned to <span class="mono">yunn-ui.dev</span></div>
+                    <div class="timeline-meta"><span>2 hours ago</span></div>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 部署日志、审计记录、活动流与变更历史；最新的在最上方。</span>
+            <span><b>Avoid</b> 每条记录都放独立卡片；超过 10 条时折叠次要事件或分页。</span>
+          </div>
+        </article>
+
+        <!-- Code Block -->
+        <article class="specimen" id="code-block" data-component="code-block">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Code Block <code class="specimen-tag">.code-block · .code-head · .code-inline</code></h2>
+              <p class="specimen-desc"><code>#FAFAFA</code> 底、12.5px Geist Mono、1.7 行高。顶部 <code>.code-head</code> 白底发丝线，包含文件名、语言标签与幽灵复制按钮。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="code-block">
+                <div class="code-head">
+                  <span>deploy.ts</span>
+                  <span class="code-lang">typescript</span>
+                  <button class="btn btn-ghost btn-xs" type="button" data-copy="#code-block-demo" aria-label="Copy code"><svg class="icon icon-sm icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-sm icon-check" aria-hidden="true"><use href="#i-check"/></svg><span data-copy-label>Copy</span></button>
+                </div>
+                <pre><code id="code-block-demo">import { deploy } from "@yunn/sdk";
+
+const result = await deploy({
+  project: "yunn-ui",
+  branch: "main",
+  env: { NODE_ENV: "production" },
+});
+
+console.log(result.url); // https://yunn-ui.vercel.app</code></pre>
+              </div>
+              <p class="demo-note" style="margin-top: 16px">Inline code looks like <code class="code-inline">.btn-primary</code> inside a sentence, or <code class="code-inline">--ink-primary</code> for a token.</p>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 安装命令、配置片段、API 示例与终端输出；单行短片段使用 <code>.code-inline</code>。</span>
+            <span><b>Avoid</b> 深色霓虹主题或彩虹语法高亮；不要给代码块加重投影。</span>
+          </div>
+        </article>
+
+        <!-- Carousel -->
+        <article class="specimen" id="carousel" data-component="carousel">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Carousel <code class="specimen-tag">.carousel[data-carousel] · .carousel-track · .carousel-slide</code></h2>
+              <p class="specimen-desc">基于 CSS Scroll Snap 的横向轮播：<code>scroll-snap-type: x mandatory</code> 提供原生触控惯性，上一张 / 下一张按钮按卡片宽度 + 16px 间距滚动，指示点随滚动位置更新。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="carousel demo-max-lg" data-carousel>
+                <div class="carousel-track" data-carousel-track>
+                  <figure class="carousel-slide card" style="margin: 0">
+                    <blockquote class="card-body" style="margin: 0">
+                      <p style="font-size: 14.5px; line-height: 1.7; letter-spacing: -0.01em">“The hairline grid gave our deployment dashboard a precision we had been chasing for months.”</p>
+                    </blockquote>
+                    <figcaption class="card-footer" style="justify-content: flex-start; gap: 10px">
+                      <span class="avatar avatar-sm">AL</span>
+                      <span><span style="display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-primary)">Aiko Lindqvist</span><span class="mono" style="font-size: 10.5px">Staff Engineer · Northwind</span></span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide card" style="margin: 0">
+                    <blockquote class="card-body" style="margin: 0">
+                      <p style="font-size: 14.5px; line-height: 1.7; letter-spacing: -0.01em">“Every component is plain HTML we can paste into an agent workflow. No build step, no drift.”</p>
+                    </blockquote>
+                    <figcaption class="card-footer" style="justify-content: flex-start; gap: 10px">
+                      <span class="avatar avatar-sm">MK</span>
+                      <span><span style="display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-primary)">Mika Kato</span><span class="mono" style="font-size: 10.5px">Design Systems Lead · Lumen</span></span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide card" style="margin: 0">
+                    <blockquote class="card-body" style="margin: 0">
+                      <p style="font-size: 14.5px; line-height: 1.7; letter-spacing: -0.01em">“Monochrome forced us to get hierarchy right. The product finally feels calm and fast.”</p>
+                    </blockquote>
+                    <figcaption class="card-footer" style="justify-content: flex-start; gap: 10px">
+                      <span class="avatar avatar-sm">SN</span>
+                      <span><span style="display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-primary)">Sora Nakamura</span><span class="mono" style="font-size: 10.5px">Founder · Gridline</span></span>
+                    </figcaption>
+                  </figure>
+                  <figure class="carousel-slide card" style="margin: 0">
+                    <blockquote class="card-body" style="margin: 0">
+                      <p style="font-size: 14.5px; line-height: 1.7; letter-spacing: -0.01em">“It reads like a spec and renders like a product. Our agents copy markup straight from the docs.”</p>
+                    </blockquote>
+                    <figcaption class="card-footer" style="justify-content: flex-start; gap: 10px">
+                      <span class="avatar avatar-sm">JD</span>
+                      <span><span style="display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-primary)">Jonas Dietrich</span><span class="mono" style="font-size: 10.5px">Platform Engineer · Halcyon</span></span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="carousel-nav">
+                  <div class="carousel-dots" aria-hidden="true">
+                    <span class="carousel-dot is-active"></span><span class="carousel-dot"></span><span class="carousel-dot"></span><span class="carousel-dot"></span>
+                  </div>
+                  <div class="cluster" style="gap: 6px">
+                    <button class="btn btn-secondary btn-icon btn-sm" type="button" data-carousel-prev aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                    <button class="btn btn-secondary btn-icon btn-sm" type="button" data-carousel-next aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 3–8 条同构的证言、案例或截图；移动端可横向滑动。</span>
+            <span><b>Avoid</b> 自动轮播；不要把关键信息只放在非首张的轮播项里。</span>
+          </div>
+        </article>
+
+        <!-- Chart -->
+        <article class="specimen" id="chart" data-component="chart">
+          <header class="specimen-head">
+            <div class="specimen-heading">
+              <h2 class="specimen-name">Chart <code class="specimen-tag">.chart · .chart-bars · .chart-bar[style="--h: 62%"] · .chart-axis</code></h2>
+              <p class="specimen-desc">纯 CSS 柱状图：每根柱子是 <code>flex: 1</code> 的 <code>.chart-bar</code>，高度由 <code>--h</code> 控制，默认发丝灰，悬停或 <code>.is-peak</code> 时变为墨色。图表永远放在卡片的发丝边框里，并附带等宽轴标签与图例。</p>
+            </div>
+          </header>
+          <div class="specimen-stage">
+            <div class="specimen-demo" data-specimen-demo>
+              <div class="card demo-max-lg">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Weekly deployments</h3>
+                    <p class="card-desc">Dec 8 – Dec 14, 2026 · production only</p>
+                  </div>
+                  <div class="segmented segmented-sm" role="radiogroup" aria-label="Chart range">
+                    <input type="radio" name="chart-range" id="cr-7" checked><label for="cr-7">7d</label>
+                    <input type="radio" name="chart-range" id="cr-30"><label for="cr-30">30d</label>
+                    <input type="radio" name="chart-range" id="cr-90"><label for="cr-90">90d</label>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart">
+                    <div class="chart-bars" role="img" aria-label="Daily deployments: Mon 38, Tue 52, Wed 45, Thu 71, Fri 96, Sat 24, Sun 31">
+                      <span class="chart-bar" style="--h: 38%" title="Mon · 38"></span>
+                      <span class="chart-bar" style="--h: 52%" title="Tue · 52"></span>
+                      <span class="chart-bar" style="--h: 45%" title="Wed · 45"></span>
+                      <span class="chart-bar" style="--h: 71%" title="Thu · 71"></span>
+                      <span class="chart-bar is-peak" style="--h: 96%" title="Fri · 96"></span>
+                      <span class="chart-bar" style="--h: 24%" title="Sat · 24"></span>
+                      <span class="chart-bar" style="--h: 31%" title="Sun · 31"></span>
+                    </div>
+                    <div class="chart-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                  </div>
+                </div>
+                <div class="card-footer">
+                  <div class="chart-legend">
+                    <span><span class="chart-swatch is-muted"></span>Deployments</span>
+                    <span><span class="chart-swatch"></span>Peak day</span>
+                  </div>
+                  <span class="mono">Total 357</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="specimen-notes">
+            <span><b>When</b> 单系列、少量类目的概览图；趋势用 Stat 的迷你折线，比较用墨色高亮峰值。</span>
+            <span><b>Avoid</b> 多色系列、3D 饼图与渐变面积；图表不得脱离卡片与轴标签单独出现。</span>
+          </div>
+        </article>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/sprite.js"></script>
+  <script src="../assets/yunn.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>
